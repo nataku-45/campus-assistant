@@ -71,10 +71,11 @@
 .calendar-hero-stats > div > span:last-child { grid-column: 2; color: #c0cbea; font-size: 10px; font-weight: 610; overflow-wrap: anywhere; }
 .calendar-summary-synced { margin-top: 8px; color: var(--text-muted); font-size: .75rem; }
 
-@container week-summary (max-width: 270px) {
-  .calendar-hero-stats > div { grid-template-columns: minmax(0, 1fr); }
+@container week-summary (max-width: 400px) {
+  .calendar-hero-stats { grid-template-columns: minmax(0, 1fr); }
+  .calendar-hero-stats > div { grid-template-columns: auto auto minmax(0, 1fr); gap: 3px 8px; padding: 6px 8px; }
   .calendar-stat-icon { grid-row: auto; }
-  .calendar-hero-stats > div > span:last-child { grid-column: 1; }
+  .calendar-hero-stats > div > span:last-child { grid-column: 3; align-self: center; }
 }
 
 .calendar-panel {

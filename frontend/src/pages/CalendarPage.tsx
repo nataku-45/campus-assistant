@@ -41,6 +41,14 @@ const EVENT_SCOPE_LABELS: Record<CalendarEventScope, string> = {
   all: "Все события", campus: "Мосполитех", city: "Москва",
 };
 
+function plural(count: number, one: string, few: string, many: string): string {
+  const mod10 = Math.abs(count) % 10;
+  const mod100 = Math.abs(count) % 100;
+  if (mod10 === 1 && mod100 !== 11) return one;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
+}
+
 function absoluteTime(value: number): string {
   return new Date(value).toISOString();
 }
@@ -176,9 +184,9 @@ export function CalendarPage() {
             <span>{formatWeekTitle(week)}</span>
           </div>
           <div className="calendar-hero-stats">
-            <div><span className="calendar-stat-icon" aria-hidden="true"><ClockIcon size={13} /></span><strong>{schedule?.state === "ready" ? classCount : "—"}</strong><span>Пар</span></div>
-            <div><span className="calendar-stat-icon" aria-hidden="true"><CalendarIcon size={13} /></span><strong>{events?.length ?? "—"}</strong><span>Событий</span></div>
-            <div><span className="calendar-stat-icon" aria-hidden="true"><AlertIcon size={13} /></span><strong>{schedule?.state === "ready" && events && !busy ? affected : "—"}</strong><span>Сеансов с накладками</span></div>
+            <div><span className="calendar-stat-icon" aria-hidden="true"><ClockIcon size={13} /></span><strong>{schedule?.state === "ready" ? classCount : "—"}</strong><span>{plural(classCount, "пара", "пары", "пар")}</span></div>
+            <div><span className="calendar-stat-icon" aria-hidden="true"><CalendarIcon size={13} /></span><strong>{events?.length ?? "—"}</strong><span>{plural(events?.length ?? 0, "событие", "события", "событий")}</span></div>
+            <div><span className="calendar-stat-icon" aria-hidden="true"><AlertIcon size={13} /></span><strong>{schedule?.state === "ready" && events && !busy ? affected : "—"}</strong><span>{plural(affected, "накладка", "накладки", "накладок")}</span></div>
           </div>
           {schedule?.synced_at && <p className="calendar-summary-synced">Расписание сверено: {formatDateTime(schedule.synced_at)}</p>}
         </section>

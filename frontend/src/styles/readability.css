@@ -51,6 +51,11 @@ body { font-size: var(--ui-text); }
   .rail-label { font-size: .62rem; }
   .rail-link { min-width: 0; }
 }
+
+@media (max-width: 620px) {
+  /* Нижний док: длинные подписи не должны переноситься на вторую строку. */
+  .rail .rail-label { white-space: nowrap; font-size: clamp(10px, 3.05vw, 12px); }
+}
 @media (max-width: 440px) {
   .calendar-filter button, .view-switch-btn { padding-inline: 5px; }
   .day-row { grid-template-columns: 4.8rem minmax(0,1fr) auto; }
