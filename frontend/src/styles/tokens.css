@@ -1,0 +1,97 @@
+/* Night glass theme. Fonts and background are served by the app itself. */
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/manrope-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0b1126;
+  --bg-elevated: #111a33;
+  --panel: rgba(16, 24, 51, .89);
+  --panel-2: rgba(130, 154, 226, .095);
+  --panel-hover: rgba(119, 151, 242, .17);
+  --border: rgba(167, 185, 247, .19);
+  --border-strong: rgba(180, 196, 255, .34);
+  --text: #f0f4ff;
+  --text-muted: #bdc9e3;
+  --text-dim: #9baacc;
+  --accent: #99b3ff;
+  --accent-hover: #c2d2ff;
+  --accent-soft: rgba(107, 146, 255, .16);
+  --accent-line: rgba(132, 163, 255, .43);
+  --on-accent: #f7f9ff;
+  --blue-bright: #648bff;
+  --glass-panel: rgba(20, 30, 63, .74);
+  --glass-border: rgba(171, 191, 255, .24);
+  --glass-highlight: rgba(229, 238, 255, .14);
+  --glass-blur: 18px;
+  --glass-primary: linear-gradient(142deg, #516fdf 0%, #3659c7 45%, #283f94 100%);
+  --glass-primary-hover: linear-gradient(142deg, #617ce7 0%, #3f64d9 47%, #2f4ba6 100%);
+  --glass-sheen: linear-gradient(124deg, #abc4ff 0%, #dae4ff 56%, #fff 100%);
+  /* Backward-compatible semantic aliases used by the secondary views. */
+  --forest: #eef3ff;
+  --forest-deep: #0b1126;
+  --forest-fg: #f1f5ff;
+  --forest-muted: #b3c1df;
+  --sand: rgba(232, 182, 120, .13);
+  --sand-ink: #ffe0b1;
+  --class-bg: rgba(111, 143, 231, .15);
+  --class-text: #dbe5ff;
+  --class-border: rgba(126, 157, 250, .39);
+  --event-amber-bg: rgba(240, 170, 89, .14);
+  --event-amber-text: #ffdfa9;
+  --event-amber-border: rgba(242, 188, 115, .40);
+  --event-green-bg: rgba(85, 218, 188, .12);
+  --event-green-text: #b6ffec;
+  --event-green-border: rgba(124, 235, 209, .37);
+  --conflict-bg: rgba(237, 118, 144, .14);
+  --conflict-border: rgba(250, 132, 159, .42);
+  --conflict-text: #ffc4d2;
+  --radius-panel: 20px;
+  --radius-card: 15px;
+  --radius-chip: 11px;
+  --font: Manrope, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-display: Manrope, 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --rail-width: clamp(152px, 13.4vw, 182px);
+  --topbar-height: 59px;
+  --shell-gutter: clamp(12px, 1.1vw, 24px);
+  --shell-vertical: clamp(10px, 1.6vh, 20px);
+  --shell-radius: 33px;
+  --shell-content: clamp(20px, 2vw, 33px);
+  --hour-height: 72px;
+  --time-col: 56px;
+  --shadow-card: 0 9px 27px rgba(3, 7, 22, .19), inset 0 1px 0 var(--glass-highlight);
+  --shadow-hover: 0 14px 31px rgba(3, 7, 23, .35), 0 0 20px rgba(76, 114, 244, .12), inset 0 1px 0 var(--glass-highlight);
+  --shadow-pop: 0 20px 55px rgba(3, 7, 23, .63), 0 4px 15px rgba(4, 9, 27, .42), inset 0 1px 0 var(--glass-highlight);
+}
+
+@media (max-width: 1080px) {
+  :root {
+    --rail-width: 72px;
+    --shell-gutter: 12px;
+    --shell-vertical: 10px;
+    --shell-radius: 27px;
+  }
+}
+
+@media (max-width: 800px), (max-height: 410px) {
+  :root {
+    --shell-gutter: clamp(5px, 1.7vw, 12px);
+    --shell-vertical: clamp(5px, 1.3vh, 10px);
+    --shell-radius: 21px;
+    --shell-content: clamp(12px, 3.4vw, 20px);
+  }
+}

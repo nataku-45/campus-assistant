@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2370" height="2267" viewBox="0 0 2370 2267" fill="none" preserveAspectRatio="xMidYMid meet" aria-label="План карты" class="map source-graph-hidden graph-reviewing">
+<g id="A-2" clip-path="url(#clip0_16045_11907)">
+<rect width="2370" height="2267" fill="none" />
+<g id="Spaces">
+<path id="a-224" d="M1432.94 593.539L1661 565L1676.18 694.442L1448.18 722.44L1432.94 593.539Z" fill="#3B3C41" class="graph-review-space graph-review-pair-4" />
+<path id="a-2-stair-5" opacity="0.2" d="M1417 469L1645 440L1661 569L1432 597L1417 469Z" fill="#9CD9BC" class="graph-review-space graph-review-unbound" />
+<path id="a-221" d="M1808 791L2076 757L2092 881L1823 914L1808 791Z" fill="#3B3C41" class="graph-review-space graph-review-pair-2" />
+<path id="a-220" d="M1793.95 672.214L2063.22 638.095L2078.71 757.843L1808.43 791.001L1793.95 672.214Z" fill="#3B3C41" class="graph-review-space graph-review-pair-5" />
+<path id="a-219" d="M1778.12 550.315L2048.22 516.095L2063.71 635.843L1792.61 669.102L1778.12 550.315Z" fill="#3B3C41" class="graph-review-space graph-review-pair-4" />
+<path id="a-218" d="M1763.22 428.058L2031.23 394.095L2046.71 513.844L1777.71 546.844L1763.22 428.058Z" fill="#3B3C41" class="graph-review-space graph-review-pair-1" />
+<rect id="a-204" x="5" y="1255" width="270" height="225" fill="#3B3C41" class="graph-review-space graph-review-pair-3" />
+<rect id="a-205" x="275" y="1255" width="355" height="225" fill="#3B3C41" class="graph-review-space graph-review-pair-2" />
+<rect id="!a" x="90" y="1150" width="455" height="105" fill="#3B3C41" />
+<path id="a-2-stair-4" opacity="0.2" d="M5 1580H180V1860H5V1692H85V1634L5 1634V1580Z" fill="#9CD9BC" class="graph-review-space graph-review-pair-3" />
+<rect id="a-2-crossing-b" opacity="0.2" x="5" y="1634" width="80" height="58" fill="#9CD9BC" class="graph-review-space graph-review-pair-4" />
+<path id="a-2-stair-2" opacity="0.2" d="M1345 1580H1533L1575 1915H1345V1580Z" fill="#9CD9BC" class="graph-review-space graph-review-pair-0" />
+<path id="a-2-stair-1" opacity="0.2" d="M2113 1513L2278 1478L2290.5 1526.5L2213 1547L2228 1602.5L2305.5 1581.5L2359 1787L2153 1827L2113 1513Z" fill="#9CD9BC" class="graph-review-space graph-review-pair-1" />
+<rect id="a-202" x="935" y="1580" width="195" height="230" fill="#3B3C41" class="graph-review-space graph-review-pair-1" />
+<rect id="a-201" x="1130" y="1580" width="100" height="230" fill="#3B3C41" class="graph-review-space graph-review-pair-6" />
+<rect id="a-2-wcu" opacity="0.2" x="1230" y="1580" width="115" height="230" fill="#3F3F46" class="graph-review-space graph-review-pair-0" />
+<rect id="a-203" x="180" y="1580" width="755" height="230" fill="#3B3C41" class="graph-review-space graph-review-pair-5" />
+<rect id="a-206" x="630" y="1255" width="295" height="225" fill="#3B3C41" class="graph-review-space graph-review-pair-0" />
+<rect id="a-209" x="1125" y="1255" width="100" height="225" fill="#3B3C41" class="graph-review-space graph-review-pair-4" />
+<rect id="!a-2-u" x="1025" y="1255" width="100" height="225" fill="#3B3C41" />
+<rect id="a-207" x="925" y="1255" width="100" height="225" fill="#3B3C41" class="graph-review-space graph-review-pair-1" />
+<rect id="a-210" x="1225" y="1255" width="225" height="225" fill="#3B3C41" class="graph-review-space graph-review-pair-5" />
+<path id="a-214" d="M1450 1255H1510L1507.17 1233.5L1720 1206V1450H1530V1480H1450V1255Z" fill="#3B3C41" class="graph-review-space graph-review-pair-6" />
+<path id="a-215" d="M1491 1072.26L1718.01 1044.34L1739.06 1204.52L1510 1233L1491 1072.26Z" fill="#3B3C41" class="graph-review-space graph-review-pair-5" />
+<path id="a-216" d="M1446.36 723.716L1673.36 695.73L1717.74 1045.93L1488.73 1074.83L1446.36 723.716Z" fill="#3B3C41" class="graph-review-space graph-review-pair-3" />
+<path id="a-211" d="M1823.21 914.661L2037.15 887.198L2072 1174L1857.98 1199.82L1823.21 914.661Z" fill="#3B3C41" class="graph-review-space graph-review-pair-6" />
+<path id="a-212" d="M1867.36 1199.7L2072.37 1174.79L2113.81 1513.59L1908.8 1538.49L1867.36 1199.7Z" fill="#3B3C41" class="graph-review-space graph-review-pair-3" />
+<path id="a-200" opacity="0.2" d="M1533 1580L2113.56 1513.37L2198.56 2188.87L1618 2260L1533 1580Z" fill="#F783CB" class="graph-review-space graph-review-pair-0" />
+<path id="!Rectangle 109" d="M1840 1432L1894.5 1423L1909.5 1535.5L1852.5 1544.5L1840 1432Z" fill="#3B3C41" />
+<path id="a-2-wcw" opacity="0.2" d="M1720 1206.5L1795 1196.5V1360H1720V1206.5Z" fill="#F783CB" class="graph-review-space graph-review-pair-2" />
+<path id="a-2-crossing-v" opacity="0.2" d="M2213 1547L2290.5 1526.5L2305.5 1581.5L2228 1602.5L2213 1547Z" fill="#9CD9BC" class="graph-review-space graph-review-pair-2" />
+</g>
+<g id="Walls">
+<path id="Subtract" d="M1870.27 1026L1837.36 1029.98L1836.64 1024.02L1869.54 1020.04L1870.27 1026ZM2052.36 1003.98L1900.05 1022.4L1899.32 1016.44L2051.64 998.022L2052.36 1003.98Z" fill="#A5A5A7" />
+<path id="Subtract_2" d="M1033 1810H1027V1637.74H1033V1810ZM1033 1607.87H1027V1580H1033V1607.87Z" fill="#A5A5A7" />
+<path id="Subtract_3" d="M868 1663H835V1657H868V1663ZM935 1663H898V1657H935V1663Z" fill="#A5A5A7" />
+<path id="Subtract_4" d="M838 1810H832V1745H838V1810ZM838 1715H832V1580H838V1715Z" fill="#A5A5A7" />
+<path id="Subtract_5" d="M433 1810H427V1684H433V1810ZM433 1654H427V1580H433V1654Z" fill="#A5A5A7" />
+<path id="Subtract_6" d="M333 1810H327V1660H333V1810ZM333 1630H327V1580H333V1630Z" fill="#A5A5A7" />
+<path id="Subtract_7" d="M523 1810H517V1728H523V1810ZM523 1698H517V1580H523V1698Z" fill="#A5A5A7" />
+<path id="Subtract_8" d="M633 1810H627V1649H633V1810ZM633 1619H627V1580H633V1619Z" fill="#A5A5A7" />
+<path id="Subtract_9" d="M197 1373H5V1367H197V1373ZM275 1373H227V1367H275V1373Z" fill="#A5A5A7" />
+<path id="Subtract_10" d="M203 1255H197V1243H203V1255ZM203 1213H197V1150H203V1213Z" fill="#A5A5A7" />
+<path id="Vector 212" d="M2114 1514L1529 1580" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 248" d="M2141 1723.5L1558.5 1801" stroke-width="6" stroke="#A5A5A7" />
+<path id="Vector 202" d="M180 1580V1810" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 240" d="M935 1580V1810" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 210" d="M1230 1580V1810" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 211" d="M1345 1580V1810" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 200" d="M630 1255V1480" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 198" d="M1450 1255V1480" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 228" d="M1512 1232L1800 1195" stroke-width="10" stroke="#D9D9D9" />
+<path id="Subtract_11" d="M280 1480H270V1235H280V1480ZM280 1189H270V1150H280V1189Z" fill="#D9D9D9" />
+<path id="Subtract_12" d="M305 1260H5V1250H305V1260ZM630 1260H351V1250H630V1260Z" fill="#D9D9D9" />
+<path id="Subtract_13" d="M1135 1810H1125V1580H1135V1810Z" fill="#D9D9D9" />
+<path id="Subtract_14" d="M53 1585H5V1575H53V1585ZM357 1585H133V1575H357V1585ZM1057 1585H403V1575H1057V1585ZM1156 1585H1103V1575H1156V1585ZM1244 1585H1202V1575H1244V1585ZM1399 1585H1290V1575H1399V1585ZM1530 1585H1479V1575H1530V1585Z" fill="#D9D9D9" />
+<path id="Subtract_15" d="M733 1480H727V1446.25H733V1480ZM733 1415.57H727V1255H733V1415.57Z" fill="#A5A5A7" />
+<path id="Subtract_16" d="M833 1480H827V1446.25H833V1480ZM833 1415.57H827V1255H833V1415.57Z" fill="#A5A5A7" />
+<path id="Subtract_17" d="M930 1480H920V1255H930V1480Z" fill="#D9D9D9" />
+<path id="Vector 195" d="M1025 1255V1480" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 330" d="M1125 1255V1480" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 331" d="M1225 1255V1480" stroke-width="10" stroke="#D9D9D9" />
+<path id="Subtract_18" d="M169 1485H5V1475H169V1485ZM422 1485H215.037V1475H422V1485ZM861 1485H468.037V1475H861V1485ZM954 1485H907.037V1475H954V1485ZM1156 1485H1000.04V1475H1156V1485ZM1277 1485H1202V1475H1277V1485ZM1530 1485H1515V1475H1530V1485ZM1469 1485H1323.04V1475H1469V1485Z" fill="#D9D9D9" />
+<path id="Subtract_19" d="M2160 1826.7L2155.04 1827.35L2150.09 1828L2149.34 1822.35L2159.25 1821.03L2160 1826.7ZM2148.74 1741L2138.83 1742.31L2109 1515.3L2118.91 1514L2148.74 1741Z" fill="#D9D9D9" />
+<path id="Vector 242" d="M1808 792L2077 758" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 332" d="M1792 670L2061 636" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 333" d="M1776 548L2045 514" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 246" d="M1448 723L1676 695" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 247" d="M1431 594L1662 566" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 243" d="M1821 915L2090 880" stroke-width="10" stroke="#D9D9D9" />
+<path id="Vector 244" d="M1853 1200L2071 1173" stroke-width="10" stroke="#D9D9D9" />
+<path id="Subtract_20" d="M1738.64 1045.8L1490.64 1077.77L1489.36 1067.85L1737.29 1035.89L1738.64 1045.8ZM1836.39 1028.15L1837.03 1033.11L1817.98 1035.57L1816.63 1025.66L1835.75 1023.19L1836.39 1028.15Z" fill="#D9D9D9" />
+<path id="Subtract_21" d="M1742.96 1201.89L1738 1202.5L1733.04 1203.11L1725.96 1145.19L1735.88 1143.97L1742.96 1201.89ZM1730.3 1098.32L1720.37 1099.54L1693.56 880.234L1703.48 879.015L1730.3 1098.32ZM1697.9 833.368L1687.97 834.586L1665.03 646.93L1674.95 645.711L1697.9 833.368ZM1669.37 600.063L1659.44 601.282L1653.14 549.741L1663.06 548.522L1669.37 600.063ZM1653.36 469.134L1643.43 470.352L1640.04 442.606L1649.96 441.393L1653.36 469.134Z" fill="#D9D9D9" />
+<path id="Subtract_22" d="M1862.96 1198.39L1853.04 1199.61L1844.66 1131.1L1854.58 1129.88L1862.96 1198.39ZM1849 1084.23L1839.07 1085.45L1813.14 873.485L1823.07 872.266L1849 1084.23ZM1817.49 826.62L1807.56 827.837L1798.58 754.476L1808.51 753.257L1817.49 826.62ZM1802.93 707.61L1793 708.829L1783.4 630.375L1793.33 629.157L1802.93 707.61ZM1787.75 583.509L1777.82 584.728L1769.49 516.661L1779.42 515.442L1787.75 583.509ZM1773.83 469.793L1763.91 471.013L1758.54 427.108L1768.46 425.893L1773.83 469.793Z" fill="#D9D9D9" />
+<path id="Subtract_23" d="M1913.46 1535.39L1903.54 1536.61L1887.43 1405.24L1897.36 1404.02L1913.46 1535.39ZM1891.76 1358.39L1881.84 1359.6L1862.04 1198.11L1871.96 1196.89L1891.76 1358.39Z" fill="#D9D9D9" />
+<path id="Subtract_24" d="M1576.96 1914.4L1572 1915L1567.04 1915.6L1564.53 1895.01L1574.46 1893.79L1576.96 1914.4ZM1564.79 1814.38L1554.87 1815.6L1543.01 1718.17L1552.95 1717.06L1564.79 1814.38ZM1547.4 1671.39L1537.46 1672.5L1526.04 1578.6L1535.96 1577.4L1547.4 1671.39Z" fill="#D9D9D9" />
+<path id="Subtract_25" d="M385 1255H375V1226H385V1255ZM385 1180H375V1150H385V1180Z" fill="#D9D9D9" />
+<path id="Vector 329" d="M90 1255V1150H545V1255" stroke-width="10" stroke="#D9D9D9" />
+<path id="Subtract_26" d="M2364.83 1785.29L2366.22 1790.49L2360.93 1791.49L2159.45 1829.65L2203.89 2188.32L2204.51 2193.3L2199.54 2193.9L1616.29 2264.96L1611.35 2265.57L1610.72 2260.63L1567.59 1920H1340V1815H185V1865H0V1704H10V1855H175V1805H1350V1910H1576.41L1576.96 1914.37L1620.02 2254.43L2193.35 2184.58L2148.95 1826.23L2148.37 1821.58L2152.98 1820.7L2353.78 1782.67L2303.46 1593.69L2313.12 1591.1L2364.83 1785.29ZM5.71289 0.0509033L630.713 90.0509L634.994 90.6681L635 94.9933C635.293 322.476 635.146 498.743 635 675.004C634.855 849.973 634.71 1024.94 634.994 1250H1504.38L1412.63 467.993L1412.05 463.041L1417 462.446L2033.26 388.381L2038.22 387.784L2038.83 392.742L2097.85 879.174L2098.45 884.109L2093.52 884.736L2043.43 891.113L2081.39 1199.36L2119.3 1507.15L2276.96 1473.76L2281.61 1472.78L2282.83 1477.37L2292.53 1513.79L2282.87 1516.38L2274.39 1484.53L2116.04 1518.06L2110.7 1519.19L2110.04 1513.78L2071.47 1200.59L2032.9 887.394L2032.29 882.451L2037.23 881.822L2087.32 875.443L2029.5 398.905L1423.15 471.779L1514.97 1254.42L1515.62 1260H625.007L625 1255.01C624.707 1027.52 624.854 851.258 625 674.996C625.146 499.854 625.291 324.716 625.005 99.3322L10 10.7716V1624H0V-0.771362L5.71289 0.0509033Z" fill="#D9D9D9" />
+<path id="Vector 332_2" d="M1530 1485V1450H1720V1207" stroke-width="10" stroke="#D9D9D9" />
+<path id="Subtract_27" d="M1800 1365H1720V1355H1790V1280H1800V1365ZM1800 1234H1790V1200H1800V1234Z" fill="#D9D9D9" />
+<path id="Vector 334" d="M1852 1544.5L1839 1432L1895 1423" stroke-width="10" stroke="#D9D9D9" />
+</g>
+<g id="Textes">
+<text id="text 5" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="112.352" y="1433.8">А 204</tspan></text>
+<text id="text 7" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="425.02" y="1375.8">А 205</tspan></text>
+<text id="text 10" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="353.195" y="1703.8">А 203</tspan></text>
+<text id="text 13" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1053.09" y="1702.8">А 202</tspan></text>
+<text id="text 14" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="750.027" y="1375.8">А 206</tspan></text>
+<text id="text 16" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1312.27" y="1375.8">А 210</tspan></text>
+<text id="text 18" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1560.04" y="1351.8">А 214</tspan></text>
+<text id="text 21" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1966.16" y="1364.8">А 212</tspan></text>
+<text id="text 22" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1932.45" y="1101.8">А 211</tspan></text>
+<text id="text 23" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1925.16" y="843.8">А 221</tspan></text>
+<text id="text 24" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1879.3" y="478.8">А 218</tspan></text>
+<text id="text 25" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1527.39" y="651.8">А 224</tspan></text>
+<text id="text 26" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1561.21" y="883.8">А 216</tspan></text>
+<text id="text 17-2" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1836.08" y="1892.8">А 200</tspan></text>
+<text id="text 17-1" opacity="0.5" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1794.42" y="1993.8">АКТОВЫЙ ЗАЛ</tspan></text>
+<text id="text 27" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1158.36" y="1702.8">А 201</tspan></text>
+<text id="text 33" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1247.41" y="1702.8">РЕМОНТ</tspan></text>
+<text id="text 28" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="948.301" y="1375.8">А 207</tspan></text>
+<text id="text 29" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1147.05" y="1375.8">А 209</tspan></text>
+<text id="text 30" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1586.2" y="1151.8">А 215</tspan></text>
+<text id="text 31" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1895.23" y="600.8">А 219</tspan></text>
+<text id="text 32" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1908.47" y="722.8">А 220</tspan></text>
+</g>
+<g id="Entrances">
+<circle id="1" cx="886" cy="1479" r="10" fill="#9CBBFF" class="" />
+<circle id="38" cx="979" cy="1479" r="10" fill="#9CBBFF" class="" />
+<circle id="34" cx="447" cy="1479" r="10" fill="#9CBBFF" class="" />
+<circle id="10" cx="92" cy="1579" r="10" fill="#9CBBFF" class="" />
+<circle id="47" cx="5" cy="1663" r="10" fill="#9CBBFF" class="" />
+<circle id="46" cx="194" cy="1479" r="10" fill="#9CBBFF" class="" />
+<circle id="35" cx="382" cy="1579" r="10" fill="#9CBBFF" class="" />
+<circle id="15" cx="1181" cy="1579" r="10" fill="#9CBBFF" class="" />
+<circle id="36" cx="1269" cy="1579" r="10" fill="#9CBBFF" class="" />
+<circle id="37" cx="1082" cy="1579" r="10" fill="#9CBBFF" class="" />
+<circle id="18" cx="1181" cy="1479" r="10" fill="#9CBBFF" class="" />
+<circle id="19" cx="1302" cy="1479" r="10" fill="#9CBBFF" class="" />
+<circle id="40" cx="1494" cy="1479" r="10" fill="#9CBBFF" class="" />
+<circle id="41" cx="1796" cy="1256" r="10" fill="#9CBBFF" class="" />
+<circle id="20" cx="1443" cy="1580" r="10" fill="#9CBBFF" class="" />
+<circle id="23" cx="1697" cy="856" r="10" fill="#9CBBFF" class="" />
+<circle id="24" cx="1671" cy="624" r="10" fill="#9CBBFF" class="" />
+<circle id="25" cx="1657" cy="509" r="10" fill="#9CBBFF" class="" />
+<circle id="26" cx="1773" cy="492" r="10" fill="#9CBBFF" class="" />
+<circle id="27" cx="1818" cy="850" r="10" fill="#9CBBFF" class="" />
+<circle id="30" cx="1892" cy="1381" r="10" fill="#9CBBFF" class="" />
+<circle id="33" cx="1569" cy="1856" r="10" fill="#9CBBFF" class="" />
+<circle id="32" cx="2231" cy="1700" r="10" fill="#9CBBFF" class="" />
+<circle id="48" cx="2292" cy="1554" r="10" fill="#9CBBFF" class="" />
+<circle id="42" cx="1731" cy="1121" r="10" fill="#9CBBFF" class="" />
+<circle id="43" cx="1849" cy="1107" r="10" fill="#9CBBFF" class="" />
+<circle id="44" cx="1787" cy="606" r="10" fill="#9CBBFF" class="" />
+<circle id="45" cx="1803" cy="730" r="10" fill="#9CBBFF" class="" />
+</g>
+<g id="Icons">
+<g id="Stair">
+<g id="Stair frame">
+<path id="Vector 152" d="M1579 496H1554V511H1539V526H1524V541H1499" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#9CD9BC" />
+<path id="Vector 154" d="M1523 510L1526 496H1511M1526 496L1499 517" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#9CD9BC" />
+<path id="Vector 155" d="M1555 527L1552 541H1567M1552 541L1579 520" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#9CD9BC" />
+</g>
+</g>
+<g id="Stair_2">
+<g id="Stair frame_2">
+<path id="Vector 152_2" d="M133 1698H108V1713H93V1728H78V1743H53" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#9CD9BC" />
+<path id="Vector 154_2" d="M77 1712L80 1698H65M80 1698L53 1719" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#9CD9BC" />
+<path id="Vector 155_2" d="M109 1729L106 1743H121M106 1743L133 1722" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#9CD9BC" />
+</g>
+</g>
+<g id="Stair_3">
+<g id="Stair frame_3">
+<path id="Vector 152_3" d="M1498 1725H1473V1740H1458V1755H1443V1770H1418" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#9CD9BC" />
+<path id="Vector 154_3" d="M1442 1739L1445 1725H1430M1445 1725L1418 1746" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#9CD9BC" />
+<path id="Vector 155_3" d="M1474 1756L1471 1770H1486M1471 1770L1498 1749" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#9CD9BC" />
+</g>
+</g>
+<g id="Stair_4">
+<g id="Stair frame_4">
+<path id="Vector 152_4" d="M2271 1628H2246V1643H2231V1658H2216V1673H2191" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#9CD9BC" />
+<path id="Vector 154_4" d="M2215 1642L2218 1628H2203M2218 1628L2191 1649" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#9CD9BC" />
+<path id="Vector 155_4" d="M2247 1659L2244 1673H2259M2244 1673L2271 1652" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#9CD9BC" />
+</g>
+</g>
+<g id="Act">
+<path id="Vector" d="M1883.51 1942.87C1882.14 1942.87 1880.77 1943.14 1879.5 1943.66C1878.23 1944.19 1877.07 1944.96 1876.1 1945.94C1873.28 1948.78 1869.92 1951.03 1866.22 1952.57C1862.52 1954.1 1858.55 1954.88 1854.54 1954.87H1852.24C1851.8 1954.87 1851.37 1954.74 1851 1954.49C1850.63 1954.25 1850.34 1953.9 1850.17 1953.49C1850 1953.08 1849.96 1952.63 1850.04 1952.19C1850.13 1951.76 1850.34 1951.36 1850.66 1951.04L1852.04 1949.66C1855.89 1949.46 1859.52 1947.84 1862.24 1945.11L1870.89 1936.47C1871.74 1936.7 1872.61 1936.83 1873.48 1936.87C1873.65 1936.87 1873.82 1936.87 1874 1936.87C1877.18 1936.87 1880.24 1935.6 1882.49 1933.35L1884.49 1931.35C1885.67 1930.18 1886.58 1928.77 1887.19 1927.22C1887.79 1925.67 1888.06 1924.02 1887.99 1922.35C1887.93 1920.69 1887.51 1919.05 1886.77 1917.55C1886.03 1916.06 1884.98 1914.74 1883.7 1913.67C1881.29 1911.77 1878.27 1910.83 1875.21 1911.03C1872.16 1911.23 1869.28 1912.56 1867.15 1914.76L1865.88 1916.03C1864.35 1917.55 1863.24 1919.44 1862.64 1921.52C1862.05 1923.6 1862 1925.79 1862.49 1927.89L1853.76 1936.63C1851.03 1939.35 1849.41 1942.98 1849.21 1946.83L1847.83 1948.21C1846.96 1949.09 1846.36 1950.2 1846.12 1951.41C1845.88 1952.62 1846 1953.88 1846.48 1955.02C1846.95 1956.16 1847.75 1957.13 1848.78 1957.82C1849.8 1958.51 1851.01 1958.87 1852.24 1958.87H1854.54C1859.07 1958.88 1863.56 1958 1867.75 1956.26C1871.93 1954.53 1875.73 1951.98 1878.93 1948.77C1879.84 1947.86 1880.99 1947.25 1882.25 1947C1883.51 1946.75 1884.81 1946.87 1886 1947.36C1887.18 1947.86 1888.19 1948.69 1888.91 1949.75C1889.62 1950.82 1890 1952.07 1890 1953.35V1956.87C1890 1957.4 1890.21 1957.91 1890.59 1958.28C1890.96 1958.66 1891.47 1958.87 1892 1958.87C1892.53 1958.87 1893.04 1958.66 1893.41 1958.28C1893.79 1957.91 1894 1957.4 1894 1956.87V1953.35C1894 1950.57 1892.89 1947.91 1890.92 1945.94C1888.96 1943.98 1886.29 1942.87 1883.51 1942.87ZM1868.71 1918.85L1869.98 1917.58C1871.62 1915.93 1873.85 1914.99 1876.18 1914.98C1877.98 1914.96 1879.73 1915.58 1881.12 1916.73C1881.98 1917.44 1882.68 1918.32 1883.18 1919.32C1883.67 1920.32 1883.95 1921.41 1884 1922.52C1884.05 1923.63 1883.86 1924.73 1883.46 1925.77C1883.06 1926.8 1882.45 1927.74 1881.67 1928.52L1879.67 1930.52C1878.88 1931.31 1877.94 1931.92 1876.9 1932.32C1875.87 1932.73 1874.76 1932.91 1873.65 1932.86C1872.54 1932.81 1871.45 1932.53 1870.46 1932.03C1869.46 1931.54 1868.58 1930.84 1867.87 1929.99C1866.6 1928.36 1865.99 1926.31 1866.15 1924.26C1866.3 1922.2 1867.22 1920.27 1868.71 1918.85H1868.71ZM1856.59 1939.46L1864.26 1931.78C1864.44 1932.04 1864.59 1932.32 1864.79 1932.57C1865.46 1933.35 1866.22 1934.05 1867.05 1934.64L1859.41 1942.28C1857.77 1943.93 1855.67 1945.05 1853.38 1945.48C1853.82 1943.2 1854.94 1941.1 1856.59 1939.46Z" fill="#F783CB" />
+<path id="Vector 317" d="M1868.5 1916.5C1868.5 1920 1869 1923.5 1872 1926.5C1875 1929.5 1879 1930 1882.5 1930" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#F783CB" />
+</g>
+<g id="Woman">
+<g id="Group 5">
+<path id="Vector 200_2" d="M1765.5 1280L1774 1301.5H1746L1754.5 1280" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#F783CB" />
+<circle id="Ellipse 9" cx="1760" cy="1262" r="8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#F783CB" />
+</g>
+</g>
+<g id="Ð¡rossing">
+<g id="Group 24">
+<path id="Vector 320" d="M72.0703 1671.88H30.2517" stroke-width="3.75" stroke-linecap="round" stroke="#9CD9BC" />
+<path id="Vector 323" d="M72.25 1653.12H30.25" stroke-width="3.75" stroke-linecap="round" stroke="#9CD9BC" />
+</g>
+<g id="Group 25">
+<circle id="Ellipse 36" cx="59.875" cy="1662.5" r="1.125" fill="#D9D9D9" />
+<circle id="Ellipse 32" cx="77.875" cy="1662.5" r="1.125" fill="#D9D9D9" />
+<circle id="Ellipse 37" cx="55.375" cy="1662.5" r="1.125" fill="#D9D9D9" />
+<circle id="Ellipse 33" cx="73.375" cy="1662.5" r="1.125" fill="#D9D9D9" />
+<circle id="Ellipse 38" cx="50.875" cy="1662.5" r="1.125" fill="#D9D9D9" />
+<circle id="Ellipse 34" cx="68.875" cy="1662.5" r="1.125" fill="#D9D9D9" />
+<circle id="Ellipse 39" cx="46.375" cy="1662.5" r="1.125" fill="#D9D9D9" />
+<circle id="Ellipse 35" cx="64.375" cy="1662.5" r="1.125" fill="#D9D9D9" />
+<circle id="Ellipse 40" cx="41.875" cy="1662.5" r="1.125" fill="#D9D9D9" />
+</g>
+<path id="Vector 325" d="M36.625 1662.5H17.125M24.625 1657.62L17.125 1662.5L24.625 1667.38" stroke-width="2.25" stroke-miterlimit="1" stroke-linecap="round" stroke-linejoin="round" stroke="#D9D9D9" />
+</g>
+<g id="Ð¡rossing_2" clip-path="url(#clip1_16045_11907)">
+<g id="Group 24_2">
+<path id="Vector 320_2" d="M2225.09 1561.72L2266.11 1550.73" stroke-width="3.75" stroke-linecap="round" stroke="#9CD9BC" />
+<path id="Vector 323_2" d="M2229.98 1580.69L2271.18 1569.64" stroke-width="3.75" stroke-linecap="round" stroke="#9CD9BC" />
+</g>
+<g id="Group 25_2">
+<ellipse id="Ellipse 36_2" cx="2239.58" cy="1567.97" rx="1.14265" ry="1.175" transform="rotate(-15 2239.58 1567.97)" fill="#D9D9D9" />
+<ellipse id="Ellipse 32_2" cx="2221.92" cy="1572.71" rx="1.14265" ry="1.175" transform="rotate(-15 2221.92 1572.71)" fill="#D9D9D9" />
+<ellipse id="Ellipse 37_2" cx="2244" cy="1566.79" rx="1.14265" ry="1.175" transform="rotate(-15 2244 1566.79)" fill="#D9D9D9" />
+<ellipse id="Ellipse 33_2" cx="2226.34" cy="1571.52" rx="1.14265" ry="1.175" transform="rotate(-15 2226.34 1571.52)" fill="#D9D9D9" />
+<ellipse id="Ellipse 38_2" cx="2248.41" cy="1565.61" rx="1.14265" ry="1.175" transform="rotate(-15 2248.41 1565.61)" fill="#D9D9D9" />
+<ellipse id="Ellipse 34_2" cx="2230.75" cy="1570.34" rx="1.14265" ry="1.175" transform="rotate(-15 2230.75 1570.34)" fill="#D9D9D9" />
+<ellipse id="Ellipse 39_2" cx="2252.83" cy="1564.43" rx="1.14265" ry="1.175" transform="rotate(-15 2252.83 1564.43)" fill="#D9D9D9" />
+<ellipse id="Ellipse 35_2" cx="2235.17" cy="1569.16" rx="1.14265" ry="1.175" transform="rotate(-15 2235.17 1569.16)" fill="#D9D9D9" />
+<ellipse id="Ellipse 40_2" cx="2257.24" cy="1563.24" rx="1.14265" ry="1.175" transform="rotate(-15 2257.24 1563.24)" fill="#D9D9D9" />
+</g>
+<path id="Vector 325_2" d="M2262.39 1561.86L2281.52 1556.74M2275.48 1563.63L2281.52 1556.74L2272.85 1553.79" stroke-width="2.25" stroke-miterlimit="1" stroke-linecap="round" stroke-linejoin="round" stroke="#D9D9D9" />
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_16045_11907">
+<rect width="2370" height="2267" fill="white" />
+</clipPath>
+<clipPath id="clip1_16045_11907">
+<rect width="64.75" height="47" fill="white" transform="translate(2214 1550.5) rotate(-15)" />
+</clipPath>
+</defs>
+</svg>

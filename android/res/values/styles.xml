@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="campus_paper">#FAF8F0</color>
+    <color name="campus_green">#236345</color>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/campus_green</item>
+        <item name="android:windowBackground">@color/campus_paper</item>
+        <item name="android:statusBarColor">@color/campus_paper</item>
+        <item name="android:navigationBarColor">@color/campus_paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

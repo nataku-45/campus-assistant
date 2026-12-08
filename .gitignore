@@ -1,0 +1,35 @@
+# РЎРµРєСЂРµС‚С‹ Рё Р»РѕРєР°Р»СЊРЅС‹Рµ РґР°РЅРЅС‹Рµ
+.env
+vk.txt
+campus.db
+campus.db-journal
+media/
+*.log
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+pnpm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# SSH-ключи для туннеля
+.ssh/
+/apideepseek.txt
+
+# Private runtime logs and archives
+logs/

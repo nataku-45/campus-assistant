@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1915" height="1335" viewBox="0 0 1915 1335" fill="none" class="map source-graph-hidden entrances-hidden graph-reviewing" aria-label="BS Territory" preserveAspectRatio="xMidYMid meet">
+  <g id="AV-6-1" clip-path="url(#clip0_14898_20034)">
+    <g id="Spaces">
+      <path id="av-6-1-wcm-1" opacity="0.2" d="M785 740H690V510H785V740Z" fill="#9CBBFF" class="graph-review-space graph-review-pair-3" />
+      <path id="av-6-1-wcw-1" opacity="0.2" d="M880 740H785V510H880V740Z" fill="#F783CB" class="graph-review-space graph-review-pair-4" />
+      <path id="av-6-1-wcm-2" opacity="0.2" d="M1120 651H1000V586H1120V651Z" fill="#9CBBFF" class="graph-review-space graph-review-pair-6" />
+      <path id="av-6-1-wcw-2" opacity="0.2" d="M1120 585H1000V510H1120V585Z" fill="#F783CB" class="graph-review-space graph-review-pair-5" />
+      <path id="av-6-4107" d="M1480 210V350H1230V210H1480Z" fill="#3B3C41" class="graph-review-space graph-review-pair-3" />
+      <path id="av-6-4102" d="M1000 740H880V510H1000V740Z" fill="#3B3C41" class="graph-review-space graph-review-pair-5" />
+      <path id="av-6-4104" d="M1120 210V510H690V80H880V210H1120Z" fill="#3B3C41" class="graph-review-space graph-review-pair-2" />
+      <path id="av-6-4103" d="M1120 740H1000V650H1120V740Z" fill="#3B3C41" class="graph-review-space graph-review-pair-1" />
+      <path id="av-6-4108" d="M1480 350V740H1230V350H1480Z" fill="#3B3C41" class="graph-review-space graph-review-pair-2" />
+      <path id="av-6-4109" d="M1680 80V680H1600V740H1480V80H1680Z" fill="#3B3C41" class="graph-review-space graph-review-pair-0" />
+      <path id="av-6-4106" d="M1230 80V12C1230 12 1283 22.9333 1315 40C1347 57.0667 1390 80 1390 80H1480V210H1230V80Z" fill="#3B3C41" class="graph-review-space graph-review-pair-1" />
+      <path id="av-6-4105" d="M1119.5 80V11C1119.5 11 1063.5 20.9333 1031.5 38C999.5 55.0667 959.5 80 959.5 80H880V210H1119.5V80Z" fill="#3B3C41" class="graph-review-space graph-review-pair-0" />
+      <path id="av-6-1-strair-2" opacity="0.2" d="M1800 230H1680V460V570H1760V460H1800V230Z" fill="#9CD9BC" class="graph-review-space graph-review-pair-4" />
+      <path id="av-6-1-stair-1" opacity="0.2" d="M475 366L475 5L342 4.99999L342 366L475 366Z" fill="#9CD9BC" class="graph-review-space graph-review-pair-6" />
+      <path id="av-6-1-enter-2" opacity="0.2" d="M136 770L136 640L5 640L4.99999 770L136 770Z" fill="#9CD9BC" class="graph-review-space graph-review-pair-5" />
+      <path id="av-6-1-enter-1" opacity="0.2" d="M1690 1125L1690 1000L1450 1000L1450 1125L1690 1125Z" fill="#9CD9BC" class="graph-review-space graph-review-pair-6" />
+      <path id="av-6-1-enter-3" opacity="0.2" d="M800 990L800 880L685 880L685 990L800 990Z" fill="#9CD9BC" class="graph-review-space graph-review-pair-2" />
+      <path id="av-6-1-cowork" opacity="0.2" d="M689 740L1450 740L1450 1119L1346 1119L1346 997L1146 997L1146 1119L1042 1230L826 1230L689 1119L689.5 990L800 990L799.5 880L689 880L689 740Z" fill="#63E3D4" class="graph-review-space graph-review-pair-3" />
+      <path id="av-6-1-cafe" opacity="0.2" d="M1146 997L1146 1119L1346 1119L1346 997L1146 997Z" fill="#F0B771" class="graph-review-space graph-review-pair-1" />
+      <path id="av-6-1-crossing-to-2" opacity="0.2" d="M136 418L136 314L5 314L5 418L136 418Z" fill="#9CD9BC" class="graph-review-space graph-review-pair-4" />
+      <path id="av-6-1-crossing-to-4" opacity="0.2" d="M1811 935L1915 935L1915 838L1811 838L1811 935Z" fill="#9CD9BC" class="graph-review-space graph-review-pair-0" />
+      <path id="!" d="M136 721L136 488L475 488L475 721L136 721Z" fill="#3B3C41" />
+    </g>
+    <g id="Walls">
+      <path id="Vector 445" d="M335.5 5L294 5" stroke="#A5A5A7" stroke-width="6" />
+      <path id="Subtract" d="M1603 680.001H1597V623.001H1556V617.001H1603V680.001ZM1526 623.001H1480V617.001H1526V623.001Z" fill="#A5A5A7" />
+      <path id="Subtract_2" d="M722 655H690V645H722V655ZM817 655H752V645H817V655ZM880 655H847V645H880V655Z" fill="#D9D9D9" />
+      <path id="Vector 331" d="M785 510V740" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 311" d="M880 510V740" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 313" d="M1000 510V740" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 314" d="M1000 650H1120" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 315" d="M1000 585H1120" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 330" d="M1390 80L1420 5H1520V80" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Subtract_3" d="M695 735H715V745H685V510H695V735ZM810 745H761V735H810V745ZM917 745H856V735H917V745ZM1125 745H963V735H1115V718H1125V745ZM1125 672H1115V641H1125V672ZM1125 595H1115V570H1125V595ZM1125 524H1115V510H1125V524Z" fill="#D9D9D9" />
+      <path id="Subtract_4" d="M1125 515.035L1119.96 515L689.965 512L690.035 502L1115 504.965V283H1125V515.035ZM885 205H1125V237H1115V215H875V80H885V205Z" fill="#D9D9D9" />
+      <path id="Subtract_5" d="M1520 85H1485V215H1225V182H1235V205H1475V85H1390V75H1520V85ZM1235 136H1225V12H1235V136Z" fill="#D9D9D9" />
+      <path id="Subtract_6" d="M1485 355H1225V335H1235V345H1475V210H1485V355ZM1235 289H1225V210H1235V289Z" fill="#D9D9D9" />
+      <path id="Subtract_7" d="M1485 745H1225V718H1235V735H1475V350H1485V745ZM1235 672H1225V350H1235V672Z" fill="#D9D9D9" />
+      <path id="Subtract_8" d="M1485 735H1595V675H1615.5V685H1605V745H1475V570H1485V735Z" fill="#D9D9D9" />
+      <path id="Subtract_9" d="M1685 740H1675V685H1663V675H1675V460H1685V740ZM1617 685H1600V675H1617V685Z" fill="#D9D9D9" />
+      <path id="Subtract_10" d="M1850 465H1765V570H1755V455H1850V465ZM1685 460H1675V230H1685V460Z" fill="#D9D9D9" />
+      <path id="Subtract_12" d="M1216.95 5.10124C1141.81 -5.20477 1052.98 8.04796 958.408 74.9997H685V895H695V84.9997H961.6L962.902 84.0719C1055.84 17.8311 1142.56 4.99203 1215.59 15.0084C1288.78 25.0473 1348.54 58.0966 1387.21 84.1471L1388.47 84.9997H1675V235H1795V465.001H1845V525.001H1905V845.5H1915V515.001H1855V455.001H1805V225H1685V80.0016C1685 80.0016 1685 79.9997 1680 79.9997H1685V74.9997H1525V44.9997H1515V74.9997H1391.52C1352.19 48.659 1291.46 15.3217 1216.95 5.10124ZM1915 927H1905V1325H1852.48L1693.98 1116.97L1692.48 1115H1633V1125H1687.52L1846.02 1333.03L1847.52 1335H1915V927ZM826.778 1225L695 1117.62V975H685V1122.38L686.842 1123.88L821.842 1233.88L823.221 1235H1042.14L1043.62 1233.45L1147.14 1125H1505V1115H1142.86L1141.38 1116.55L1037.86 1225H826.778Z" fill="#D9D9D9" />
+      <path id="Vector 449" d="M1346 1115V997.5H1277.5M1219.5 997.5H1146V1119" stroke="#A5A5A7" stroke-width="6" />
+      <path id="Subtract_13" d="M1505 1005H1455V1120H1445V995H1505V1005ZM1695 1120H1685V1005H1635V995H1695V1120Z" fill="#D9D9D9" />
+      <path id="Subtract_14" d="M706 995H690V985H706V995ZM805 995H782V985H795V885H690V875H805V995Z" fill="#D9D9D9" />
+      <path id="Subtract_20" d="M1125 210H1115V182H1125V210ZM1125 136H1115V12H1125V136Z" fill="#D9D9D9" />
+      <path id="Subtract_21" d="M1135 745H1120V735H1135V745ZM1230 745H1215V735H1230V745Z" fill="#D9D9D9" />
+      <path id="Vector 438" d="M113.5 765L136 765L136 721L475 721L475 5L333.5 4.99999M27.5 765L4.99997 765L4.99997 721L4.99998 413L4.99999 314.5M136 678.5L113.5 678.5M4.99997 678.5L27.5 678.5M294 4.99999L285 4.99999L285 413L136 413L136 314.5" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 440" d="M475 488L136 488L136 735" stroke="#A5A5A7" stroke-width="6" />
+      <path id="Vector 446" d="M475 366L445 366M342 4.99999L342 366L365 366" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 439" d="M475 488L435.189 488M136 735L136 578M136 532L136 488L389.407 488" stroke="#D9D9D9" stroke-width="10" />
+    </g>
+    <g id="Textes">
+      <text id="\xC3\x90\xC2\x90\xC3\x90\xC2\x92 4104" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="866.453" y="303.42">АВ 4104</tspan>
+      </text>
+      <text id="\xC3\x90\xC2\x90\xC3\x90\xC2\x92 4108" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1317.22" y="552.42">АВ 4108</tspan>
+      </text>
+      <text id="\xC3\x90\xC2\x90\xC3\x90\xC2\x92 4102" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="902.191" y="633.42">АВ 4102</tspan>
+      </text>
+      <text id="\xC3\x90\xC2\x90\xC3\x90\xC2\x92 4107" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1317.4" y="288.42">АВ 4107</tspan>
+      </text>
+      <text id="\xC3\x90\xC2\x90\xC3\x90\xC2\xB2 4106" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1317.13" y="127.42">АВ 4106</tspan>
+      </text>
+      <text id="\xC3\x90\xC2\x90\xC3\x90\xC2\xB2 4109" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1542.15" y="417.42">АВ 4109</tspan>
+      </text>
+      <text id="\xC3\x90\xC2\x90\xC3\x90\xC2\xB2 4103" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1023.3" y="702.42">АВ 4103</tspan>
+      </text>
+      <text id="\xC3\x90\xC2\x90\xC3\x90\xC2\xB2 4105" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="962.121" y="130.42">АВ 4105</tspan>
+      </text>
+      <text id="\xC3\x90\xC2\x90\xC3\x90\xC2\x92 2111" transform="translate(246 595)" fill="#A5A5A7" xml:space="preserve" font-family="GothamSSm" font-size="16" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="0.445312" y="15.58">ДЕЖУРНАЯ ЧАСТЬ</tspan>
+      </text>
+      <text id="\xC3\x90\xC2\x90\xC3\x90\xC2\x92 2113" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="16" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="39.2266" y="331.58">КОРПУС 2</tspan>
+      </text>
+      <text id="\xC3\x90\xC2\x90\xC3\x90\xC2\x92 4109" transform="translate(1829 847)" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="16" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="0.3125" y="15.58">КОРПУС 4</tspan>
+      </text>
+    </g>
+    <g id="Entrances">
+      <path id="1" d="M1120 270C1125.52 270 1130 265.523 1130 260C1130 254.477 1125.52 250 1120 250C1114.48 250 1110 254.477 1110 260C1110 265.523 1114.48 270 1120 270Z" fill="#9CBBFF" class="" />
+      <path id="2" d="M1120 169C1125.52 169 1130 164.523 1130 159C1130 153.477 1125.52 149 1120 149C1114.48 149 1110 153.477 1110 159C1110 164.523 1114.48 169 1120 169Z" fill="#9CBBFF" class="" />
+      <path id="3" d="M1230 169C1235.52 169 1240 164.523 1240 159C1240 153.477 1235.52 149 1230 149C1224.48 149 1220 153.477 1220 159C1220 164.523 1224.48 169 1230 169Z" fill="#9CBBFF" class="" />
+      <path id="4" d="M1230 322C1235.52 322 1240 317.523 1240 312C1240 306.477 1235.52 302 1230 302C1224.48 302 1220 306.477 1220 312C1220 317.523 1224.48 322 1230 322Z" fill="#9CBBFF" class="" />
+      <path id="5" d="M1120 557C1125.52 557 1130 552.523 1130 547C1130 541.477 1125.52 537 1120 537C1114.48 537 1110 541.477 1110 547C1110 552.523 1114.48 557 1120 557Z" fill="#9CBBFF" class="" />
+      <path id="6" d="M1120 628C1125.52 628 1130 623.523 1130 618C1130 612.477 1125.52 608 1120 608C1114.48 608 1110 612.477 1110 618C1110 623.523 1114.48 628 1120 628Z" fill="#9CBBFF" class="" />
+      <path id="7" d="M1120 705C1125.52 705 1130 700.523 1130 695C1130 689.477 1125.52 685 1120 685C1114.48 685 1110 689.477 1110 695C1110 700.523 1114.48 705 1120 705Z" fill="#9CBBFF" class="" />
+      <path id="8" d="M1230 705C1235.52 705 1240 700.523 1240 695C1240 689.477 1235.52 685 1230 685C1224.48 685 1220 689.477 1220 695C1220 700.523 1224.48 705 1230 705Z" fill="#9CBBFF" class="" />
+      <path id="9" d="M940 750C945.523 750 950 745.523 950 740C950 734.477 945.523 730 940 730C934.477 730 930 734.477 930 740C930 745.523 934.477 750 940 750Z" fill="#9CBBFF" class="" />
+      <path id="35" d="M1570 1010C1575.52 1010 1580 1005.52 1580 1000C1580 994.477 1575.52 990 1570 990C1564.48 990 1560 994.477 1560 1000C1560 1005.52 1564.48 1010 1570 1010Z" fill="#9CBBFF" class="" />
+      <path id="37" d="M1249 1007C1254.52 1007 1259 1002.52 1259 997C1259 991.477 1254.52 987 1249 987C1243.48 987 1239 991.477 1239 997C1239 1002.52 1243.48 1007 1249 1007Z" fill="#9CBBFF" class="" />
+      <path id="38" d="M943 1030C948.523 1030 953 1025.52 953 1020C953 1014.48 948.523 1010 943 1010C937.477 1010 933 1014.48 933 1020C933 1025.52 937.477 1030 943 1030Z" fill="#9CBBFF" class="" />
+      <path id="36" d="M743 1000C748.523 1000 753 995.523 753 990C753 984.477 748.523 980 743 980C737.477 980 733 984.477 733 990C733 995.523 737.477 1000 743 1000Z" fill="#9CBBFF" class="" />
+      <path id="10" d="M738 750C743.523 750 748 745.523 748 740C748 734.477 743.523 730 738 730C732.477 730 728 734.477 728 740C728 745.523 732.477 750 738 750Z" fill="#9CBBFF" class="" />
+      <path id="11" d="M833 750C838.523 750 843 745.523 843 740C843 734.477 838.523 730 833 730C827.477 730 823 734.477 823 740C823 745.523 827.477 750 833 750Z" fill="#9CBBFF" class="" />
+      <path id="12" d="M1640 691C1645.52 691 1650 686.523 1650 681C1650 675.477 1645.52 671 1640 671C1634.48 671 1630 675.477 1630 681C1630 686.523 1634.48 691 1640 691Z" fill="#9CBBFF" class="" />
+      <path id="39" d="M1905 896C1910.52 896 1915 891.523 1915 886C1915 880.477 1910.52 876 1905 876C1899.48 876 1895 880.477 1895 886C1895 891.523 1899.48 896 1905 896Z" fill="#9CBBFF" class="" />
+      <path id="13" d="M1717 433C1722.52 433 1727 428.523 1727 423C1727 417.477 1722.52 413 1717 413C1711.48 413 1707 417.477 1707 423C1707 428.523 1711.48 433 1717 433Z" fill="#9CBBFF" class="" />
+      <path id="32" d="M61 640C61 645.523 65.4772 650 71 650C76.5228 650 81 645.523 81 640C81 634.477 76.5228 630 71 630C65.4772 630 61 634.477 61 640Z" fill="#9CBBFF" class="" />
+      <path id="34" d="M61 324C61 329.523 65.4772 334 71 334C76.5228 334 81 329.523 81 324C81 318.477 76.5228 314 71 314C65.4772 314 61 318.477 61 324Z" fill="#9CBBFF" class="" />
+      <path id="33" d="M394 366C394 371.523 398.477 376 404 376C409.523 376 414 371.523 414 366C414 360.477 409.523 356 404 356C398.477 356 394 360.477 394 366Z" fill="#9CBBFF" class="" />
+    </g>
+    <g id="Icons">
+      <g id="Men">
+        <g id="Group 6">
+          <path id="Vector 200" d="M743.5 718.5L752 697H724L732.5 718.5" stroke="#9CBBFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Ellipse 9" d="M738 687C742.418 687 746 683.418 746 679C746 674.582 742.418 671 738 671C733.582 671 730 674.582 730 679C730 683.418 733.582 687 738 687Z" stroke="#9CBBFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="Woman">
+        <g id="Group 5">
+          <path id="Vector 200_2" d="M838.5 697L847 718.5H819L827.5 697" stroke="#F783CB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Ellipse 9_2" d="M833 687C837.418 687 841 683.418 841 679C841 674.582 837.418 671 833 671C828.582 671 825 674.582 825 679C825 683.418 828.582 687 833 687Z" stroke="#F783CB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="Men_2">
+        <g id="Group 6_2">
+          <path id="Vector 200_3" d="M1065.5 641.5L1074 620H1046L1054.5 641.5" stroke="#9CBBFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Ellipse 9_3" d="M1060 610C1064.42 610 1068 606.418 1068 602C1068 597.582 1064.42 594 1060 594C1055.58 594 1052 597.582 1052 602C1052 606.418 1055.58 610 1060 610Z" stroke="#9CBBFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="Woman_2">
+        <g id="Group 5_2">
+          <path id="Vector 200_4" d="M1065.5 549L1074 570.5H1046L1054.5 549" stroke="#F783CB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Ellipse 9_4" d="M1060 539C1064.42 539 1068 535.418 1068 531C1068 526.582 1064.42 523 1060 523C1055.58 523 1052 526.582 1052 531C1052 535.418 1055.58 539 1060 539Z" stroke="#F783CB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="Stair_2">
+        <g id="Stair frame_2">
+          <path id="Vector 152_2" d="M1780 323H1755V338H1740V353H1725V368H1700" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Vector 154_2" d="M1724 337L1727 323H1712M1727 323L1700 344" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Vector 155_2" d="M1756 354L1753 368H1768M1753 368L1780 347" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="Enter_3">
+        <path id="Rectangle 242_3" d="M56 732L46 732L46 696L94 696L94 732L82.5 732" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <g id="Group 26_3">
+          <path id="Vector 325_3" d="M69.5 745L69.5 713.3M76 723.3L69.5 713.3L63 723.3" stroke="#D9D9D9" stroke-width="3" stroke-miterlimit="1" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="Enter_3_2">
+        <path id="Rectangle 242_3_2" d="M1556 1084L1546 1084L1546 1048L1594 1048L1594 1084L1582.5 1084" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <g id="Group 26_3_2">
+          <path id="Vector 325_3_2" d="M1569.5 1097L1569.5 1065.3M1576 1075.3L1569.5 1065.3L1563 1075.3" stroke="#D9D9D9" stroke-width="3" stroke-miterlimit="1" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="Enter_3_3">
+        <path id="Rectangle 242_3_3" d="M756 924L766 924L766 960L718 960L718 924L729.5 924" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <g id="Group 26_3_3">
+          <path id="Vector 325_3_3" d="M742.5 911L742.5 942.7M736 932.7L742.5 942.7L749 932.7" stroke="#D9D9D9" stroke-width="3" stroke-miterlimit="1" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="\xD0\xA1rossing" clip-path="url(#clip1_14898_20034)">
+        <g id="Group 24">
+          <path id="Vector 320" d="M58.5 412.758L58.5 357" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" />
+          <path id="Vector 323" d="M83.5 413L83.5 357" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <g id="Group 25">
+          <circle id="Ellipse 36" cx="71" cy="396.5" r="1.5" transform="rotate(-90 71 396.5)" fill="#D9D9D9" />
+          <circle id="Ellipse 37" cx="71" cy="390.5" r="1.5" transform="rotate(-90 71 390.5)" fill="#D9D9D9" />
+          <circle id="Ellipse 38" cx="71" cy="384.5" r="1.5" transform="rotate(-90 71 384.5)" fill="#D9D9D9" />
+          <circle id="Ellipse 34" cx="71" cy="408.5" r="1.5" transform="rotate(-90 71 408.5)" fill="#D9D9D9" />
+          <circle id="Ellipse 39" cx="71" cy="378.5" r="1.5" transform="rotate(-90 71 378.5)" fill="#D9D9D9" />
+          <circle id="Ellipse 35" cx="71" cy="402.5" r="1.5" transform="rotate(-90 71 402.5)" fill="#D9D9D9" />
+          <circle id="Ellipse 40" cx="71" cy="372.5" r="1.5" transform="rotate(-90 71 372.5)" fill="#D9D9D9" />
+        </g>
+        <path id="Vector 325" d="M71 365.501L71 339.501M77.5 349.501L71 339.501L64.5 349.501" stroke="#D9D9D9" stroke-width="3" stroke-miterlimit="1" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="Stair frame">
+        <path id="Vector 152" d="M448 163H423V178H408V193H393V208H368" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path id="Vector 154" d="M392 177L395 163H380M395 163L368 184" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path id="Vector 155" d="M424 194L421 208H436M421 208L448 187" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="Coworking">
+        <path id="Vector 287" d="M921.5 1105.5L915.5 1116H941H966.5L960.5 1105.5M921.5 1105.5H960.5M921.5 1105.5V1095.5M960.5 1105.5V1097" stroke="#63E3D4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        <path id="Vector 288" d="M946 1084.5H936" stroke="#63E3D4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <rect id="Rectangle 60" x="921.5" y="1078.5" width="39" height="27" rx="4.5" stroke="#63E3D4" stroke-width="5" />
+      </g>
+      <g id="Food">
+        <g id="Group 22">
+          <path id="Vector 291" d="M1238 1079L1238 1029" stroke="#F0B771" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Vector 302" d="M1253 1079L1253 1029" stroke="#F0B771" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Vector 303" d="M1253 1029C1256 1029 1260.5 1034 1260 1043C1259.58 1050.5 1256 1056 1253 1056" stroke="#F0B771" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <path id="Vector 305" d="M1239 1047C1242 1047 1244 1046 1244 1040V1029" stroke="#F0B771" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <path id="Vector 306" d="M1237 1047C1234 1047 1232 1046 1232 1040V1029" stroke="#F0B771" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="\xD0\xA1rossing_2">
+        <g id="Group 24_2">
+          <path id="Vector 320_2" d="M1832.24 873.5H1888" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" />
+          <path id="Vector 323_2" d="M1832 898.5H1888" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" />
+        </g>
+        <g id="Group 25_2">
+          <circle id="Ellipse 36_2" cx="1848.5" cy="886" r="1.5" fill="#D9D9D9" />
+          <circle id="Ellipse 32" cx="1824.5" cy="886" r="1.5" fill="#D9D9D9" />
+          <circle id="Ellipse 37_2" cx="1854.5" cy="886" r="1.5" fill="#D9D9D9" />
+          <circle id="Ellipse 33" cx="1830.5" cy="886" r="1.5" fill="#D9D9D9" />
+          <circle id="Ellipse 38_2" cx="1860.5" cy="886" r="1.5" fill="#D9D9D9" />
+          <circle id="Ellipse 34_2" cx="1836.5" cy="886" r="1.5" fill="#D9D9D9" />
+          <circle id="Ellipse 39_2" cx="1866.5" cy="886" r="1.5" fill="#D9D9D9" />
+          <circle id="Ellipse 35_2" cx="1842.5" cy="886" r="1.5" fill="#D9D9D9" />
+          <circle id="Ellipse 40_2" cx="1872.5" cy="886" r="1.5" fill="#D9D9D9" />
+        </g>
+        <path id="Vector 325_2" d="M1879.5 886H1905.5M1895.5 892.5L1905.5 886L1895.5 879.5" stroke="#D9D9D9" stroke-width="3" stroke-miterlimit="1" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+    </g>
+  <defs>
+    <clipPath id="clip0_14898_20034">
+      <rect width="1915" height="1335" fill="white" />
+    </clipPath>
+    <clipPath id="clip1_14898_20034">
+      <rect width="85" height="60" fill="white" transform="translate(41 423) rotate(-90)" />
+    </clipPath>
+  </defs>
+</svg>

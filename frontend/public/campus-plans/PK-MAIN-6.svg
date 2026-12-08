@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2355" height="680" viewBox="0 0 2355 680" fill="none">
+<g id="PK-MAIN-6">
+<g id="Spaces">
+<path id="pk-609" d="M605 295V105H395V5H105V160H195V295H605Z" fill="#3B3C41" />
+<path id="pk-610" d="M605 105H800V295H605V105Z" fill="#3B3C41" />
+<path id="pk-611" d="M800 105H995V295H800V105Z" fill="#3B3C41" />
+<path id="pk-614" d="M1580 105H1380V295H1580V105Z" fill="#3B3C41" />
+<path id="pk-613" d="M1380 105H1185V295H1380V105Z" fill="#3B3C41" />
+<path id="pk-612" d="M1185 105H995V295H1185V105Z" fill="#3B3C41" />
+<path id="pk-608" d="M385 370H5V575H385V370Z" fill="#3B3C41" />
+<path id="pk-607" d="M1380 370H385V675H1380V370Z" fill="#3B3C41" />
+<path id="pk-606" d="M1765 370H1380V675H1765V370Z" fill="#3B3C41" />
+<path id="pk-605" d="M1960 390H1765V675H1960V390Z" fill="#3B3C41" />
+<path id="pk-604" d="M2155 600H1960V675H2155V600Z" fill="#3B3C41" />
+<path id="pk-603" d="M2350 515H2225V675H2350V515Z" fill="#3B3C41" />
+<path id="pk-601" d="M2350 309.998H2264V389.998H2350V309.998Z" fill="#3B3C41" />
+<path id="pk-602" d="M2350 390H2225V515H2350V390Z" fill="#3B3C41" />
+<path id="pk-600" d="M2170 389.998H2045V104.998H2170V389.998Z" fill="#3B3C41" />
+<path id="pk-617" d="M2045 240H1960V105H2045V240Z" fill="#3B3C41" />
+<path id="pk-616" d="M1960 295H1775V105H1960V295Z" fill="#3B3C41" />
+<path id="pk-615" d="M1775 295H1580V105H1775V295Z" fill="#3B3C41" />
+<path id="pk-main-6-stair-4" opacity="0.2" d="M2350 104.998H2170V309.998H2350V104.998Z" fill="#9CD9BC" />
+<path id="pk-main-6-stair-3" opacity="0.2" d="M105 5H5V295H105V5Z" fill="#9CD9BC" />
+</g>
+<g id="Walls">
+<path id="Subtract" fill-rule="evenodd" clip-rule="evenodd" d="M998 606V370H992V606H998ZM998 636H992V675H998V636Z" fill="#A5A5A7" />
+<path id="Subtract_2" fill-rule="evenodd" clip-rule="evenodd" d="M390 257V295H396V257H390ZM390 227H396V105H390V227Z" fill="#A5A5A7" />
+<path id="Vector 344" d="M2225 515H2350" stroke="#D9D9D9" stroke-width="10" />
+<path id="Vector 292" d="M5 105V295" stroke="#D9D9D9" stroke-width="10" />
+<path id="Vector 293" d="M105 5V295" stroke="#D9D9D9" stroke-width="10" />
+<path id="Vector 331" d="M105 160H195V295" stroke="#D9D9D9" stroke-width="10" />
+<path id="Vector 297" d="M605 105V295" stroke="#D9D9D9" stroke-width="10" />
+<path id="Vector 298" d="M995 105V295" stroke="#D9D9D9" stroke-width="10" />
+<path id="Vector 301" d="M1580 105V295" stroke="#D9D9D9" stroke-width="10" />
+<path id="Vector 332" d="M1380 105V295" stroke="#D9D9D9" stroke-width="10" />
+<path id="Vector 335" d="M1185 105V295" stroke="#D9D9D9" stroke-width="10" />
+<path id="Vector 333" d="M1960 105V295" stroke="#D9D9D9" stroke-width="10" />
+<path id="Vector 334" d="M2045 105V390" stroke="#D9D9D9" stroke-width="10" />
+<path id="Vector 310" d="M385 575V370" stroke="#D9D9D9" stroke-width="10" />
+<path id="Subtract_3" fill-rule="evenodd" clip-rule="evenodd" d="M725 300V290H571V300H725ZM771 300H922V290H771V300ZM525 290V300H161V290H525ZM15 300V290H5V300H15ZM95 300H115V290H95V300ZM968 300H1000V290H968V300Z" fill="#D9D9D9" />
+<path id="Vector 308" d="M5 575V370.5V295" stroke="#D9D9D9" stroke-width="10" />
+<path id="Subtract_4" fill-rule="evenodd" clip-rule="evenodd" d="M1715 300V290H1541V300H1715ZM1761 300H1965V290H1761V300ZM1495 290V300H1355V290H1495ZM1309 300V290H1155V300H1309ZM1109 290V300H995V290H1109Z" fill="#D9D9D9" />
+<path id="Vector 338" d="M2170 105V395" stroke="#D9D9D9" stroke-width="10" />
+<path id="Vector 332_2" d="M800 105V295" stroke="#D9D9D9" stroke-width="10" />
+<path id="Subtract_5" fill-rule="evenodd" clip-rule="evenodd" d="M1770 166V295H1780V166H1770ZM1770 120H1780V105H1770V120Z" fill="#D9D9D9" />
+<path id="Subtract_6" fill-rule="evenodd" clip-rule="evenodd" d="M2177 315V305H2175V315H2177ZM2257 315H2350V305H2257V315Z" fill="#D9D9D9" />
+<path id="Subtract_7" fill-rule="evenodd" clip-rule="evenodd" d="M2259 371V390H2269V371H2259ZM2259 325H2269V310H2259V325Z" fill="#D9D9D9" />
+<path id="Subtract_8" fill-rule="evenodd" clip-rule="evenodd" d="M2220 385H2225H2350V395H2230V444H2220V390V385ZM2220 604V490H2230V604H2220ZM2220 650V675H2230V650H2220Z" fill="#D9D9D9" />
+<path id="Subtract_9" fill-rule="evenodd" clip-rule="evenodd" d="M1960 605H2150V615H2160V600V595H2155H1960V605ZM2160 661H2150V675H2160V661Z" fill="#D9D9D9" />
+<path id="Subtract_10" fill-rule="evenodd" clip-rule="evenodd" d="M1965 540V390H1955V540H1965ZM1965 586H1955V675H1965V586Z" fill="#D9D9D9" />
+<path id="Subtract_11" fill-rule="evenodd" clip-rule="evenodd" d="M2077 395V385H2045V395H2077ZM2123 395H2175V385H2123V395Z" fill="#D9D9D9" />
+<path id="Subtract_12" fill-rule="evenodd" clip-rule="evenodd" d="M1979 245V235H1955V245H1979ZM2025 245H2045V235H2025V245Z" fill="#D9D9D9" />
+<path id="Subtract_13" fill-rule="evenodd" clip-rule="evenodd" d="M1405 375V365H491V375H1405ZM1451 375H1760V390V395H1765H1989V385H1770V370V365H1765H1451V375ZM445 365V375H65V365H445ZM19 375V365H5V375H19ZM2050 395H2035V385H2050V395Z" fill="#D9D9D9" />
+<path id="Subtract_14" fill-rule="evenodd" clip-rule="evenodd" d="M1180 362V370H1190V362H1180ZM1180 304H1190V295H1180V304Z" fill="#D9D9D9" />
+<path id="Subtract_15" fill-rule="evenodd" clip-rule="evenodd" d="M1385 605V370H1375V605H1385ZM1385 635H1375V675H1385V635Z" fill="#D9D9D9" />
+<path id="Subtract_16" fill-rule="evenodd" clip-rule="evenodd" d="M1770 421V390H1760V421H1770ZM1770 451H1760V675H1770V451Z" fill="#D9D9D9" />
+<path id="Vector 286" d="M2185 105H2350V305V455V675H2295H2185H1795H1595H1095H995H495H385V575H95H5V105V5H95H395V105H495H695H895H995H1095H1195H1595H1695H1795H2185Z" stroke="#D9D9D9" stroke-width="10" />
+</g>
+<g id="Texts">
+<text id="ÃÂÃÂ 608" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="160" y="480.42">ПК 608</tspan></text>
+<text id="ÃÂÃÂ 609" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="469" y="207.42">ПК 609</tspan></text>
+<text id="ÃÂÃÂ 610" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="669" y="207.42">ПК 610</tspan></text>
+<text id="ÃÂÃÂ 611" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="867" y="207.42">ПК 611</tspan></text>
+<text id="ÃÂÃÂ 612" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1058" y="207.42">ПК 612</tspan></text>
+<text id="ÃÂÃÂ 613" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1250" y="207.42">ПК 613</tspan></text>
+<text id="ÃÂÃÂ 614" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1448" y="207.42">ПК 614</tspan></text>
+<text id="ÃÂÃÂ 615" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1646" y="207.42">ПК 615</tspan></text>
+<text id="ÃÂÃÂ 616" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1835" y="207.42">ПК 616</tspan></text>
+<text id="ÃÂÃÂ 617" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1971" y="182.42">ПК 617</tspan></text>
+<text id="ÃÂÃÂ 600" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="2072" y="255.42">ПК 600</tspan></text>
+<text id="ÃÂÃÂ 601" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="2274" y="355.42">ПК 601</tspan></text>
+<text id="ÃÂÃÂ 602" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="2253" y="460.42">ПК 602</tspan></text>
+<text id="ÃÂÃÂ 603" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="2253" y="603.42">ПК 603</tspan></text>
+<text id="ÃÂÃÂ 604" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="2022" y="645.42">ПК 604</tspan></text>
+<text id="ÃÂÃÂ 605" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1828" y="540.42">ПК 605</tspan></text>
+<text id="ÃÂÃÂ 606" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="1537" y="530.42">ПК 606</tspan></text>
+<text id="ÃÂÃÂ 607" fill="#D9D9D9" style="white-space: pre" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em"><tspan x="667" y="530.42">ПК 607</tspan></text>
+</g>
+<g id="Entrances">
+<path id="7" d="M55 304.998C60.5228 304.998 65 300.521 65 294.998C65 289.475 60.5228 284.998 55 284.998C49.4772 284.998 45 289.475 45 294.998C45 300.521 49.4772 304.998 55 304.998Z" fill="#9CBBFF" />
+<path id="8" d="M42 380C47.5228 380 52 375.523 52 370C52 364.477 47.5228 360 42 360C36.4772 360 32 364.477 32 370C32 375.523 36.4772 380 42 380Z" fill="#9CBBFF" />
+<path id="10" d="M468 380C473.523 380 478 375.523 478 370C478 364.477 473.523 360 468 360C462.477 360 458 364.477 458 370C458 375.523 462.477 380 468 380Z" fill="#9CBBFF" />
+<path id="11" d="M548 305C553.523 305 558 300.523 558 295C558 289.477 553.523 285 548 285C542.477 285 538 289.477 538 295C538 300.523 542.477 305 548 305Z" fill="#9CBBFF" />
+<path id="26" d="M748 305C753.523 305 758 300.523 758 295C758 289.477 753.523 285 748 285C742.477 285 738 289.477 738 295C738 300.523 742.477 305 748 305Z" fill="#9CBBFF" />
+<path id="12" d="M1428 380C1433.52 380 1438 375.523 1438 370C1438 364.477 1433.52 360 1428 360C1422.48 360 1418 364.477 1418 370C1418 375.523 1422.48 380 1428 380Z" fill="#9CBBFF" />
+<path id="13" d="M945 305C950.523 305 955 300.523 955 295C955 289.477 950.523 285 945 285C939.477 285 935 289.477 935 295C935 300.523 939.477 305 945 305Z" fill="#9CBBFF" />
+<path id="14" d="M1132 305C1137.52 305 1142 300.523 1142 295C1142 289.477 1137.52 285 1132 285C1126.48 285 1122 289.477 1122 295C1122 300.523 1126.48 305 1132 305Z" fill="#9CBBFF" />
+<path id="15" d="M1332 305C1337.52 305 1342 300.523 1342 295C1342 289.477 1337.52 285 1332 285C1326.48 285 1322 289.477 1322 295C1322 300.523 1326.48 305 1332 305Z" fill="#9CBBFF" />
+<path id="16" d="M1518 305C1523.52 305 1528 300.523 1528 295C1528 289.477 1523.52 285 1518 285C1512.48 285 1508 289.477 1508 295C1508 300.523 1512.48 305 1518 305Z" fill="#9CBBFF" />
+<path id="18" d="M1776 153C1781.52 153 1786 148.523 1786 143C1786 137.477 1781.52 133 1776 133C1770.48 133 1766 137.477 1766 143C1766 148.523 1770.48 153 1776 153Z" fill="#9CBBFF" />
+<path id="19" d="M1738 305C1743.52 305 1748 300.523 1748 295C1748 289.477 1743.52 285 1738 285C1732.48 285 1728 289.477 1728 295C1728 300.523 1732.48 305 1738 305Z" fill="#9CBBFF" />
+<path id="20" d="M1960 573C1965.52 573 1970 568.523 1970 563C1970 557.477 1965.52 553 1960 553C1954.48 553 1950 557.477 1950 563C1950 568.523 1954.48 573 1960 573Z" fill="#9CBBFF" />
+<path id="22" d="M2002 250C2007.52 250 2012 245.523 2012 240C2012 234.477 2007.52 230 2002 230C1996.48 230 1992 234.477 1992 240C1992 245.523 1996.48 250 2002 250Z" fill="#9CBBFF" />
+<path id="23" d="M2225 477C2230.52 477 2235 472.523 2235 467C2235 461.477 2230.52 457 2225 457C2219.48 457 2215 461.477 2215 467C2215 472.523 2219.48 477 2225 477Z" fill="#9CBBFF" />
+<path id="29" d="M2225 637C2230.52 637 2235 632.523 2235 627C2235 621.477 2230.52 617 2225 617C2219.48 617 2215 621.477 2215 627C2215 632.523 2219.48 637 2225 637Z" fill="#9CBBFF" />
+<path id="24" d="M2100 400C2105.52 400 2110 395.523 2110 390C2110 384.477 2105.52 380 2100 380C2094.48 380 2090 384.477 2090 390C2090 395.523 2094.48 400 2100 400Z" fill="#9CBBFF" />
+<path id="27" d="M2155 648C2160.52 648 2165 643.523 2165 638C2165 632.477 2160.52 628 2155 628C2149.48 628 2145 632.477 2145 638C2145 643.523 2149.48 648 2155 648Z" fill="#9CBBFF" />
+<path id="25" d="M2217 319.998C2222.52 319.998 2227 315.521 2227 309.998C2227 304.475 2222.52 299.998 2217 299.998C2211.48 299.998 2207 304.475 2207 309.998C2207 315.521 2211.48 319.998 2217 319.998Z" fill="#9CBBFF" />
+<path id="28" d="M2264 358C2269.52 358 2274 353.523 2274 348C2274 342.477 2269.52 338 2264 338C2258.48 338 2254 342.477 2254 348C2254 353.523 2258.48 358 2264 358Z" fill="#9CBBFF" />
+</g>
+<g id="Icons">
+<g id="Doors">
+<path id="Vector 301_2" d="M61 304L89 297H95" stroke="#A5A5A7" stroke-width="6" />
+<path id="Vector 302" d="M49 304L21 297H15" stroke="#A5A5A7" stroke-width="6" />
+</g>
+<g id="Doors_2">
+<path id="Vector 301_3" d="M2223 316.998L2251 309.998H2257" stroke="#A5A5A7" stroke-width="6" />
+<path id="Vector 302_2" d="M2211 316.998L2183 309.998H2177" stroke="#A5A5A7" stroke-width="6" />
+</g>
+<g id="Stair">
+<g id="Stair frame">
+<path id="Vector 152" d="M95 127H70V142H55V157H40V172H15" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path id="Vector 154" d="M39 141L42 127H27M42 127L15 148" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path id="Vector 155" d="M71 158L68 172H83M68 172L95 151" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<g id="Stair_2">
+<g id="Stair frame_2">
+<path id="Vector 152_2" d="M2297 187H2272V202H2257V217H2242V232H2217" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path id="Vector 154_2" d="M2241 201L2244 187H2229M2244 187L2217 208" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path id="Vector 155_2" d="M2273 218L2270 232H2285M2270 232L2297 211" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+</g>
+</g>
+</svg>

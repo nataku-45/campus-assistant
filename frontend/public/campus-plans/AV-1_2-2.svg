@@ -1,0 +1,411 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3005" height="1205" viewBox="0 0 3005 1205" fill="none" class="map source-graph-hidden entrances-editing" aria-label="BS Territory" preserveAspectRatio="xMidYMid meet">
+  <g id="AV-1_2-2" clip-path="url(#clip0_14898_17117)">
+    <g id="Spaces">
+      <path id="av-2-2-stair-1" opacity="0.2" d="M125 5H5V195H125V5Z" fill="#9CD9BC" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-3" />
+      <path id="av-2216" d="M395 5H125V195H395V5Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-0" />
+      <path id="av-2217" d="M665 5H395V195H665V5Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-2" />
+      <path id="av-2221" d="M1205 5H1115V195H1205V5Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-0" />
+      <path id="av-2218" d="M935 5H665V195H935V5Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-3" />
+      <path id="av-2219" d="M1020 5H935V195H1020V5Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-5" />
+      <path id="av-2220" d="M1115 5H1020V195H1115V5Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-4" />
+      <path id="av-2222" d="M1295 5H1205V195H1295V5Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-2" />
+      <path id="av-2224" d="M1650 5H1385V195H1650V5Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-4" />
+      <path id="av-2223" d="M1385 5H1295V195H1385V5Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-3" />
+      <path id="av-2224a" d="M1650 195H1465V285H1650V195Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-5" />
+      <path id="av-2-2-stair-2" opacity="0.2" d="M1650 485H1465V285H1650V485ZM1528 345V424H1600V345H1528Z" fill="#9CD9BC" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-0" />
+      <path id="av-2-2-lift-1" opacity="0.2" d="M1600 345H1528V424H1600V345Z" fill="#A091F8" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-1" />
+      <path id="av-2225" d="M1465 410H1375V485H1465V410Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-6" />
+      <path id="av-2221_2" d="M1375 285H1205V485H1375V285Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-4" />
+      <path id="av-2202" d="M1030 285H935V481H1030V285Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-6" />
+      <path id="av-2201" d="M1205 285H1075V485H1205V285Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-1" />
+      <path id="av-2204" d="M935 285H665V485H935V285Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-5" />
+      <path id="av-2205" d="M665 285H395V485H665V285Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-1" />
+      <path id="av-2206" d="M395 285H305V485H395V285Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-6" />
+      <path id="av-2-2-wcu" opacity="0.2" d="M305 285H220V485H305V285Z" fill="#A091F8" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-2" />
+      <path id="av-2206b" d="M220 285H115V485H220V285Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-0" />
+      <path id="av-2206A" d="M115 285H5V485H115V285Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-1" />
+      <path id="!av-2208" d="M125 605H5V730H125V605Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-3" />
+      <path id="!av-2207" d="M125 605H5V485H125V605Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-2" />
+      <path id="!av-1210" d="M630 890H500V1005H630V890Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-5" />
+      <path id="!" d="M753 620H421V890H753V620Z" fill="#3B3C41" />
+      <path id="!av-1211" d="M860 620H755V890H860V620Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-6" />
+      <path id="!av-1209" d="M860 1005H710V1200H860V1005Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-4" />
+      <path id="!av-1208" d="M859 1005H1000V1200H859V1005Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-1" />
+      <path id="!av-1207" d="M860 1005H1000V1200H860V1005Z" fill="#3B3C41" />
+      <path id="!av-1212" d="M860 620H1000V890H860V620Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-0" />
+      <path id="av-1-2-stair-3" opacity="0.2" d="M1200 1005H1000V1200H1200V1005Z" fill="#9CD9BC" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-4" />
+      <path id="av-1206a" d="M1465 1005H1200V1200H1465V1005Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-6" />
+      <path id="av-1205" d="M1730 1005H1465V1200H1730V1005Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-0" />
+      <path id="av-1201" d="M1870 1005H1730V1200H1870V1005Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-2" />
+      <path id="av-1203" d="M1980 1005H1870V1200H1980V1005Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-4" />
+      <path id="av-1202" d="M2090 1005H1980V1200H2090V1005Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-5" />
+      <path id="av-1201_2" d="M2360 1005H2090V1200H2360V1005Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-6" />
+      <path id="!_2" d="M2630 1005H2530V1200H2630V1005Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-1" />
+      <path id="av-1220" d="M2715 1005H2535V915H2715V1005Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-0" />
+      <path id="av-1-2-stair-4" opacity="0.2" d="M2535 740H2355V915H2535V740Z" fill="#9CD9BC" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-6" />
+      <path id="av-1218" d="M2355 740H2090V915H2355V740Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-0" />
+      <path id="av-1217" d="M2090 740H1930V915H2090V740Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-2" />
+      <path id="av-1216" d="M1930 740H1840V915H1930V740Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-unbound" />
+      <path id="av-1215" d="M1840 740H1730V915H1840V740Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-3" />
+      <path id="av-1214" d="M1730 740H1465V915H1730V740Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-1" />
+      <path id="av-1213" d="M1465 740H1200V915H1465V740Z" fill="#3B3C41" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-5" />
+      <path id="av-1-2-lift-2" opacity="0.2" d="M1065 740H1000V805H1065V740Z" fill="#A091F8" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-5" />
+      <path id="av-1-2-lift-3" opacity="0.2" d="M1200 740H1135V805H1200V740Z" fill="#A091F8" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-4" />
+      <path id="av-1-2-lift-4" opacity="0.2" d="M1135 740H1065V805H1135V740Z" fill="#A091F8" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-3" />
+      <path id="av-1-2-lift-5" opacity="0.2" d="M2417 1115H2360V1185H2417V1115Z" fill="#A091F8" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-3" />
+      <path id="av-1-2-lift-6" opacity="0.2" d="M2530 1115H2476V1185H2530V1115Z" fill="#A091F8" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-2" />
+      <path id="av-1-2-lift-7" opacity="0.2" d="M2473 1115H2417V1185H2473V1115Z" fill="#A091F8" class="entrance-binding-highlight entrance-binding-space entrance-binding-pair-1" />
+    </g>
+    <g id="Walls">
+      <path id="Subtract" d="M2273 1200H2267V1170H2273V1200ZM2273 1140H2267V1065H2273V1140ZM2273 1035H2267V1005H2273V1035Z" fill="#A5A5A7" />
+      <path id="Subtract_2" d="M1553 285H1547V255H1553V285ZM1553 225H1547V195H1553V225Z" fill="#A5A5A7" />
+      <path id="Vector 1" d="M125 5V195" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 4" d="M395 5V195" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 6" d="M665 5V195" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 8" d="M935 5V195" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 9" d="M1205 5V195" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 15" d="M1205 285V485" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 210" d="M1075 285V485" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 209" d="M1030 285V485" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 17" d="M935 285V485" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 19" d="M665 285V485" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 21" d="M305 285V485" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 204" d="M395 285V485" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 22" d="M220 285V485" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 23" d="M115 285V485" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 52" d="M1465 740V915" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 54" d="M1730 740V915" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 55" d="M1930 740V915" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 206" d="M1840 740V915" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 58" d="M2355 740V915" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 60" d="M2625 740V915" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 56" d="M2090 740V915" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 43" d="M1465 1005V1200" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 44" d="M1730 1005V1200" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 45" d="M1870 1005V1200" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 47" d="M2090 1005V1200" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 48" d="M1980 1005V1200" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 51" d="M2630 1005V1200" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 73" d="M1065 740V805" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 74" d="M1135 740V805" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 75" d="M2417 1115V1185" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 76" d="M2473 1115V1185" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Subtract_3" d="M1392 415H1375V405H1392V415ZM1465 415H1438V405H1465V415Z" fill="#D9D9D9" />
+      <path id="Subtract_4" d="M1470 285H1460V263H1470V285ZM1470 217H1460V195H1470V217Z" fill="#D9D9D9" />
+      <path id="Subtract_5" d="M1603 427H1525V409H1531V421H1597V348H1531V363H1525V342H1603V427Z" fill="#A5A5A7" />
+      <path id="Subtract_6" d="M1011 810H1000V800H1011V810ZM1080 810H1057V800H1080V810ZM1143 810H1120V800H1143V810ZM1200 810H1189V800H1200V810Z" fill="#D9D9D9" />
+      <path id="Subtract_7" d="M1205 1201H1195V1000H1205V1201ZM1205 920H1195V741H1205V920Z" fill="#D9D9D9" />
+      <path id="Subtract_8" d="M1347 920H1200V910H1347V920ZM1667 920H1393V910H1667V920ZM1757 920H1713V910H1757V920ZM1960 920H1803V910H1960V920ZM2257 920H2006V910H2257V920ZM2405 920H2303V910H2405V920ZM2715 920H2485V910H2715V920Z" fill="#D9D9D9" />
+      <path id="Subtract_9" d="M1470 485H1460V405H1470V485ZM1650 290H1470V325H1460V280H1650V290Z" fill="#D9D9D9" />
+      <path id="Vector 203" d="M1115 195V5" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Subtract_10" d="M1380 485H1370V290H1303V280H1380V485ZM49 290H0V280H49V290ZM158 290H95V280H158V290ZM237 290H204V280H237V290ZM417 290H365V280H417V290ZM682 290H463V280H682V290ZM952 290H728V280H952V290ZM1099 290H998V280H1099V290ZM1257 290H1145V280H1257V290ZM319 290H283V280H319V290Z" fill="#D9D9D9" />
+      <path id="Subtract_11" d="M2535 1185H2525V1063H2535V1185ZM2657 1010H2535V1017H2525V1000H2657V1010ZM2715 1010H2703V1000H2715V1010Z" fill="#D9D9D9" />
+      <path id="Subtract_12" d="M2365 1120H2360V1110H2365V1120ZM2422 1120H2411V1110H2422V1120ZM2530 1120H2525V1110H2530V1120ZM2479 1120H2468V1110H2479V1120Z" fill="#D9D9D9" />
+      <path id="Subtract_13" d="M2365 1185H2355V1010H2159V1000H2365V1185ZM1257 1010H1200V1000H1257V1010ZM1667 1010H1303V1000H1667V1010ZM1762 1010H1713V1000H1762V1010ZM1897 1010H1808V1000H1897V1010ZM2022 1010H1943V1000H2022V1010ZM2113 1010H2068V1000H2113V1010Z" fill="#D9D9D9" />
+      <path id="Subtract_14" d="M2720 1200H2710V998H2720V1200ZM2720 968H2710V952H2720V968ZM2720 922H2710V740H2720V922Z" fill="#D9D9D9" />
+      <path id="Vector 208" d="M2715 960H3000" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Subtract_15" d="M25 200H7V190H25V200ZM322 200H105V190H322V200ZM592 200H368V190H592V200ZM720 200H638V190H720V200ZM960 200H766V190H960V200ZM1136 200H1083V190H1136V200ZM1225 200H1182V190H1225V200ZM1312 200H1271V190H1312V200ZM1426 200H1358V190H1426V200ZM1652 200H1456V190H1652V200ZM1037 200H1006V190H1037V200Z" fill="#D9D9D9" />
+      <path id="Subtract_16" d="M2540 1005H2530V977H2540V1005ZM2540 947H2530V740H2540V947Z" fill="#D9D9D9" />
+      <path id="Subtract_17" d="M495 1000H310V485H300V1010H643V1000H505V895H785V885H425V625H995V743.5H1005V615H415V895H495V1000ZM697 1010H760V1000H697V1010ZM806 1010H900V1000H806V1010ZM946 1010H1000V1000H946V1010ZM831 895H900V885H831V895ZM946 895H1000V885H946V895Z" fill="#D9D9D9" />
+      <path id="Subtract_18" d="M855 1200H865V1004H855V1200ZM865 889V620H855V889H865ZM625 1005H635V965H625V1005ZM625 935H635V890H625V935ZM749 890H759V620H749V890Z" fill="#D9D9D9" />
+      <path id="Subtract_19" d="M2525 1205H3005V735H995V830H1005V745H2995V1195H2535V1180H2355V1195H1005V1000H995V1205H2365V1190H2525V1205ZM995 895H1005V874.5V860H995V895ZM0 490H1655V0H0V490ZM1645 480H10V10H1015V195H1025V10H1290V195H1300V10H1380V195H1390V10H1645V480Z" fill="#D9D9D9" />
+      <path id="Subtract_20" d="M130 725H150V1037.02L267.382 1100.6L270 1102.02V1200H260V1107.98L142.618 1044.4L140 1042.98V735H5V725H120V675H130V725ZM130 645H120V610H5V600H120V560H130V645ZM130 530H120V485H130V530Z" fill="#D9D9D9" />
+      <path id="Vector 210_2" d="M5 485V1200H1000" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 213" d="M220 485V650H305" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 216" d="M710 1005V1200" stroke="#D9D9D9" stroke-width="10" />
+      <path id="Vector 217" d="M710 1005V1200" stroke="#D9D9D9" stroke-width="10" />
+    </g>
+    <g id="Textes">
+      <text id="ÃÂÃÂ 2216" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="240.477" y="111.42">АВ 2216</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2217" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="505.051" y="112.42">АВ 2217</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2221" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1251.42" y="396.42">АВ 2221</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2204" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="744.117" y="399.42">АВ 2204</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2218" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="766.07" y="111.42">АВ 2218</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2223" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1301.26" y="116.42">АВ 2223</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2224" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1450.16" y="116.42">АВ 2224</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2225" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1383.18" y="456.42">АВ 2225</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2201" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1116.12" y="391.42">АВ 2201</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2205" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="475.285" y="396.42">АВ 2205</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2206" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="311.293" y="396.42">АВ 2206</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2206ÃÂ°" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="14.4375" y="396.42">АВ 2206А</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1206a" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1290.23" y="1111.42">АВ 1206A</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1213" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1296.34" y="836.42">АВ 1213</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1205" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1561.08" y="1111.42">АВ 1205</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1214" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1563.09" y="833.42">АВ 1214</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1201" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1753.42" y="1111.42">АВ 1201</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1215" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1751.26" y="836.42">АВ 1215</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1216" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1847.27" y="836.42">АВ 1216</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1203" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1887.25" y="1111.42">АВ 1203</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1202" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1987.15" y="1111.42">АВ 1202</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1201_2" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="2150.42" y="1111.42">АВ 1201</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1217" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1971.34" y="836.42">АВ 1217</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1218" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="2206.36" y="837.42">АВ 1218</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1220" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="2591.03" y="971.42">АВ 1220</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2207" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="16.0664" y="546.42">АВ 2207</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2208" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="19.3867" y="666.42">АВ 2208</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1210" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="523.324" y="956.42">АВ 1210</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1212" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="896.215" y="812.42">АВ 1212</tspan>
+      </text>
+      <text id="ÃÂÃÂ 1209" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="746.109" y="1104.42">АВ 1209</tspan>
+      </text>
+      <g id="ÃÂÃÂ 1208Ã¢ÂÂ¨ÃÂÃÂ 1207">
+        <text id="ÐÐ 1208" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+          <tspan x="896.18" y="1101.42">АВ 1208 </tspan>
+        </text>
+        <text id="ÐÐ 1207" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+          <tspan x="895.359" y="1130.42">АВ 1207</tspan>
+        </text>
+      </g>
+      <text id="ÃÂÃÂ 1211" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="770.008" y="812.42">АВ 1211</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2206ÃÂ±" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="122.418" y="396.42">АВ 2206Б</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2222" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1213.13" y="116.42">АВ 2222</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2221_2" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1123.42" y="116.42">АВ 2221</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2220" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1027.24" y="116.42">АВ 2220</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2219" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="941" y="116.42">АВ 2219</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2202" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="945.355" y="395.42">АВ 2202</tspan>
+      </text>
+      <text id="ÃÂÃÂ 2224ÃÂ" fill="#D9D9D9" xml:space="preserve" font-family="GothamSSm" font-size="24" font-weight="bold" letter-spacing="0em" style="white-space: pre;">
+        <tspan x="1491.3" y="248.42">АВ 2224А</tspan>
+      </text>
+    </g>
+    <g id="Entrances">
+      <path id="2" d="M345 205C350.523 205 355 200.523 355 195C355 189.477 350.523 185 345 185C339.477 185 335 189.477 335 195C335 200.523 339.477 205 345 205Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-0" />
+      <path id="19" d="M440 295C445.523 295 450 290.523 450 285C450 279.477 445.523 275 440 275C434.477 275 430 279.477 430 285C430 290.523 434.477 295 440 295Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-1" />
+      <path id="3" d="M615 205C620.523 205 625 200.523 625 195C625 189.477 620.523 185 615 185C609.477 185 605 189.477 605 195C605 200.523 609.477 205 615 205Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-2" />
+      <path id="4" d="M743 205C748.523 205 753 200.523 753 195C753 189.477 748.523 185 743 185C737.477 185 733 189.477 733 195C733 200.523 737.477 205 743 205Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-3" />
+      <path id="6" d="M1060 205C1065.52 205 1070 200.523 1070 195C1070 189.477 1065.52 185 1060 185C1054.48 185 1050 189.477 1050 195C1050 200.523 1054.48 205 1060 205Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-4" />
+      <path id="5" d="M983 205C988.523 205 993 200.523 993 195C993 189.477 988.523 185 983 185C977.477 185 973 189.477 973 195C973 200.523 977.477 205 983 205Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-5" />
+      <path id="17" d="M975 295C980.523 295 985 290.523 985 285C985 279.477 980.523 275 975 275C969.477 275 965 279.477 965 285C965 290.523 969.477 295 975 295Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-6" />
+      <path id="7" d="M1159 205C1164.52 205 1169 200.523 1169 195C1169 189.477 1164.52 185 1159 185C1153.48 185 1149 189.477 1149 195C1149 200.523 1153.48 205 1159 205Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-0" />
+      <path id="16" d="M1122 295C1127.52 295 1132 290.523 1132 285C1132 279.477 1127.52 275 1122 275C1116.48 275 1112 279.477 1112 285C1112 290.523 1116.48 295 1122 295Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-1" />
+      <path id="8" d="M1248 205C1253.52 205 1258 200.523 1258 195C1258 189.477 1253.52 185 1248 185C1242.48 185 1238 189.477 1238 195C1238 200.523 1242.48 205 1248 205Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-2" />
+      <path id="9" d="M1335 205C1340.52 205 1345 200.523 1345 195C1345 189.477 1340.52 185 1335 185C1329.48 185 1325 189.477 1325 195C1325 200.523 1329.48 205 1335 205Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-3" />
+      <path id="10" d="M1441 205C1446.52 205 1451 200.523 1451 195C1451 189.477 1446.52 185 1441 185C1435.48 185 1431 189.477 1431 195C1431 200.523 1435.48 205 1441 205Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-4" />
+      <path id="18" d="M705 295C710.523 295 715 290.523 715 285C715 279.477 710.523 275 705 275C699.477 275 695 279.477 695 285C695 290.523 699.477 295 705 295Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-5" />
+      <path id="20" d="M342 295C347.523 295 352 290.523 352 285C352 279.477 347.523 275 342 275C336.477 275 332 279.477 332 285C332 290.523 336.477 295 342 295Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-6" />
+      <path id="22" d="M181 295C186.523 295 191 290.523 191 285C191 279.477 186.523 275 181 275C175.477 275 171 279.477 171 285C171 290.523 175.477 295 181 295Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-0" />
+      <path id="23" d="M72 295C77.5228 295 82 290.523 82 285C82 279.477 77.5228 275 72 275C66.4772 275 62 279.477 62 285C62 290.523 66.4772 295 72 295Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-1" />
+      <path id="24" d="M125 555C130.523 555 135 550.523 135 545C135 539.477 130.523 535 125 535C119.477 535 115 539.477 115 545C115 550.523 119.477 555 125 555Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-2" />
+      <path id="25" d="M125 670C130.523 670 135 665.523 135 660C135 654.477 130.523 650 125 650C119.477 650 115 654.477 115 660C115 665.523 119.477 670 125 670Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-3" />
+      <path id="27" d="M783 1015C788.523 1015 793 1010.52 793 1005C793 999.477 788.523 995 783 995C777.477 995 773 999.477 773 1005C773 1010.52 777.477 1015 783 1015Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-4" />
+      <path id="26" d="M630 960C635.523 960 640 955.523 640 950C640 944.477 635.523 940 630 940C624.477 940 620 944.477 620 950C620 955.523 624.477 960 630 960Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-5" />
+      <path id="29" d="M808 900C813.523 900 818 895.523 818 890C818 884.477 813.523 880 808 880C802.477 880 798 884.477 798 890C798 895.523 802.477 900 808 900Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-6" />
+      <path id="30" d="M923 900C928.523 900 933 895.523 933 890C933 884.477 928.523 880 923 880C917.477 880 913 884.477 913 890C913 895.523 917.477 900 923 900Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-0" />
+      <path id="28" d="M923 1015C928.523 1015 933 1010.52 933 1005C933 999.477 928.523 995 923 995C917.477 995 913 999.477 913 1005C913 1010.52 917.477 1015 923 1015Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-1" />
+      <path id="40" d="M1983 925C1988.52 925 1993 920.523 1993 915C1993 909.477 1988.52 905 1983 905C1977.48 905 1973 909.477 1973 915C1973 920.523 1977.48 925 1983 925Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-2" />
+      <path id="1" d="M65 162C70.5228 162 75 157.523 75 152C75 146.477 70.5228 142 65 142C59.4772 142 55 146.477 55 152C55 157.523 59.4772 162 65 162Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-3" />
+      <path id="15" d="M1280 295C1285.52 295 1290 290.523 1290 285C1290 279.477 1285.52 275 1280 275C1274.48 275 1270 279.477 1270 285C1270 290.523 1274.48 295 1280 295Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-4" />
+      <path id="11" d="M1465 250C1470.52 250 1475 245.523 1475 240C1475 234.477 1470.52 230 1465 230C1459.48 230 1455 234.477 1455 240C1455 245.523 1459.48 250 1465 250Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-5" />
+      <path id="14" d="M1415 420C1420.52 420 1425 415.523 1425 410C1425 404.477 1420.52 400 1415 400C1409.48 400 1405 404.477 1405 410C1405 415.523 1409.48 420 1415 420Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-6" />
+      <path id="12" d="M1500 398C1505.52 398 1510 393.523 1510 388C1510 382.477 1505.52 378 1500 378C1494.48 378 1490 382.477 1490 388C1490 393.523 1494.48 398 1500 398Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-0" />
+      <path id="13" d="M1528 398C1533.52 398 1538 393.523 1538 388C1538 382.477 1533.52 378 1528 378C1522.48 378 1518 382.477 1518 388C1518 393.523 1522.48 398 1528 398Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-1" />
+      <path id="21" d="M260 295C265.523 295 270 290.523 270 285C270 279.477 265.523 275 260 275C254.477 275 250 279.477 250 285C250 290.523 254.477 295 260 295Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-2" />
+      <path id="31" d="M1099 815C1104.52 815 1109 810.523 1109 805C1109 799.477 1104.52 795 1099 795C1093.48 795 1089 799.477 1089 805C1089 810.523 1093.48 815 1099 815Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-3" />
+      <path id="32" d="M1099 1060C1104.52 1060 1109 1055.52 1109 1050C1109 1044.48 1104.52 1040 1099 1040C1093.48 1040 1089 1044.48 1089 1050C1089 1055.52 1093.48 1060 1099 1060Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-4" />
+      <path id="34" d="M1370 925C1375.52 925 1380 920.523 1380 915C1380 909.477 1375.52 905 1370 905C1364.48 905 1360 909.477 1360 915C1360 920.523 1364.48 925 1370 925Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-5" />
+      <path id="33" d="M1280 1015C1285.52 1015 1290 1010.52 1290 1005C1290 999.477 1285.52 995 1280 995C1274.48 995 1270 999.477 1270 1005C1270 1010.52 1274.48 1015 1280 1015Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-6" />
+      <path id="35" d="M1690 1015C1695.52 1015 1700 1010.52 1700 1005C1700 999.477 1695.52 995 1690 995C1684.48 995 1680 999.477 1680 1005C1680 1010.52 1684.48 1015 1690 1015Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-0" />
+      <path id="36" d="M1690 925C1695.52 925 1700 920.523 1700 915C1700 909.477 1695.52 905 1690 905C1684.48 905 1680 909.477 1680 915C1680 920.523 1684.48 925 1690 925Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-1" />
+      <path id="37" d="M1785 1015C1790.52 1015 1795 1010.52 1795 1005C1795 999.477 1790.52 995 1785 995C1779.48 995 1775 999.477 1775 1005C1775 1010.52 1779.48 1015 1785 1015Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-2" />
+      <path id="38" d="M1780 925C1785.52 925 1790 920.523 1790 915C1790 909.477 1785.52 905 1780 905C1774.48 905 1770 909.477 1770 915C1770 920.523 1774.48 925 1780 925Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-3" />
+      <path id="39" d="M1920 1015C1925.52 1015 1930 1010.52 1930 1005C1930 999.477 1925.52 995 1920 995C1914.48 995 1910 999.477 1910 1005C1910 1010.52 1914.48 1015 1920 1015Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-4" />
+      <path id="41" d="M2045 1015C2050.52 1015 2055 1010.52 2055 1005C2055 999.477 2050.52 995 2045 995C2039.48 995 2035 999.477 2035 1005C2035 1010.52 2039.48 1015 2045 1015Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-5" />
+      <path id="42" d="M2136 1015C2141.52 1015 2146 1010.52 2146 1005C2146 999.477 2141.52 995 2136 995C2130.48 995 2126 999.477 2126 1005C2126 1010.52 2130.48 1015 2136 1015Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-6" />
+      <path id="43" d="M2280 925C2285.52 925 2290 920.523 2290 915C2290 909.477 2285.52 905 2280 905C2274.48 905 2270 909.477 2270 915C2270 920.523 2274.48 925 2280 925Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-0" />
+      <path id="45" d="M2445 1125C2450.52 1125 2455 1120.52 2455 1115C2455 1109.48 2450.52 1105 2445 1105C2439.48 1105 2435 1109.48 2435 1115C2435 1120.52 2439.48 1125 2445 1125Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-1" />
+      <path id="48" d="M2502 1125C2507.52 1125 2512 1120.52 2512 1115C2512 1109.48 2507.52 1105 2502 1105C2496.48 1105 2492 1109.48 2492 1115C2492 1120.52 2496.48 1125 2502 1125Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-2" />
+      <path id="49" d="M2388 1125C2393.52 1125 2398 1120.52 2398 1115C2398 1109.48 2393.52 1105 2388 1105C2382.48 1105 2378 1109.48 2378 1115C2378 1120.52 2382.48 1125 2388 1125Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-3" />
+      <path id="50" d="M1166 815C1171.52 815 1176 810.523 1176 805C1176 799.477 1171.52 795 1166 795C1160.48 795 1156 799.477 1156 805C1156 810.523 1160.48 815 1166 815Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-4" />
+      <path id="51" d="M1034 815C1039.52 815 1044 810.523 1044 805C1044 799.477 1039.52 795 1034 795C1028.48 795 1024 799.477 1024 805C1024 810.523 1028.48 815 1034 815Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-5" />
+      <path id="44" d="M2445 890C2450.52 890 2455 885.523 2455 880C2455 874.477 2450.52 870 2445 870C2439.48 870 2435 874.477 2435 880C2435 885.523 2439.48 890 2445 890Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-6" />
+      <path id="47" d="M2535 971C2540.52 971 2545 966.523 2545 961C2545 955.477 2540.52 951 2535 951C2529.48 951 2525 955.477 2525 961C2525 966.523 2529.48 971 2535 971Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-0" />
+      <path id="46" d="M2530 1050C2535.52 1050 2540 1045.52 2540 1040C2540 1034.48 2535.52 1030 2530 1030C2524.48 1030 2520 1034.48 2520 1040C2520 1045.52 2524.48 1050 2530 1050Z" fill="#9CBBFF" class="entrance-binding-highlight entrance-binding-entrance entrance-binding-pair-1" />
+    </g>
+    <g id="Icons">
+      <g id="Stair">
+        <g id="Stair frame">
+          <path id="Vector 152" d="M105 78H80V93H65V108H50V123H25" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Vector 154" d="M49 92L52 78H37M52 78L25 99" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Vector 155" d="M81 109L78 123H93M78 123L105 102" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="Stair_2">
+        <g id="Stair frame_2">
+          <path id="Vector 152_2" d="M1588.76 302.224H1573.29V311.408H1564V320.592H1554.71V329.776H1539.24" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Vector 154_2" d="M1554.1 310.796L1555.95 302.224H1546.67M1555.95 302.224L1539.24 315.082" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Vector 155_2" d="M1573.9 321.204L1572.05 329.776H1581.33M1572.05 329.776L1588.76 316.918" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="Stair_3">
+        <g id="Stair frame_3">
+          <path id="Vector 152_3" d="M1589.76 440.224H1574.29V449.408H1565V458.592H1555.71V467.776H1540.24" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Vector 154_3" d="M1555.1 448.796L1556.95 440.224H1547.67M1556.95 440.224L1540.24 453.082" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Vector 155_3" d="M1574.9 459.204L1573.05 467.776H1582.33M1573.05 467.776L1589.76 454.918" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="Stair_4">
+        <g id="Stair frame_4">
+          <path id="Vector 152_4" d="M1140 1080H1115V1095H1100V1110H1085V1125H1060" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Vector 154_4" d="M1084 1094L1087 1080H1072M1087 1080L1060 1101" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Vector 155_4" d="M1116 1111L1113 1125H1128M1113 1125L1140 1104" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="Elevator">
+        <g id="Vector">
+          <path id="Vector_2" d="M1576.83 382.5L1571.83 377.5L1566.83 382.5H1576.83Z" fill="#A091F8" />
+          <path id="Vector_3" d="M1576.83 385.833L1571.83 390.833L1566.83 385.833H1576.83Z" fill="#A091F8" />
+          <path id="Vector_4" d="M1561.83 382.5C1561.83 380 1560.17 377.5 1557.67 377.5H1554.33C1551.83 377.5 1550.17 380 1550.17 382.5V386.667C1550.17 388.333 1551.42 389.583 1552.67 389.583V397.5C1552.67 398.833 1553.78 399.167 1554.33 399.167H1557.67C1558.22 399.167 1559.33 398.833 1559.33 397.5V389.583C1560.58 389.583 1561.83 388.333 1561.83 386.667V382.5Z" fill="#A091F8" />
+          <path id="Vector_5" d="M1559.33 371.667C1559.33 373.508 1557.84 375 1556 375C1554.16 375 1552.67 373.508 1552.67 371.667C1552.67 369.826 1554.16 368.333 1556 368.333C1557.84 368.333 1559.33 369.826 1559.33 371.667Z" fill="#A091F8" />
+        </g>
+        <path id="Vector 201" d="M1553.08 407.917H1543.08V362.083H1583.92V407.917H1573.92" stroke="#A091F8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="Elevator_2">
+        <g id="Vector_2_2">
+          <path id="Vector_6" d="M1045.83 770.5L1040.83 765.5L1035.83 770.5H1045.83Z" fill="#A091F8" />
+          <path id="Vector_7" d="M1045.83 773.833L1040.83 778.833L1035.83 773.833H1045.83Z" fill="#A091F8" />
+          <path id="Vector_8" d="M1030.83 770.5C1030.83 768 1029.17 765.5 1026.67 765.5H1023.33C1020.83 765.5 1019.17 768 1019.17 770.5V774.667C1019.17 776.333 1020.42 777.583 1021.67 777.583V785.5C1021.67 786.833 1022.78 787.167 1023.33 787.167H1026.67C1027.22 787.167 1028.33 786.833 1028.33 785.5V777.583C1029.58 777.583 1030.83 776.333 1030.83 774.667V770.5Z" fill="#A091F8" />
+          <path id="Vector_9" d="M1028.33 759.667C1028.33 761.508 1026.84 763 1025 763C1023.16 763 1021.67 761.508 1021.67 759.667C1021.67 757.826 1023.16 756.333 1025 756.333C1026.84 756.333 1028.33 757.826 1028.33 759.667Z" fill="#A091F8" />
+        </g>
+        <path id="Vector 201_2" d="M1022.08 795.917H1012.08V750.083H1052.92V795.917H1042.92" stroke="#A091F8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="Elevator_3">
+        <g id="Vector_3_2">
+          <path id="Vector_10" d="M1112.83 770.5L1107.83 765.5L1102.83 770.5H1112.83Z" fill="#A091F8" />
+          <path id="Vector_11" d="M1112.83 773.833L1107.83 778.833L1102.83 773.833H1112.83Z" fill="#A091F8" />
+          <path id="Vector_12" d="M1097.83 770.5C1097.83 768 1096.17 765.5 1093.67 765.5H1090.33C1087.83 765.5 1086.17 768 1086.17 770.5V774.667C1086.17 776.333 1087.42 777.583 1088.67 777.583V785.5C1088.67 786.833 1089.78 787.167 1090.33 787.167H1093.67C1094.22 787.167 1095.33 786.833 1095.33 785.5V777.583C1096.58 777.583 1097.83 776.333 1097.83 774.667V770.5Z" fill="#A091F8" />
+          <path id="Vector_13" d="M1095.33 759.667C1095.33 761.508 1093.84 763 1092 763C1090.16 763 1088.67 761.508 1088.67 759.667C1088.67 757.826 1090.16 756.333 1092 756.333C1093.84 756.333 1095.33 757.826 1095.33 759.667Z" fill="#A091F8" />
+        </g>
+        <path id="Vector 201_3" d="M1089.08 795.917H1079.08V750.083H1119.92V795.917H1109.92" stroke="#A091F8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="Elevator_4">
+        <g id="Vector_4_2">
+          <path id="Vector_14" d="M1180.83 770.5L1175.83 765.5L1170.83 770.5H1180.83Z" fill="#A091F8" />
+          <path id="Vector_15" d="M1180.83 773.833L1175.83 778.833L1170.83 773.833H1180.83Z" fill="#A091F8" />
+          <path id="Vector_16" d="M1165.83 770.5C1165.83 768 1164.17 765.5 1161.67 765.5H1158.33C1155.83 765.5 1154.17 768 1154.17 770.5V774.667C1154.17 776.333 1155.42 777.583 1156.67 777.583V785.5C1156.67 786.833 1157.78 787.167 1158.33 787.167H1161.67C1162.22 787.167 1163.33 786.833 1163.33 785.5V777.583C1164.58 777.583 1165.83 776.333 1165.83 774.667V770.5Z" fill="#A091F8" />
+          <path id="Vector_17" d="M1163.33 759.667C1163.33 761.508 1161.84 763 1160 763C1158.16 763 1156.67 761.508 1156.67 759.667C1156.67 757.826 1158.16 756.333 1160 756.333C1161.84 756.333 1163.33 757.826 1163.33 759.667Z" fill="#A091F8" />
+        </g>
+        <path id="Vector 201_4" d="M1157.08 795.917H1147.08V750.083H1187.92V795.917H1177.92" stroke="#A091F8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="Stair_5">
+        <g id="Stair frame_5">
+          <path id="Vector 152_5" d="M2487 807H2462V822H2447V837H2432V852H2407" stroke="#9CD9BC" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Vector 154_5" d="M2431 821L2434 807H2419M2434 807L2407 828" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Vector 155_5" d="M2463 838L2460 852H2475M2460 852L2487 831" stroke="#9CD9BC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+      <g id="Elevator_5">
+        <g id="Vector_5_2">
+          <path id="Vector_18" d="M2401.83 1146.5L2396.83 1141.5L2391.83 1146.5H2401.83Z" fill="#A091F8" />
+          <path id="Vector_19" d="M2401.83 1149.83L2396.83 1154.83L2391.83 1149.83H2401.83Z" fill="#A091F8" />
+          <path id="Vector_20" d="M2386.83 1146.5C2386.83 1144 2385.17 1141.5 2382.67 1141.5H2379.33C2376.83 1141.5 2375.17 1144 2375.17 1146.5V1150.67C2375.17 1152.33 2376.42 1153.58 2377.67 1153.58V1161.5C2377.67 1162.83 2378.78 1163.17 2379.33 1163.17H2382.67C2383.22 1163.17 2384.33 1162.83 2384.33 1161.5V1153.58C2385.58 1153.58 2386.83 1152.33 2386.83 1150.67V1146.5Z" fill="#A091F8" />
+          <path id="Vector_21" d="M2384.33 1135.67C2384.33 1137.51 2382.84 1139 2381 1139C2379.16 1139 2377.67 1137.51 2377.67 1135.67C2377.67 1133.83 2379.16 1132.33 2381 1132.33C2382.84 1132.33 2384.33 1133.83 2384.33 1135.67Z" fill="#A091F8" />
+        </g>
+        <path id="Vector 201_5" d="M2378.08 1171.92H2368.08V1126.08H2408.92V1171.92H2398.92" stroke="#A091F8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="Elevator_6">
+        <g id="Vector_6_2">
+          <path id="Vector_22" d="M2458.83 1147.5L2453.83 1142.5L2448.83 1147.5H2458.83Z" fill="#A091F8" />
+          <path id="Vector_23" d="M2458.83 1150.83L2453.83 1155.83L2448.83 1150.83H2458.83Z" fill="#A091F8" />
+          <path id="Vector_24" d="M2443.83 1147.5C2443.83 1145 2442.17 1142.5 2439.67 1142.5H2436.33C2433.83 1142.5 2432.17 1145 2432.17 1147.5V1151.67C2432.17 1153.33 2433.42 1154.58 2434.67 1154.58V1162.5C2434.67 1163.83 2435.78 1164.17 2436.33 1164.17H2439.67C2440.22 1164.17 2441.33 1163.83 2441.33 1162.5V1154.58C2442.58 1154.58 2443.83 1153.33 2443.83 1151.67V1147.5Z" fill="#A091F8" />
+          <path id="Vector_25" d="M2441.33 1136.67C2441.33 1138.51 2439.84 1140 2438 1140C2436.16 1140 2434.67 1138.51 2434.67 1136.67C2434.67 1134.83 2436.16 1133.33 2438 1133.33C2439.84 1133.33 2441.33 1134.83 2441.33 1136.67Z" fill="#A091F8" />
+        </g>
+        <path id="Vector 201_6" d="M2435.08 1172.92H2425.08V1127.08H2465.92V1172.92H2455.92" stroke="#A091F8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="Elevator_7">
+        <g id="Vector_7_2">
+          <path id="Vector_26" d="M2514.83 1146.5L2509.83 1141.5L2504.83 1146.5H2514.83Z" fill="#A091F8" />
+          <path id="Vector_27" d="M2514.83 1149.83L2509.83 1154.83L2504.83 1149.83H2514.83Z" fill="#A091F8" />
+          <path id="Vector_28" d="M2499.83 1146.5C2499.83 1144 2498.17 1141.5 2495.67 1141.5H2492.33C2489.83 1141.5 2488.17 1144 2488.17 1146.5V1150.67C2488.17 1152.33 2489.42 1153.58 2490.67 1153.58V1161.5C2490.67 1162.83 2491.78 1163.17 2492.33 1163.17H2495.67C2496.22 1163.17 2497.33 1162.83 2497.33 1161.5V1153.58C2498.58 1153.58 2499.83 1152.33 2499.83 1150.67V1146.5Z" fill="#A091F8" />
+          <path id="Vector_29" d="M2497.33 1135.67C2497.33 1137.51 2495.84 1139 2494 1139C2492.16 1139 2490.67 1137.51 2490.67 1135.67C2490.67 1133.83 2492.16 1132.33 2494 1132.33C2495.84 1132.33 2497.33 1133.83 2497.33 1135.67Z" fill="#A091F8" />
+        </g>
+        <path id="Vector 201_7" d="M2491.08 1171.92H2481.08V1126.08H2521.92V1171.92H2511.92" stroke="#A091F8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="WC">
+        <g id="Group 5">
+          <path id="Vector 200" d="M254.5 380L262 401.5H236L243.5 380" stroke="#A091F8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Ellipse 9" d="M249 370C253.418 370 257 366.418 257 362C257 357.582 253.418 354 249 354C244.582 354 241 357.582 241 362C241 366.418 244.582 370 249 370Z" stroke="#A091F8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g id="Group 6">
+          <path id="Vector 200_2" d="M282.5 401.5L290 380H264L271.5 401.5" stroke="#A091F8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          <path id="Ellipse 9_2" d="M277 370C281.418 370 285 366.418 285 362C285 357.582 281.418 354 277 354C272.582 354 269 357.582 269 362C269 366.418 272.582 370 277 370Z" stroke="#A091F8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+    </g>
+    </g>
+  <defs>
+    <clipPath id="clip0_14898_17117">
+      <rect width="3005" height="1205" fill="white" />
+    </clipPath>
+  </defs>
+</svg>

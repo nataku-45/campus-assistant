@@ -1,0 +1,69 @@
+/* CSS viewport grows at smaller browser zoom. Give the extra space back to type,
+   without reading devicePixelRatio, overriding native zoom, or shrinking a user's font. */
+:root {
+  font-size: clamp(100%, calc(72% + .36vw), 200%);
+  --ui-text: 1rem;
+  --ui-small: .875rem;
+  --ui-caption: .77rem;
+  --ui-label: .7rem;
+}
+body { font-size: var(--ui-text); }
+.rail-wordmark { font-size: 1rem; }
+.rail-wordmark small, .brand-org { font-size: .58rem; letter-spacing: .075em; }
+.rail-heading, .rail-footer { font-size: .65rem; }
+.rail-label, .topbar-context, .topbar-search .input { font-size: var(--ui-small); }
+.group-select-caption { font-size: .63rem; }
+.group-select-value, .group-option, .group-popover .input { font-size: var(--ui-small); }
+.topbar-search { width: min(15rem, 26vw); }
+.group-select-trigger { min-width: 0; }
+.btn, .input, .select, .textarea { font-size: var(--ui-small); }
+.btn-sm, .badge, .page-eyebrow, .field-label, .field-hint, .small, .dim.small { font-size: var(--ui-caption); }
+.page-subtitle, .breadcrumbs, .settings-card p { font-size: var(--ui-small); }
+.settings-card h2 { font-size: var(--ui-text); }
+
+/* High-density calendar rows: distinguish the title, time and source instead
+   of reducing all three to a fixed 9–13px. Keep lane geometry in the week grid. */
+.calendar-hero p, .calendar-summary-head h2, .unknown-section-head h2, .day-card-head h3 { font-size: var(--ui-small); }
+.calendar-kicker, .day-row-type, .cal-head-weekday { font-size: var(--ui-label); }
+.calendar-city-link, .calendar-hero-stats > div > span:last-child, .calendar-summary-head > span,
+.week-label p, .unknown-section-head p, .unknown-empty, .calendar-filter button, .view-switch-btn,
+.calendar-overlaps summary small, .calendar-overlaps summary strong, .day-row-meta, .day-row-flag { font-size: var(--ui-caption); }
+.day-row-title { font-size: var(--ui-text); line-height: 1.35; }
+.day-row-time { font-size: var(--ui-caption); }
+.day-row { grid-template-columns: minmax(5.7em, 6.2em) minmax(0,1fr) auto; }
+.cal-card-title, .cal-card-time, .cal-time-label { font-size: var(--ui-label); }
+.calendar-hero-stats strong { font-size: 1.35rem; }
+.org-card-title, .event-card-title, .community-section-text strong { font-size: 1rem; }
+.org-card-description, .event-card-summary, .section-note, .catalog-result-note, .org-link { font-size: var(--ui-small); }
+.community-section-text small, .event-card .badge, .chip { font-size: var(--ui-caption); }
+
+@media (min-width: 1081px) {
+  :root { --rail-width: clamp(10.8rem, 13.4vw, 12.4rem); }
+  .rail-icon { width: 2rem; height: 2rem; flex-basis: 2rem; }
+  .rail-icon svg { width: 1rem; height: 1rem; }
+  .rail-wordmark small { white-space: normal; }
+}
+@media (max-width: 1080px) {
+  .rail-label { font-size: .65rem; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+}
+@media (max-width: 800px), (max-height: 410px) {
+  .topbar-search { width: 100%; }
+  .rail-label { font-size: .62rem; }
+  .rail-link { min-width: 0; }
+}
+@media (max-width: 440px) {
+  .calendar-filter button, .view-switch-btn { padding-inline: 5px; }
+  .day-row { grid-template-columns: 4.8rem minmax(0,1fr) auto; }
+}
+@media (max-height: 410px) {
+  .topbar { min-height: 0; }
+  .topbar-search { flex: 1; min-width: 0; width: auto; }
+  .topbar { flex-wrap: nowrap; padding-block: 6px; }
+}
+@media (max-height: 410px) and (max-width: 599px) {
+  .topbar .brand { display: none; }
+}
+@media (max-height: 270px) {
+  .rail-nav .rail-link { min-height: 31px; }
+  .rail-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
