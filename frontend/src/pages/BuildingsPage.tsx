@@ -190,6 +190,36 @@ export default function BuildingsPage() {
     open("route");
   }
 
+  function routeFromPoint(room: Room) {
+    setTo(room);
+    setRouteError("");
+    if (!graph) {
+      open("route");
+      return;
+    }
+    const plan = planByKey.get(room.plan);
+    const entrance = plan
+      ? floorsFor(buildingByKey.get(plan.building)!).flatMap((level) => roomsForFloor(level.key))
+        .find((candidate) => candidate.type === "buildingEntrance" && graph.roomPoint(candidate))
+      : undefined;
+    const start = from ?? entrance;
+    if (!start) {
+      open("route");
+      return;
+    }
+    setFrom(start);
+    const result = graph.route(start, room);
+    if (!result.length) {
+      setSteps([]);
+      setRouteError("Не удалось найти проход. Выберите другой вход или аудиторию.");
+      open("route");
+      return;
+    }
+    setSteps(result);
+    setRouteError("");
+    open("map", planByKey.get(result[0].plan)!, null);
+  }
+
   function buildRoute(event: FormEvent) {
     event.preventDefault();
     if (!graph || !from || !to) return;
@@ -290,7 +320,7 @@ export default function BuildingsPage() {
 
       {showMap && <div className="cn-map-region">
         {compact !== false && roomCard}
-        <CampusPlan key={current.key} plan={current} room={activeRoom} graph={graph} steps={steps} onPlan={routeSelect} onRoom={selectRoom} onList={openList} />
+        <CampusPlan key={current.key} plan={current} room={activeRoom} graph={graph} steps={steps} onPlan={routeSelect} onRoom={selectRoom} onRoute={routeFromPoint} onList={openList} />
         {compact !== false && routeCard}
       </div>}
     </div>

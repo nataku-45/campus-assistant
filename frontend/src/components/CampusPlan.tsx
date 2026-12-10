@@ -51,9 +51,9 @@ function placeLabels(markers: Marker[], selected: Marker | null, sheet: Size, vi
   return labels;
 }
 
-export function CampusPlan({ plan, graph, room, steps, onPlan, onRoom, onList }: {
+export function CampusPlan({ plan, graph, room, steps, onPlan, onRoom, onRoute, onList }: {
   plan: Plan; graph: RouteGraph | null; room: Room | null; steps: RouteStep[];
-  onPlan: (plan: Plan) => void; onRoom: (room: Room) => void; onList: () => void;
+  onPlan: (plan: Plan) => void; onRoom: (room: Room) => void; onRoute?: (room: Room) => void; onList: () => void;
 }) {
   const building = buildingByKey.get(plan.building)!;
   const canvas = useRef<HTMLDivElement>(null);
@@ -227,6 +227,13 @@ export function CampusPlan({ plan, graph, room, steps, onPlan, onRoom, onList }:
       })}
       {labels.map((label) => <button key={label.room.key} type="button" className="cn-room-label" data-selected={label.selected || undefined}
         aria-label={`Открыть ${label.room.title}`} onClick={() => onRoom(label.room)} style={{ left: label.x, top: label.y, width: label.width, height: label.height, fontSize: font }}>{label.text}</button>)}
+      {room && focused && image && scale > 0 && (() => {
+        const { x, y } = project(focused, image, viewport, camera, scale);
+        if (x < 10 || x > viewport.w - 10 || y < 10 || y > viewport.h - 10) return null;
+        return <button type="button" className="cn-room-point" style={{ left: x, top: y }}
+          aria-label={`Построить маршрут до ${room.title}`} title="Построить маршрут"
+          onClick={() => onRoute?.(room)}><span aria-hidden="true" /></button>;
+      })()}
       {!image && <p className="cn-canvas-message" role="status">{failed ? "План не загрузился. Можно выбрать помещение из списка." : "Загружаем план…"}</p>}
     </div>
     <p className="cn-map-footer">

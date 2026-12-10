@@ -166,7 +166,7 @@ export function EventDrawer({ eventId, occurrenceId, onClose, onNavigate = onClo
                   </div>}
               </section>
               <section>
-                <h3 className="drawer-section-title">Справка о посещении</h3>
+                <h3 className="drawer-section-title">Служебный пропуск</h3>
                 <CertificateBox certificate={event.certificate} />
               </section>
 

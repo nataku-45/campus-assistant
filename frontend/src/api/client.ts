@@ -151,6 +151,13 @@ function segments(...parts: Array<string | number>): string {
   return parts.map((part) => encodeURIComponent(String(part))).join("/");
 }
 
+export interface ChatReply {
+  reply: string;
+  ai: boolean;
+  remaining: number;
+  limit: number;
+}
+
 export const api = {
   health: () => request<Health>("/health"),
 
@@ -161,6 +168,9 @@ export const api = {
 
   recommend: (body: PlannerRequest, signal: AbortSignal) =>
     request<PlannerResult>("/planner/recommendations", { method: "POST", body, signal }),
+
+  chat: (message: string, history: Array<{ role: "user" | "assistant"; content: string }>) =>
+    request<ChatReply>("/chat", { method: "POST", body: { message, history } }),
 
   events: (query: EventQuery = {}) =>
     request<Event[]>(

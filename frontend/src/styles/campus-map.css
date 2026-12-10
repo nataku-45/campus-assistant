@@ -183,6 +183,35 @@
 .cn-building-pin { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; font-size: var(--cn-control-text); }
 .cn-room-label:hover, .cn-building-pin:hover { background: #2b4280; border-color: var(--accent-hover); }
 .cn-room-label[data-selected] { background: #402448; border-color: #f5b2dc; color: #fff2fa; }
+.cn-room-point {
+  position: absolute;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 8px 20px #2e235040;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.cn-room-point span { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+.cn-room-point:hover, .cn-room-point:focus-visible { transform: translate(-50%, -50%) scale(1.1); outline: 3px solid var(--accent-soft); }
+.cn-room-point::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  opacity: .8;
+  animation: cn-point-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes cn-point-pulse { 0% { transform: scale(.8); opacity: .8; } 70%, 100% { transform: scale(1.35); opacity: 0; } }
+[data-effects-off] .cn-room-point::after { animation: none; opacity: .35; }
 .cn-canvas-message { position: absolute; top: 50%; left: 50%; width: min(280px, 78%); transform: translate(-50%, -50%); text-align: center; color: var(--text-muted); }
 .cn-zoom { display: flex; align-items: center; gap: 3px; margin-left: auto; }
 .cn-zoom output { min-width: 4ch; color: var(--text-muted); font-size: .82rem; text-align: center; font-variant-numeric: tabular-nums; }

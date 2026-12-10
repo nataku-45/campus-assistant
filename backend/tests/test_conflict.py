@@ -44,15 +44,39 @@ def test_conflict_when_event_inside_lesson(db):
     assert result.overlaps[0].subject == "Линейная алгебра"
 
 
-def test_no_conflict_on_boundary(db):
+def test_tight_gap_right_after_class_is_conflict(db):
     group = make_group(db)
     make_classes(db, group, [("Английский язык", DAY, 10, 40, 12, 10)])
     event = make_event(db, start=at(DAY, 12, 10), end=at(DAY, 13, 0))
 
     result = compute_conflict(db, group.id, event)
 
+    assert result.state == "conflict"
+    assert "Не успеваете из-за пары" in result.message
+    [overlap] = result.overlaps
+    assert overlap.kind == "tight"
+    assert overlap.gap_minutes == 0
+
+
+def test_twenty_minute_buffer_is_not_enough(db):
+    group = make_group(db)
+    make_classes(db, group, [("История", DAY, 16, 10, 18, 10)])
+    event = make_event(db, start=at(DAY, 18, 25), end=at(DAY, 19, 0))
+
+    result = compute_conflict(db, group.id, event)
+
+    assert result.state == "conflict"
+    assert result.overlaps[0].gap_minutes == 15
+
+
+def test_gap_above_buffer_is_no_conflict(db):
+    group = make_group(db)
+    make_classes(db, group, [("История", DAY, 16, 10, 18, 10)])
+    event = make_event(db, start=at(DAY, 18, 35), end=at(DAY, 19, 0))
+
+    result = compute_conflict(db, group.id, event)
+
     assert result.state == "no_conflict"
-    assert result.overlaps == []
 
 
 def test_two_lessons_reported_separately(db):
@@ -160,28 +184,28 @@ def test_open_ended_is_cannot_check_even_when_lessons_end_before_start(db):
     assert "окончания" in result.message
 
 
-def test_open_ended_lesson_ending_at_start_is_still_cannot_check(db):
+def test_open_ended_lesson_ending_at_start_is_tight_conflict(db):
     group = make_group(db)
     make_classes(db, group, [("История", DAY, 16, 10, 18, 30)])
     event = make_event(db, start=at(DAY, 18, 30), end=None)
 
     result = compute_conflict(db, group.id, event)
 
-    assert result.state == "cannot_check"
-    assert "окончания" in result.message
+    assert result.state == "conflict"
+    assert "Не успеваете из-за пары" in result.message
+    assert result.overlaps[0].kind == "tight"
 
 
-def test_open_ended_possible_conflict_when_lesson_crosses_start(db):
+def test_open_ended_lesson_crossing_start_is_ongoing_conflict(db):
     group = make_group(db)
     make_classes(db, group, [("Английский язык", DAY, 18, 20, 19, 50)])
     event = make_event(db, start=at(DAY, 18, 30), end=None)
 
     result = compute_conflict(db, group.id, event)
 
-    assert result.state == "cannot_check"
-    assert result.message.startswith("Возможен конфликт, время окончания не указано")
-    assert "Английский язык" in result.message
-    assert "18:20–19:50" in result.message
+    assert result.state == "conflict"
+    assert "ещё идёт до 19:50" in result.message
+    assert result.overlaps[0].kind == "ongoing"
 
 
 def test_open_ended_possible_conflict_for_later_lesson_same_day(db):

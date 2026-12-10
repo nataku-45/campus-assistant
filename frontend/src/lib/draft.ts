@@ -14,8 +14,8 @@ export const DRAFT_STATUS_LABELS: Record<Draft["status"], string> = {
 };
 
 export const CERTIFICATE_STATUS_OPTIONS: Array<{ value: CertificateStatus; label: string }> = [
-  { value: "confirmed_yes", label: "Подтверждено: справка выдаётся" },
-  { value: "confirmed_no", label: "Подтверждено: справки нет" },
+  { value: "confirmed_yes", label: "Подтверждено: служебный пропуск выдаётся" },
+  { value: "confirmed_no", label: "Подтверждено: пропуска нет" },
   { value: "unknown", label: "Не подтверждено" },
 ];
 
@@ -68,10 +68,10 @@ export const DRAFT_FIELDS: DraftFieldConfig[] = [
   },
   {
     name: "certificate_mentioned_in_source",
-    label: "Справка упомянута в источнике",
+    label: "Служебный пропуск упомянут в источнике",
     type: "text",
     span: true,
-    hint: "Это не статус справки — подтверждать её нужно отдельно",
+    hint: "Это не статус пропуска — подтверждать его нужно отдельно",
   },
   {
     name: "summary",

@@ -2,12 +2,17 @@ import type { Conflict } from "../api/types";
 import { pluralMinutes } from "./date";
 
 export function totalOverlapMinutes(conflict: Conflict): number {
-  return conflict.overlaps.reduce((sum, overlap) => sum + overlap.overlap_minutes, 0);
+  return conflict.overlaps.reduce((sum, overlap) => sum + (overlap.kind === "tight" ? 0 : overlap.overlap_minutes), 0);
 }
 
-/** Текст бейджа на блоке календаря: «Пересекается с парой · 30 мин». */
+export function isTightConflict(conflict: Conflict): boolean {
+  return conflict.state === "conflict" && conflict.overlaps.some((overlap) => overlap.kind === "tight" || overlap.kind === "ongoing");
+}
+
+/** Текст бейджа на блоке календаря: «Не успеваете из-за пары». */
 export function conflictBadgeText(conflict: Conflict): string {
   if (conflict.state !== "conflict") return "";
+  if (isTightConflict(conflict)) return "Не успеваете из-за пары";
   const minutes = totalOverlapMinutes(conflict);
   const base = conflict.overlaps.length > 1 ? `Пересекается с ${conflict.overlaps.length} парами` : "Пересекается с парой";
   return minutes > 0 ? `${base} · ${minutes} ${pluralMinutes(minutes)}` : base;
@@ -15,6 +20,7 @@ export function conflictBadgeText(conflict: Conflict): string {
 
 export function conflictHeadline(conflict: Conflict): string {
   if (conflict.state === "conflict") {
+    if (isTightConflict(conflict)) return "Не успеваете из-за пары";
     return conflict.overlaps.length > 1
       ? `Пересекается с ${conflict.overlaps.length} парами`
       : "Пересекается с парой";

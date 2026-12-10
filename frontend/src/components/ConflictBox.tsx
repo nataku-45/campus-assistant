@@ -64,7 +64,11 @@ export function ConflictBox({
                 {day ? `${formatDayMonth(day)} · ` : ""}{formatTimeRange(overlap.start_at, overlap.end_at)}
                 {overlap.room ? ` · ${overlap.room}` : ""}
               </span>
-              <span>Пересечение: {overlap.overlap_minutes ? `${overlap.overlap_minutes} мин` : "меньше минуты"}</span>
+              <span>
+                {overlap.kind === "ongoing" ? "Пара ещё идёт — вы не успеете"
+                  : overlap.kind === "tight" ? `До события ${overlap.gap_minutes ?? 0} мин — не успеете`
+                    : `Пересечение: ${overlap.overlap_minutes ? `${overlap.overlap_minutes} мин` : "меньше минуты"}`}
+              </span>
             </div>
             );
           })}

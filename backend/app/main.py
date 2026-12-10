@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from .api import admin, planner, public
+from .api import admin, chat, planner, public
 from .config import REPO_ROOT, settings
 from .db import SessionLocal, init_db
 from .security import ensure_seed_user
@@ -74,6 +74,7 @@ app.add_middleware(
 
 app.include_router(public.router)
 app.include_router(planner.router)
+app.include_router(chat.router)
 app.include_router(admin.router)
 
 

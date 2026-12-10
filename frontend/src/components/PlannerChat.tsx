@@ -40,7 +40,38 @@ export function PlannerChat({ calendarDay, defaultScope }: { calendarDay: Day; d
   const [result, setResult] = useState<PlannerResult | null>(null);
   const [hasTopic, setHasTopic] = useState(false);
   const [event, setEvent] = useState<Recommendation | null>(null);
+  const [mode, setMode] = useState<"plan" | "chat">("plan");
+  const [chatLog, setChatLog] = useState<Array<{ role: "user" | "assistant"; content: string }>>([]);
+  const [chatText, setChatText] = useState("");
+  const [chatLoading, setChatLoading] = useState(false);
+  const [chatError, setChatError] = useState("");
+  const [remaining, setRemaining] = useState<number | null>(null);
+  const chatEnd = useRef<HTMLDivElement>(null);
   const selectedDay = dayKey(calendarDay);
+
+  useEffect(() => {
+    chatEnd.current?.scrollIntoView({ block: "end" });
+  }, [chatLog, chatLoading]);
+
+  async function sendChat(form: FormEvent) {
+    form.preventDefault();
+    const message = chatText.trim();
+    if (!message || chatLoading) return;
+    const history = chatLog.slice(-8);
+    setChatLog((log) => [...log, { role: "user", content: message }]);
+    setChatText("");
+    setChatError("");
+    setChatLoading(true);
+    try {
+      const data = await api.chat(message, history);
+      setChatLog((log) => [...log, { role: "assistant", content: data.reply }]);
+      setRemaining(data.remaining);
+    } catch (exception) {
+      setChatError(exception instanceof Error ? exception.message : "Чат недоступен.");
+    } finally {
+      setChatLoading(false);
+    }
+  }
 
   useEffect(() => {
     request.current?.abort();
@@ -87,7 +118,12 @@ export function PlannerChat({ calendarDay, defaultScope }: { calendarDay: Day; d
       <span className="calendar-action-compact">Подбор</span>
     </button>
     <dialog ref={dialog} className="planner-launcher-dialog" aria-labelledby="planner-launcher-title">
-      <header><h2 id="planner-launcher-title">Подбор без накладок</h2><button className="btn" aria-label="Закрыть планировщик" onClick={() => dialog.current?.close()}><CloseIcon size={18} /></button></header>
+      <header><h2 id="planner-launcher-title">{mode === "plan" ? "Подбор без накладок" : "Чат с ИИ"}</h2><button className="btn" aria-label="Закрыть планировщик" onClick={() => dialog.current?.close()}><CloseIcon size={18} /></button></header>
+      <div className="planner-tabs" role="tablist" aria-label="Режим">
+        <button type="button" role="tab" aria-selected={mode === "plan"} onClick={() => setMode("plan")}>Подбор</button>
+        <button type="button" role="tab" aria-selected={mode === "chat"} onClick={() => setMode("chat")}>Чат с ИИ</button>
+      </div>
+      {mode === "plan" ? <>
       {group ? <p className="planner-context">Группа {group.code} · {formatDayMonth(calendarDay)} выбрано в календаре</p>
         : <div className="planner-notice"><p>Выберите учебную группу, чтобы проверить пересечения с парами.</p><GroupSelect inline /></div>}
       <form onSubmit={handleSubmit}>
@@ -128,6 +164,29 @@ export function PlannerChat({ calendarDay, defaultScope }: { calendarDay: Day; d
           <p className="planner-reason">{entry.reason}</p>
         </li>)}</ul>
       </div>}
+      </> : (
+        <div className="planner-chat">
+          <div className="planner-chat-log" aria-live="polite">
+            {!chatLog.length && (
+              <p className="planner-chat-hint">Спросите про пары, события, сообщества, карту или пропуск. Я подскажу, где это найти.</p>
+            )}
+            {chatLog.map((item, index) => (
+              <div key={index} className={`planner-msg is-${item.role}`}>{item.content}</div>
+            ))}
+            {chatLoading && <div className="planner-msg is-assistant is-typing">Думаю…</div>}
+            <div ref={chatEnd} />
+          </div>
+          {chatError && <p className="planner-notice planner-error" role="alert">{chatError}</p>}
+          <form className="planner-chat-form" onSubmit={sendChat}>
+            <input value={chatText} maxLength={1200} placeholder="Например: где посмотреть пары на завтра?"
+              aria-label="Сообщение для ИИ" onChange={(input) => setChatText(input.target.value)} />
+            <button className="btn btn-primary" disabled={chatLoading || !chatText.trim()}>Отправить</button>
+          </form>
+          <p className="planner-chat-limit">
+            {remaining === null ? "10 сообщений в день" : `Осталось сегодня: ${remaining} из 10`}
+          </p>
+        </div>
+      )}
     </dialog>
     {event && <EventDrawer eventId={event.event.id} occurrenceId={event.occurrence.id}
       onClose={() => { setEvent(null); requestAnimationFrame(() => dialog.current?.showModal()); }}

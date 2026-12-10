@@ -108,7 +108,7 @@ export function EventPage() {
         <p className="event-text">{event.description ?? event.summary ?? "Описание не опубликовано."}</p>
       </section>
       <section className="event-section event-detail-certificate">
-        <h2>Справка о посещении</h2>
+        <h2>Служебный пропуск</h2>
         <CertificateBox certificate={event.certificate} />
       </section>
       <section className="event-section event-detail-source">

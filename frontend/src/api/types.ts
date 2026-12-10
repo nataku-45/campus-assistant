@@ -121,6 +121,8 @@ export interface Overlap {
   start_at: string;
   end_at: string;
   overlap_minutes: number;
+  kind?: "overlap" | "ongoing" | "tight";
+  gap_minutes?: number | null;
 }
 
 export interface Conflict {

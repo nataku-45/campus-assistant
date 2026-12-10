@@ -13,31 +13,31 @@ export function certificateTone(status: CertificateStatus): Tone {
 export function certificateTitle(status: CertificateStatus): string {
   switch (status) {
     case "confirmed_yes":
-      return "Справка подтверждена";
+      return "Служебный пропуск подтверждён";
     case "confirmed_no":
-      return "Организатор подтвердил, что справки нет";
+      return "Организатор подтвердил, что пропуска нет";
     default:
-      return "Информация о справке не подтверждена";
+      return "Информация о пропуске не подтверждена";
   }
 }
 
 export function certificateShortLabel(status: CertificateStatus): string {
   switch (status) {
     case "confirmed_yes":
-      return "Справка подтверждена";
+      return "Служебный пропуск подтверждён";
     case "confirmed_no":
-      return "Справки нет";
+      return "Пропуска нет";
     default:
-      return "Справка не подтверждена";
+      return "Пропуск не подтверждён";
   }
 }
 
 export function certificateAdminLabel(status: CertificateStatus): string {
   switch (status) {
     case "confirmed_yes":
-      return "Подтверждено: справка выдаётся";
+      return "Подтверждено: пропуск выдаётся";
     case "confirmed_no":
-      return "Подтверждено: справки нет";
+      return "Подтверждено: пропуска нет";
     default:
       return "Не подтверждено";
   }

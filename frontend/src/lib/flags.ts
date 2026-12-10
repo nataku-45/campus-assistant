@@ -10,7 +10,7 @@ const FIELD_LABELS: Record<string, string> = {
   eligibility: "условия участия",
   format: "формат",
   registration_url: "ссылка на регистрацию",
-  certificate_mentioned_in_source: "упоминание справки",
+  certificate_mentioned_in_source: "упоминание пропуска",
   summary: "краткое описание",
 };
 
@@ -43,7 +43,7 @@ export function humanizeFlag(flag: string): string {
     case "deduplicated":
       return "Похожий черновик уже был";
     case "certificate_mentioned":
-      return "В источнике упомянута справка — нужна проверка";
+      return "В источнике упомянут служебный пропуск — нужна проверка";
     default:
       return flag.replace(/_/g, " ");
   }

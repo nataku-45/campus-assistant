@@ -25,7 +25,7 @@ export function CertificateBox({ certificate }: { certificate: Certificate }) {
       ) : null}
       {certificate.status === "unknown" ? (
         <p>
-          Организатор ещё не подтверждал наличие или отсутствие справки. Мы не показываем
+          Организатор ещё не подтверждал наличие или отсутствие служебного пропуска. Мы не показываем
           «да» без подтверждения.
         </p>
       ) : null}

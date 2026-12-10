@@ -13,6 +13,7 @@ from ..timeutil import iso, moscow_date, to_public, utcnow
 from .schedule import SCHEDULE_MESSAGES, ScheduleState, load_schedule
 
 POSSIBLE_CONFLICT_MESSAGE = "Возможен конфликт, время окончания не указано"
+TRANSFER_MINUTES = 20
 
 
 @dataclass
@@ -23,6 +24,8 @@ class Overlap:
     start_at: datetime
     end_at: datetime
     overlap_minutes: int
+    kind: str = "overlap"  # overlap | ongoing | tight
+    gap_minutes: int | None = None
 
 
 @dataclass
@@ -108,9 +111,25 @@ def compute_conflict(db: Session, group_id: str | None, event: Event,
                     end_at=lesson.end_at,
                     overlap_minutes=minutes,
                 )
+            elif to_public(lesson.end_at).date() == to_public(occurrence_start).date():
+                gap = int((occurrence_start - lesson.end_at).total_seconds() / 60)
+                if 0 <= gap < TRANSFER_MINUTES and lesson.id not in found:
+                    found[lesson.id] = Overlap(
+                        class_id=lesson.id, subject=lesson.subject, room=lesson.room,
+                        start_at=lesson.start_at, end_at=lesson.end_at,
+                        overlap_minutes=0, kind="tight", gap_minutes=gap,
+                    )
 
     overlaps = sorted(found.values(), key=lambda item: item.start_at)
     if overlaps:
+        tight = [item for item in overlaps if item.kind == "tight"]
+        if tight and len(tight) == len(overlaps):
+            first = tight[0]
+            message = (f"Не успеваете из-за пары: «{first.subject}» заканчивается в "
+                       f"{to_public(first.end_at):%H:%M}, до события меньше {TRANSFER_MINUTES} минут.")
+            if len(tight) > 1:
+                message = f"Не успеваете из-за пары: ближайшая заканчивается в {to_public(first.end_at):%H:%M}, и ещё {len(tight) - 1}."
+            return result("conflict", message, overlaps)
         message = "Мероприятие пересекается с учебной парой"
         if len(overlaps) > 1:
             message = f"Мероприятие пересекается с {len(overlaps)} парами"
@@ -119,13 +138,41 @@ def compute_conflict(db: Session, group_id: str | None, event: Event,
     # Для событий с известным только началом проверяем пары того же дня:
     # всё, что заканчивается позже начала, может пересечься с мероприятием.
     possible: list[tuple[datetime, ClassSession]] = []
+    urgent: dict[str, Overlap] = {}
     for start in open_ended:
         start_day = to_public(start).date()
         for lesson in sessions:
             if to_public(lesson.start_at).date() != start_day:
                 continue
-            if lesson.end_at > start:
+            if lesson.start_at <= start < lesson.end_at:
+                urgent[lesson.id] = Overlap(
+                    class_id=lesson.id, subject=lesson.subject, room=lesson.room,
+                    start_at=lesson.start_at, end_at=lesson.end_at,
+                    overlap_minutes=int((start - lesson.start_at).total_seconds() / 60), kind="ongoing",
+                )
+            elif lesson.end_at <= start:
+                gap = int((start - lesson.end_at).total_seconds() / 60)
+                if gap < TRANSFER_MINUTES:
+                    urgent.setdefault(lesson.id, Overlap(
+                        class_id=lesson.id, subject=lesson.subject, room=lesson.room,
+                        start_at=lesson.start_at, end_at=lesson.end_at,
+                        overlap_minutes=0, kind="tight", gap_minutes=gap,
+                    ))
+            elif lesson.end_at > start:
                 possible.append((start, lesson))
+
+    if urgent:
+        items = sorted(urgent.values(), key=lambda item: item.start_at)
+        first = items[0]
+        if first.kind == "ongoing":
+            message = (f"Не успеваете из-за пары: «{first.subject}» ещё идёт до "
+                       f"{to_public(first.end_at):%H:%M}.")
+        else:
+            message = (f"Не успеваете из-за пары: «{first.subject}» заканчивается в "
+                       f"{to_public(first.end_at):%H:%M}, до события меньше {TRANSFER_MINUTES} минут.")
+        if len(items) > 1:
+            message += f" Ещё пар рядом: {len(items) - 1}."
+        return result("conflict", message, items)
 
     # Требование плана (раздел 8.2): если окончание неизвестно, результат —
     # cannot_check, а не зелёный «конфликтов нет». Диагностика помогает
@@ -163,6 +210,8 @@ def conflict_payload(event: Event, group_id: str | None, result: ConflictResult)
                 "start_at": iso(overlap.start_at),
                 "end_at": iso(overlap.end_at),
                 "overlap_minutes": overlap.overlap_minutes,
+                "kind": overlap.kind,
+                "gap_minutes": overlap.gap_minutes,
             }
             for overlap in result.overlaps
         ],
