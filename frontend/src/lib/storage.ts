@@ -8,6 +8,7 @@ const THEME_KEY = "ca.theme";
 const WINTER_KEY = "ca.winter";
 
 export const THEMES = [
+  { id: "light", label: "Светлая", color: "#f4f2f8", accent: "#6c4cf1" },
   { id: "plum", label: "Слива", color: "#24203a", accent: "#dcc6e0" },
   { id: "navy", label: "Полночь", color: "#172438", accent: "#89c4f4" },
   { id: "graphite", label: "Графит", color: "#27252b", accent: "#f5d76e" },

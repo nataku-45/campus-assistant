@@ -84,8 +84,9 @@ body::before {
 .rail { border-inline-end-color: var(--border); background: var(--theme-rail); }
 .rail-mark, .brand-mark {
   border: 0;
-  background: url('/logo-mark.svg') center / contain no-repeat;
-  box-shadow: 0 3px 11px #100a2055;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
 }
 .rail-mark::before, .brand-mark::before { content: none; }
 .rail-wordmark, .brand-name { color: var(--text); }

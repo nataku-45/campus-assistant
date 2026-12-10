@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Брендбук «Внеучебки»</title>
+<style>
+  :root { --ink:#211d33; --muted:#5f5a72; --line:#e9e4f3; --accent:#6c4cf1; --soft:#efeaff; --gold:#f5d76e; --paper:#f4f2f8; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px clamp(16px,4vw,64px) 80px; background:var(--paper); color:var(--ink); font:15px/1.55 Manrope,'Segoe UI',system-ui,sans-serif; }
+  main { max-width:1120px; margin:0 auto; display:grid; gap:22px; }
+  header { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header .logo { width:64px; height:64px; color:var(--ink); }
+  h1 { margin:0; font-size:clamp(26px,3.6vw,42px); letter-spacing:-.04em; }
+  h2 { margin:0 0 12px; font-size:17px; letter-spacing:-.01em; }
+  p { margin:0; color:var(--muted); }
+  .lead { max-width:64ch; font-size:16px; color:var(--muted); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:0 14px 34px #2e23500f; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+  .logos { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
+  .logo-tile { display:grid; place-items:center; gap:10px; min-height:132px; border-radius:14px; border:1px solid var(--line); background:#fbfaff; padding:14px; }
+  .logo-tile.dark { background:#24203a; border-color:#3a3358; color:#f7f3ff; }
+  .logo-tile.plain { background:#fff; }
+  .logo-tile small { color:inherit; opacity:.65; font-size:11px; letter-spacing:.04em; text-transform:uppercase; }
+  .logo-tile svg { width:46px; height:46px; }
+  .swatches { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); }
+  .swatch { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; }
+  .swatch i { display:block; height:64px; }
+  .swatch span { display:block; padding:8px 10px; font-size:12px; }
+  .swatch b { display:block; font-size:11px; color:var(--muted); font-weight:600; }
+  .type p { color:var(--ink); }
+  .display { font-size:34px; font-weight:760; letter-spacing:-.04em; }
+  .ui-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .pill { border:1px solid var(--line); border-radius:999px; padding:7px 14px; background:#f6f3fc; color:var(--muted); font-weight:600; }
+  .pill.active { background:#fff; color:var(--ink); box-shadow:0 2px 8px #2e235012; }
+  .btn { border:0; border-radius:12px; padding:11px 18px; background:#2b2450; color:#fff; font:inherit; font-weight:700; }
+  .btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .badge { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; }
+  .badge.blue { background:#eef4ff; color:#26406b; }
+  .badge.amber { background:#fff4e2; color:#6b4a1f; }
+  .badge.rose { background:#ffeef3; color:#7a2f45; }
+  .stats { display:grid; gap:10px; grid-template-columns:repeat(3,1fr); }
+  .stat { border-radius:14px; padding:12px; border:1px solid var(--line); }
+  .stat b { display:block; font-size:22px; }
+  .stat span { font-size:12px; color:var(--muted); }
+  .stat.blue { background:#eef4ff; } .stat.amber { background:#fff4e2; } .stat.rose { background:#ffeef3; }
+  .rule { display:grid; gap:6px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .rule div { border:1px dashed var(--line); border-radius:12px; padding:12px; }
+  code { background:#f6f3fc; border:1px solid var(--line); border-radius:6px; padding:2px 6px; font-size:13px; }
+  footer { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" aria-label="Логотип Внеучебки">
+      <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="15" width="46" height="40" rx="10"/>
+        <path d="M21 7v12M43 7v12"/>
+        <path d="M22 27v18M22 27h7a5.5 5.5 0 0 1 0 11h-7m0 0h9a5 5 0 0 1 0 10h-9"/>
+      </g>
+      <path d="M49 13c1.5 5 2.5 6 7 7.5-4.5 1.5-5.5 2.5-7 7.5-1.5-5-2.5-6-7-7.5 4.5-1.5 5.5-2.5 7-7.5z" fill="#6c4cf1"/>
+    </svg>
+    <div>
+      <h1>Брендбук «Внеучебки»</h1>
+      <p class="lead">Календарь — основа студенческой жизни. Буква «В» — имя продукта. Искра — момент, когда расписание превращается в возможность.</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>Логотип и варианты</h2>
+    <div class="logos">
+      <div class="logo-tile plain"><svg viewBox="0 0 64 64"><g fill="none" stroke="#211d33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="15" width="46" height="40" rx="10"/><path d="M21 7v12M43 7v12"/><path d="M22 27v18M22 27h7a5.5 5.5 0 0 1 0 11h-7m0 0h9a5 5 0 0 1 0 10h-9"/></g><path d="M49 13c1.5 5 2.5 6 7 7.5-4.5 1.5-5.5 2.5-7 7.5-1.5-5-2.5-6-7-7.5 4.5-1.5 5.5-2.5 7-7.5z" fill="#6c4cf1"/></svg><small>Основной</small></div>
+      <div class="logo-tile dark"><svg viewBox="0 0 64 64"><g fill="none" stroke="#f7f3ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="15" width="46" height="40" rx="10"/><path d="M21 7v12M43 7v12"/><path d="M22 27v18M22 27h7a5.5 5.5 0 0 1 0 11h-7m0 0h9a5 5 0 0 1 0 10h-9"/></g><path d="M49 13c1.5 5 2.5 6 7 7.5-4.5 1.5-5.5 2.5-7 7.5-1.5-5-2.5-6-7-7.5 4.5-1.5 5.5-2.5 7-7.5z" fill="#f5d76e"/></svg><small>На тёмном</small></div>
+      <div class="logo-tile plain"><svg viewBox="0 0 64 64"><g fill="none" stroke="#211d33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="15" width="46" height="40" rx="10"/><path d="M21 7v12M43 7v12"/><path d="M22 27v18M22 27h7a5.5 5.5 0 0 1 0 11h-7m0 0h9a5 5 0 0 1 0 10h-9"/></g><path d="M49 13c1.5 5 2.5 6 7 7.5-4.5 1.5-5.5 2.5-7 7.5-1.5-5-2.5-6-7-7.5 4.5-1.5 5.5-2.5 7-7.5z" fill="#211d33"/></svg><small>Моно</small></div>
+    </div>
+    <p style="margin-top:12px">Контур наследует <code>currentColor</code>, искра — <code>--logo-accent</code>. Охранное поле — половина высоты буквы «В». Минимум 24 px в интерфейсе.</p>
+  </section>
+
+  <section class="card">
+    <h2>Палитра</h2>
+    <div class="swatches">
+      <div class="swatch"><i style="background:#f4f2f8"></i><span>Фон<b>#F4F2F8</b></span></div>
+      <div class="swatch"><i style="background:#ffffff;border-bottom:1px solid #e9e4f3"></i><span>Карточка<b>#FFFFFF</b></span></div>
+      <div class="swatch"><i style="background:#211d33"></i><span>Текст<b>#211D33</b></span></div>
+      <div class="swatch"><i style="background:#6c4cf1"></i><span>Акцент<b>#6C4CF1</b></span></div>
+      <div class="swatch"><i style="background:#efeaff"></i><span>Подсветка<b>#EFEAFF</b></span></div>
+      <div class="swatch"><i style="background:#e7b36a"></i><span>События<b>#E7B36A</b></span></div>
+      <div class="swatch"><i style="background:#e790aa"></i><span>Накладки<b>#E790AA</b></span></div>
+      <div class="swatch"><i style="background:#89c4f4"></i><span>Лёд<b>#89C4F4</b></span></div>
+    </div>
+    <p style="margin-top:12px">Тёмные темы: Слива <code>#24203A</code>, Полночь <code>#172438</code>, Графит <code>#27252B</code>. Зелёный не используется.</p>
+  </section>
+
+  <section class="card type">
+    <h2>Типографика</h2>
+    <p class="display">Пары и события</p>
+    <p>Manrope 400–800. Заголовки — 760, трекинг −0.04em. Основной текст 14–16 px, подписи 12–13 px.</p>
+  </section>
+
+  <section class="card">
+    <h2>Компоненты</h2>
+    <div class="ui-row" style="margin-bottom:16px">
+      <span class="pill active">День</span><span class="pill">Сетка</span>
+      <button class="btn">Подобрать событие</button>
+      <button class="btn ghost">Настройки</button>
+    </div>
+    <div class="ui-row" style="margin-bottom:16px">
+      <span class="badge blue">Мосполитех</span>
+      <span class="badge amber">Событие</span>
+      <span class="badge rose">Накладка</span>
+    </div>
+    <div class="stats">
+      <div class="stat blue"><b>12</b><span>пар</span></div>
+      <div class="stat amber"><b>6</b><span>событий</span></div>
+      <div class="stat rose"><b>0</b><span>накладок</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Правила</h2>
+    <div class="rule">
+      <div><b>Можно</b><p>Менять цвет контура и искры под тему, ставить знак на светлое и тёмное, использовать иконку отдельно.</p></div>
+      <div><b>Нельзя</b><p>Растягивать, поворачивать, добавлять тени, менять порядок элементов, заливать градиентом.</p></div>
+      <div><b>Тон</b><p>Короткие глаголы, без канцелярита. «Найти аудиторию», «Проверить накладки».</p></div>
+    </div>
+  </section>
+
+  <footer>Версия 1.1 · декабрь 2026 · «Внеучебка» · Московский Политех</footer>
+</main>
+</body>
+</html>

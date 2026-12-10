@@ -41,7 +41,7 @@
   }
 }
 .calendar-hero p { max-width: 38rem; color: #bdcae8; font-size: 13px; line-height: 1.45; }
-.calendar-city-link { display: inline-flex; align-items: center; gap: 6px; min-height: 29px; margin-top: 9px; padding: 4px 9px; border: 1px solid #adc3ff38; border-radius: 999px; background: #0b142cb0; color: #e6edff; font-size: 11px; font-weight: 700; text-decoration: none; }
+.calendar-city-link { display: inline-flex; align-items: center; gap: 6px; min-height: 29px; margin-top: 9px; padding: 4px 9px; border: 1px solid #adc3ff38; border-radius: 10px; background: #0b142cb0; color: #e6edff; font-size: 11px; font-weight: 700; text-decoration: none; }
 .calendar-city-link:is(:hover, :focus-visible) { border-color: #9bb7ff9c; background: #4a6dd650; color: #fff; }
 .calendar-city-link svg { color: #acbdff; }
 

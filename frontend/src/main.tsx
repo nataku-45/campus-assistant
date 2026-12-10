@@ -11,6 +11,7 @@ import "./styles/organizations.css";
 import "./styles/admin.css";
 import "./styles/readability.css";
 import "./styles/winter.css";
+import "./styles/light.css";
 
 setTheme(readTheme());
 applyWinterDecor(readWinterDecor());

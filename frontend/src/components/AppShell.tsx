@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { GroupSelect } from "./GroupSelect";
+import { LogoMark } from "./Logo";
 import { SearchForm } from "./SearchForm";
 import { todayInMoscow } from "../lib/date";
 import { BuildingIcon, CalendarIcon, ChevronRightIcon, HeartIcon, ListIcon, MapPinIcon, SettingsIcon, ShieldIcon } from "./icons";
@@ -45,7 +46,7 @@ export function AppShell() {
 
       <nav className="rail" aria-label="Основная навигация">
         <Link className="rail-logo" to="/calendar" aria-label="Внеучебка — на главную">
-          <span className="rail-mark" aria-hidden="true" />
+          <span className="rail-mark" aria-hidden="true"><LogoMark size={34} /></span>
           <span className="rail-wordmark" aria-hidden="true">Внеучебка<small>Московский Политех</small></span>
         </Link>
         <span className="rail-heading" aria-hidden="true">Пространство</span>
@@ -88,7 +89,7 @@ export function AppShell() {
       <div className="app-body">
         <header className="topbar">
           <Link to="/calendar" className="brand" aria-label="Календарь Внеучебки · Московский Политех">
-            <span className="brand-mark" aria-hidden="true" />
+            <span className="brand-mark" aria-hidden="true"><LogoMark size={29} /></span>
             <span className="brand-text">
               <span className="brand-org">Московский Политех</span>
               <span className="brand-name">Внеучебка</span>

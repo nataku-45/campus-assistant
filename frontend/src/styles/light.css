@@ -1,0 +1,190 @@
+/* Светлая тема: воздушные карточки, тонкие обводки и мягкие тени.
+   Композиция и эффекты — по референсу Plannex, без сторонних UI-плагинов. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f2f8;
+  --bg-elevated: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f6f3fc;
+  --panel-hover: #f0ecfa;
+  --text: #211d33;
+  --text-muted: #5f5a72;
+  --text-dim: #8a839c;
+  --accent: #6c4cf1;
+  --accent-ink: #ffffff;
+  --accent-hover: #5636e0;
+  --accent-soft: #efeaff;
+  --accent-line: #c9bcff;
+  --on-accent: #ffffff;
+  --border: #e9e4f3;
+  --border-strong: #d8d0e8;
+  --glass-panel: #ffffff;
+  --glass-border: #e9e4f3;
+  --glass-highlight: #ffffff;
+  --glass-primary: linear-gradient(140deg, #3a3166, #241e45);
+  --glass-primary-hover: linear-gradient(140deg, #463b78, #2c2554);
+  --glass-sheen: linear-gradient(118deg, #ffffff, #efeaff);
+  --forest: var(--text);
+  --forest-fg: var(--text);
+  --forest-deep: var(--bg);
+  --forest-muted: var(--text-muted);
+  --blue-bright: #5a7cf0;
+  --theme-recess: #f8f6fc;
+  --theme-glow: #ded4ff;
+  --theme-rail: #ffffff;
+  --theme-primary: #2b2450;
+  --theme-primary-hover: #3a3166;
+  --theme-header: radial-gradient(ellipse at 88% 10%, #ece5ff, transparent 72%), linear-gradient(135deg, #ffffff, #fbf9ff);
+  --theme-card: #ffffff;
+  --shadow-card: 0 14px 34px #2e235012, 0 1px 2px #2e23500a;
+  --shadow-hover: 0 20px 44px #2e23501c, 0 2px 6px #2e23500f;
+  --shadow-pop: 0 28px 70px #2e235029, 0 4px 12px #2e235014;
+  --logo-accent: #6c4cf1;
+  --class-bg: #eef4ff;
+  --class-text: #26406b;
+  --class-border: #c8d8f7;
+  --event-amber-bg: #fff4e2;
+  --event-amber-text: #6b4a1f;
+  --event-amber-border: #f0d2a6;
+  --conflict-bg: #ffeef3;
+  --conflict-border: #f3c3d0;
+  --conflict-text: #7a2f45;
+  --event-green-bg: #eef4ff;
+  --event-green-text: #26406b;
+  --event-green-border: #c8d8f7;
+}
+
+:root[data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse at 92% 0%, #e9e2ff, transparent 62%),
+    radial-gradient(ellipse at 0% 100%, #f7e9f1, transparent 70%),
+    var(--bg);
+}
+:root[data-theme="light"] ::selection { color: var(--accent-ink); background: var(--accent); }
+:root[data-theme="light"] .app-shell {
+  border-color: var(--border);
+  box-shadow: 0 24px 70px #2e23501a, 0 4px 14px #2e23500d;
+}
+:root[data-theme="light"] .app-shell::before {
+  background: linear-gradient(140deg, #ffffff, #faf8ff);
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+:root[data-theme="light"] .rail { background: #ffffff; border-inline-end-color: var(--border); }
+:root[data-theme="light"] .rail-logo:hover { color: var(--accent-hover); }
+:root[data-theme="light"] .rail-wordmark small { color: var(--text-dim); }
+:root[data-theme="light"] .rail-link:hover { color: var(--text); border-color: var(--border); background: var(--panel-2); }
+:root[data-theme="light"] .rail-link.active { color: var(--text); border-color: var(--accent-line); background: var(--accent-soft); }
+:root[data-theme="light"] .rail-icon { color: var(--text-muted); background: var(--panel-2); border-color: var(--border); }
+:root[data-theme="light"] .rail-link.active .rail-icon { color: var(--accent-ink); border-color: var(--accent); background: var(--accent); }
+:root[data-theme="light"] .rail-footer-spark { background: var(--accent); box-shadow: 0 0 8px #6c4cf166; }
+:root[data-theme="light"] .topbar { background: #fffffff2; border-bottom-color: var(--border); }
+:root[data-theme="light"] .topbar-search .input,
+:root[data-theme="light"] .catalog-search .input,
+:root[data-theme="light"] .admin-panel :is(.input, .select, .textarea),
+:root[data-theme="light"] .app-shell .cn .cn-search-input .input {
+  background: var(--theme-recess); border-color: var(--border); color: var(--text);
+}
+:root[data-theme="light"] .group-select-trigger { background: #ffffff; border-color: var(--border); color: var(--text); }
+:root[data-theme="light"] .group-select-trigger:hover,
+:root[data-theme="light"] .group-select-trigger[aria-expanded="true"] { background: var(--panel-2); border-color: var(--accent-line); }
+:root[data-theme="light"] .group-popover,
+:root[data-theme="light"] .rail .rail-more-menu { background: #ffffff; border-color: var(--border); box-shadow: var(--shadow-pop); }
+:root[data-theme="light"] .page { scrollbar-color: var(--border-strong) transparent; }
+:root[data-theme="light"] .btn-primary { border-color: #241e45; color: #fff; box-shadow: 0 8px 20px #241e4529; }
+:root[data-theme="light"] .btn-primary:hover { border-color: #3a3166; }
+:root[data-theme="light"] :focus-visible { outline-color: var(--accent); }
+
+:root[data-theme="light"] .campus-calendar {
+  --cal-class: #eef4ff;
+  --cal-class-ink: #26406b;
+  --cal-class-edge: #7c9fe8;
+  --cal-event: #fff4e2;
+  --cal-event-ink: #6b4a1f;
+  --cal-event-edge: #e7b36a;
+  --cal-alert: #ffeef3;
+  --cal-alert-ink: #7a2f45;
+  --cal-alert-edge: #e790aa;
+  --cal-warn: #fff6e6;
+  --cal-warn-ink: #6f5122;
+  --cal-warn-edge: #e5bd83;
+}
+:root[data-theme="light"] .calendar-hero {
+  border-color: var(--border);
+  background: var(--theme-header);
+  box-shadow: var(--shadow-card);
+}
+:root[data-theme="light"] .calendar-hero::before {
+  background: radial-gradient(circle, #c9bcff 1.4px, transparent 1.8px) right top / 16px 16px;
+  opacity: .8;
+}
+:root[data-theme="light"] .calendar-hero h1 { color: var(--text); }
+:root[data-theme="light"] .calendar-hero p { color: var(--text-muted); }
+:root[data-theme="light"] .calendar-kicker { color: var(--accent); }
+:root[data-theme="light"] .calendar-city-link { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-hover); }
+:root[data-theme="light"] .calendar-city-link:hover { background: #e6ddff; }
+:root[data-theme="light"] .calendar-week-summary,
+:root[data-theme="light"] .calendar-panel,
+:root[data-theme="light"] .unknown-section,
+:root[data-theme="light"] .catalog-toolbar,
+:root[data-theme="light"] .settings-card,
+:root[data-theme="light"] .admin-panel,
+:root[data-theme="light"] .admin-bar,
+:root[data-theme="light"] .login-wrap { background: #ffffff; border: 1px solid var(--border); box-shadow: var(--shadow-card); }
+:root[data-theme="light"] .calendar-hero-stats > div { background: var(--cal-class); border-color: var(--border); }
+:root[data-theme="light"] .calendar-hero-stats > div:nth-child(2) { background: var(--cal-event); }
+:root[data-theme="light"] .calendar-hero-stats > div:nth-child(3) { background: var(--cal-alert); }
+:root[data-theme="light"] .calendar-hero-stats > div > span:last-child { color: var(--text-muted); }
+:root[data-theme="light"] .calendar-filter,
+:root[data-theme="light"] .view-switch { background: var(--panel-2); border-color: var(--border); }
+:root[data-theme="light"] .calendar-filter button[aria-pressed="true"],
+:root[data-theme="light"] .view-switch-btn[aria-pressed="true"] {
+  background: #ffffff; border-color: var(--border); color: var(--text); box-shadow: 0 2px 8px #2e235012;
+}
+:root[data-theme="light"] .calendar-info { background: var(--accent-soft); border-color: var(--accent-line); }
+:root[data-theme="light"] .cal-head,
+:root[data-theme="light"] .cal-head > .cal-head-time,
+:root[data-theme="light"] .cal-untimed > .cal-head-time,
+:root[data-theme="light"] .cal-times { background: var(--panel-2); }
+:root[data-theme="light"] .cal-head-day.is-selected { background: var(--accent-soft); box-shadow: inset 0 2px 0 var(--accent); }
+:root[data-theme="light"] .cal-head-day.is-today .cal-head-date,
+:root[data-theme="light"] .cal-head-today-badge { color: var(--accent-hover); }
+:root[data-theme="light"] .cal-day.is-selected { background-color: #f6f2ff; }
+:root[data-theme="light"] .cal-untimed { background: #fff9ef; }
+:root[data-theme="light"] .cal-focus-line { border-color: var(--accent); }
+:root[data-theme="light"] .cal-focus-line span { background: var(--accent); color: #fff; }
+:root[data-theme="light"] .day-card { background: #ffffff; border-color: var(--border); }
+:root[data-theme="light"] .day-card-head { background: var(--panel-2); }
+:root[data-theme="light"] .day-card.is-selected .day-card-head { background: var(--accent-soft); }
+:root[data-theme="light"] .day-row.is-event { --row-bg: var(--cal-event); --row-border: #f0d2a6; }
+:root[data-theme="light"] .day-row.is-class { --row-bg: var(--cal-class); --row-border: #c8d8f7; }
+:root[data-theme="light"] .day-row.has-interval { --row-bg: var(--cal-alert); }
+:root[data-theme="light"] .day-row.has-start { --row-bg: var(--cal-warn); }
+:root[data-theme="light"] .unknown-empty { background: var(--panel-2); border-color: var(--border); }
+:root[data-theme="light"] .community-hero,
+:root[data-theme="light"] .event-hero,
+:root[data-theme="light"] .app-shell .cn .cn-hero,
+:root[data-theme="light"] .drawer,
+:root[data-theme="light"] .planner-launcher-dialog { background: var(--theme-header); border-color: var(--border); }
+:root[data-theme="light"] .drawer-head { background: var(--panel-2); }
+:root[data-theme="light"] .event-card { background: #ffffff; border-color: var(--border); box-shadow: var(--shadow-card); }
+:root[data-theme="light"] .app-shell .cn .cn-campus-code { background: var(--accent-soft); color: var(--accent-hover); border-color: var(--accent-line); }
+:root[data-theme="light"] .app-shell .cn .cn-campus-card[data-active="true"] { background: var(--accent-soft); }
+:root[data-theme="light"] .calendar-jump { background: #ffffff; border-color: var(--border); box-shadow: var(--shadow-card); }
+:root[data-theme="light"] .calendar-jump__trigger { background: var(--panel-2); color: var(--text); }
+:root[data-theme="light"] .calendar-jump__body { border-top-color: var(--border); }
+:root[data-theme="light"] .calendar-jump__icon,
+:root[data-theme="light"] .calendar-jump__actions button { background: var(--panel-2); border-color: var(--border); color: var(--text); }
+:root[data-theme="light"] .calendar-jump__cell[aria-selected="true"] .calendar-jump__day { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="light"] .planner-launcher-dialog::backdrop,
+:root[data-theme="light"] .calendar-jump::backdrop { background: #2e235040; }
+:root[data-theme="light"] .settings-themes .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+:root[data-theme="light"] .admin-panel .badge,
+:root[data-theme="light"] .badge { border-color: var(--border); }
+:root[data-theme="light"] .cn-map-header,
+:root[data-theme="light"] .cn-map-controls { background: #ffffff; border-color: var(--border); }
+:root[data-theme="light"] .cn-canvas { background-color: #fbfaff; }
+:root[data-theme="light"] .cn-room-label,
+:root[data-theme="light"] .cn-building-pin { background: #ffffff; border-color: var(--border-strong); color: var(--text); box-shadow: 0 4px 12px #2e235014; }
+:root[data-theme="light"] .cn-room-label:hover,
+:root[data-theme="light"] .cn-building-pin:hover { background: var(--accent-soft); border-color: var(--accent); }
+:root[data-theme="light"] .cn-room-label[data-selected] { background: var(--accent); border-color: var(--accent); color: #fff; }
