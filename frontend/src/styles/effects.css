@@ -369,3 +369,15 @@ body { padding: 0; }
   backdrop-filter: none;
   background: var(--bg-elevated);
 }
+
+/* Rail: highlight only the icon, never the whole row. */
+:root[data-theme] :is(.rail-link, .rail-link:hover, .rail-link.active) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+:root[data-theme] .rail-link { color: var(--text-muted); }
+:root[data-theme] .rail-link:hover, :root[data-theme] .rail-link.active { color: var(--text); }
+:root[data-theme] .rail-link:focus-visible { outline: none; }
+:root[data-theme] .rail-link:focus-visible .rail-icon { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root[data-theme] .rail-link:hover .rail-icon { background: var(--panel-hover); }
