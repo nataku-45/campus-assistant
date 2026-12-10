@@ -21,6 +21,23 @@ const MONTHS = [
 ];
 const FIRST_YEAR = 1000;
 const LAST_YEAR = 9998;
+const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+/** Keeps typing predictable and clamps impossible values: 9999 → 23:59. */
+function maskTime(raw: string): string {
+  const digits = raw.replace(/\D/g, "").slice(0, 4);
+  if (!digits) return "";
+  if (digits.length === 1) return Number(digits) > 2 ? `0${digits}` : digits;
+  const hour = Math.min(23, Number(digits.slice(0, 2)));
+  if (digits.length === 2) return String(hour).padStart(2, "0");
+  const rest = digits.slice(2);
+  if (rest.length === 1) {
+    const first = Number(rest) > 5 ? 0 : Number(rest);
+    return `${String(hour).padStart(2, "0")}:${first}`;
+  }
+  const minute = Math.min(59, Number(rest));
+  return `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+}
 
 interface CalendarJumpProps {
   selectedDay: Day;
@@ -49,6 +66,7 @@ export function CalendarJump({ selectedDay, onJump }: CalendarJumpProps) {
   const [selection, setSelection] = useState(selectedDay);
   const [cursor, setCursor] = useState(selectedDay);
   const [time, setTime] = useState("");
+  const [timeError, setTimeError] = useState("");
 
   const first = { ...cursor, d: 1 };
   const gridStart = dayAdd(first, -weekdayIndex(first));
@@ -66,6 +84,7 @@ export function CalendarJump({ selectedDay, onJump }: CalendarJumpProps) {
     setSelection(selectedDay);
     setCursor(selectedDay);
     setTime("");
+    setTimeError("");
     setOpen(true);
   }
 
@@ -105,8 +124,12 @@ export function CalendarJump({ selectedDay, onJump }: CalendarJumpProps) {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (time && !TIME_PATTERN.test(time)) {
+      setTimeError("Введите время в формате ЧЧ:ММ, например 18:30.");
+      return;
+    }
     closePicker();
-    onJump(selection, /^([01]\d|2[0-3]):[0-5]\d$/.test(time) ? time : null);
+    onJump(selection, time || null);
   }
 
   return (
@@ -198,19 +221,24 @@ export function CalendarJump({ selectedDay, onJump }: CalendarJumpProps) {
             </label>
             <span className="calendar-jump__time-field">
               <input id={`${id}-time`} type="text" inputMode="numeric" maxLength={5} placeholder="—:—" value={time}
+                aria-invalid={Boolean(timeError)} aria-describedby={`${id}-time-error`}
                 onChange={(event) => {
-                  const digits = event.target.value.replace(/\D/g, "").slice(0, 4);
-                  setTime(digits.length > 2 ? `${digits.slice(0, 2)}:${digits.slice(2)}` : digits);
-                }} />
+                  const masked = maskTime(event.target.value);
+                  setTime(masked);
+                  if (timeError && TIME_PATTERN.test(masked)) setTimeError("");
+                }}
+                onBlur={() => setTimeError(time && !TIME_PATTERN.test(time)
+                  ? "Введите время в формате ЧЧ:ММ, например 18:30." : "")} />
               <ClockIcon size={17} />
             </span>
           </div>
+          {timeError && <p className="calendar-jump__time-error" id={`${id}-time-error`} role="alert">{timeError}</p>}
 
           <footer className="calendar-jump__footer">
-            <output aria-live="polite">{formatLongDate(selection)}{time ? ` · ${time} МСК` : ""}</output>
+            <output aria-live="polite">{formatLongDate(selection)}{time && TIME_PATTERN.test(time) ? ` · ${time} МСК` : ""}</output>
             <div className="calendar-jump__actions">
               <button type="button" onClick={() => { setSelection(today); moveCursor(today); }}>Сегодня</button>
-              <button type="submit">Перейти</button>
+              <button type="submit" disabled={Boolean(time) && !TIME_PATTERN.test(time)}>Перейти</button>
             </div>
           </footer>
         </form>

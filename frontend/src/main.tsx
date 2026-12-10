@@ -17,6 +17,14 @@ import "./styles/effects.css";
 setTheme(readTheme());
 applyEffects(readEffects());
 
+if ("serviceWorker" in navigator && import.meta.env.PROD) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {
+      /* офлайн-режим недоступен — приложение продолжает работать онлайн */
+    });
+  });
+}
+
 const container = document.getElementById("root");
 if (!container) throw new Error("Не найден корневой элемент #root");
 

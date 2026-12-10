@@ -60,6 +60,11 @@
 .calendar-jump__time-field svg { position: absolute; right: 10px; color: var(--text-muted); pointer-events: none; }
 .calendar-jump__time-field input::-webkit-datetime-edit { color: var(--text-muted); }
 .calendar-jump__time-field input::placeholder { color: var(--text-dim); letter-spacing: .08em; }
+.calendar-jump__time-field input[aria-invalid="true"] { border-color: #e790aa; box-shadow: 0 0 0 3px #e790aa2e; }
+.calendar-jump__time-error { margin: 2px 0 0; color: #b4486a; font-size: .8rem; font-weight: 600; }
+:root[data-theme="plum"] .calendar-jump__time-error,
+:root[data-theme="navy"] .calendar-jump__time-error,
+:root[data-theme="graphite"] .calendar-jump__time-error { color: #ffb8cf; }
 .calendar-jump__time-field input::-webkit-calendar-picker-indicator {
   position: absolute;
   inset: 0;
