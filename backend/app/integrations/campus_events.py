@@ -1,6 +1,7 @@
 """Official Moscow Polytech calendars, public student channels and optional VK API."""
 from __future__ import annotations
 
+import os
 import re
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
@@ -19,6 +20,9 @@ EVENTS_URL = POLYTECH + "/events/"
 OPEN_DAYS_URL = POLYTECH + "/postupayushchim/dni-otkrytykh-dverey/"
 PROJECTS_URL = "https://projects.mospolytech.ru/cpd_mospolytech"
 VK_API = "https://api.vk.com/method/"
+# Datacenter IPs are sometimes blocked by mospolytech.ru. When set, official
+# pages are read through a text proxy that returns the original HTML.
+READER_PROXY = os.environ.get("POLYTECH_READER_PROXY", "").strip()
 
 # Публичные сообщества из проверенного каталога объединений и справочника профбюро.
 # Keep IDs stable for previously imported sources.
@@ -38,6 +42,13 @@ _VK_COMMUNITIES = (
     ("vk_campus_teams", "somospolytech", "Студенческие отряды Московского Политеха", "Студенческая жизнь"),
     ("vk_campus_dance", "dancelab_mospolytech", "Лаборатория танца Московского Политеха", "Клубы"),
     ("vk_campus_training", "tc_swipe", "Тренинг-центр SWIPE", "Клубы"),
+    ("vk_campus_dorms", "obshagiMP", "Студенческие советы общежитий", "Студенческая жизнь"),
+    ("vk_campus_starosta", "starostatmospolytech", "Старостат Московского Политеха", "Студенческая жизнь"),
+    ("vk_campus_curators", "kuratortv", "Кураторы Московского Политеха", "Студенческая жизнь"),
+    ("vk_campus_science", "sno.mospolytech", "Студенческое научное общество", "Наука"),
+    ("vk_campus_union", "spsofnx", "Студенческий профсоюзный союз", "Студенческая жизнь"),
+    ("vk_campus_illusions", "illusion_house", "Дом иллюзий Московского Политеха", "Клубы"),
+    ("vk_campus_freedance", "freedanceum", "Freedance Московского Политеха", "Клубы"),
 )
 _TELEGRAM_CHANNELS = (
     ("mospolytech", "Московский Политех", None),
@@ -47,6 +58,11 @@ _TELEGRAM_CHANNELS = (
     ("playpolytech", "Клуб настольных игр «Полигранник»", "Клубы"),
     ("mospolymedia", "Политех Медиа", "Клубы"),
     ("so_mospolytech", "Студенческие отряды Московского Политеха", "Студенческая жизнь"),
+    ("cckmospolytech", "Центр карьеры Московского Политеха", "Карьера"),
+    ("tm_mospolytech", "Творческая мастерская Московского Политеха", "Клубы"),
+    ("vocalmospolytech", "Вокальный ансамбль Московского Политеха", "Клубы"),
+    ("bcmpu", "Стартап-клуб Московского Политеха", "Клубы"),
+    ("snomospolytech", "Студенческое научное общество", "Наука"),
 )
 
 _MONTH_NAMES = (
@@ -186,8 +202,15 @@ def _registration(node: _Node, base: str) -> str | None:
 
 def _html(client: httpx.Client, url: str) -> _Node:
     # Do not follow off-site redirects, login pages or robots-disallowed pagination.
-    response = client.get(url, follow_redirects=False)
-    response.raise_for_status()
+    try:
+        response = client.get(url, follow_redirects=False)
+        response.raise_for_status()
+    except (httpx.ConnectError, httpx.ConnectTimeout, httpx.ReadTimeout, httpx.RemoteProtocolError):
+        if not READER_PROXY:
+            raise
+        response = client.get(READER_PROXY.rstrip("/") + "/" + url, follow_redirects=False,
+                              headers={"X-Return-Format": "html"}, timeout=httpx.Timeout(40, connect=10))
+        response.raise_for_status()
     return _Markup(response.text).root
 
 
@@ -343,6 +366,9 @@ _POST_DEADLINE = re.compile(
 )
 _POST_PLACE = re.compile(r"^(?:📍\s*|(?:место(?: проведения)?|адрес|где)\s*[:—–-]\s*)", re.I)
 _POST_DATE_LABEL = re.compile(r"^(?:[📅📆🗓⏰🕒]\ufe0f?\s*|(?:дата|когда|начало)\s*[:—–-]\s*)", re.I)
+_POST_RANGE = re.compile(
+    rf"\bс (?P<day>\d{{1,2}}) по (?P<last>\d{{1,2}}) (?P<month>{_MONTH})(?: (?P<year>20\d{{2}}))?", re.I,
+)
 _POST_LOCATION_INLINE = re.compile(r"(?:\s+[—–]\s+в\s+|\s+по адресу:\s*)(.+)$", re.I)
 _POST_REGISTRATION = re.compile(r"регистрац|регистрируй|зарегистрир|записаться|подать заявку", re.I)
 _POST_RECAP = re.compile(r"фотоотч[её]т|видеоотч[её]т|подводим итоги|как (?:это было|прош[её]л|прошла)", re.I)
@@ -371,6 +397,15 @@ def _post_announcement(
     candidates: list[tuple[date, str | None, str | None, int]] = []
     labelled_clock: str | None = None
     for line in lines:
+        if (range_match := _POST_RANGE.search(line)) and _POST_INVITE.search(line) and not _POST_DEADLINE.search(line):
+            try:
+                day = date(int(range_match["year"] or published.year),
+                           _MONTH_NAMES.index(range_match["month"].casefold()) + 1, int(range_match["day"]))
+            except ValueError:
+                day = None
+            if day and 0 <= (day - published.date()).days <= 180:
+                candidates.append((day, None, None, 1))
+            continue
         labelled = _POST_DATE_LABEL.match(line)
         if (labelled or re.match(r"^(?:время|начало)\s*[:—–-]", line, re.I)) and not _POST_DATE.search(line):
             if not _POST_DEADLINE.search(line) and (clock := _POST_CLOCK.search(line)):
@@ -466,7 +501,7 @@ def _vk_time(value: object) -> datetime | None:
 
 
 def _vk_events(client: httpx.Client, now: datetime, token: str, domain: str, category: str | None) -> tuple[list[FeedEvent], str | None]:
-    payload = _vk_call(client, "wall.get", token, domain=domain, count="30", filter="owner")
+    payload = _vk_call(client, "wall.get", token, domain=domain, count="100", filter="owner")
     posts = payload.get("items")
     if not isinstance(posts, list):
         raise _SourceError("VK API не вернул записи сообщества")

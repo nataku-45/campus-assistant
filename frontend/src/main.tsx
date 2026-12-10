@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
-import { applyWinterDecor, readTheme, readWinterDecor, setTheme } from "./lib/storage";
+import { applyEffects, readEffects, readTheme, setTheme } from "./lib/storage";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/shell.css";
@@ -12,9 +12,10 @@ import "./styles/admin.css";
 import "./styles/readability.css";
 import "./styles/winter.css";
 import "./styles/light.css";
+import "./styles/effects.css";
 
 setTheme(readTheme());
-applyWinterDecor(readWinterDecor());
+applyEffects(readEffects());
 
 const container = document.getElementById("root");
 if (!container) throw new Error("Не найден корневой элемент #root");

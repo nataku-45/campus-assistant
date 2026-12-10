@@ -40,6 +40,7 @@ export function AppShell() {
   const isBuildings = isSection(pathname, "/buildings");
   return (
     <div className="app-shell">
+      <span className="route-progress" key={pathname} aria-hidden="true" />
       <a className="skip-link" href="#main-content">
         Перейти к содержимому
       </a>

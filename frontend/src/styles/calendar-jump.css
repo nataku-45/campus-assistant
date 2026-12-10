@@ -46,6 +46,27 @@
 .calendar-jump__footer { flex-wrap: wrap; }
 .calendar-jump__footer output, .calendar-jump__time small { color: var(--text-muted); font-size: .82rem; }
 .calendar-jump__time label { display: grid; }
+.calendar-jump__time-field { position: relative; display: inline-flex; align-items: center; margin-inline-start: auto; }
+.calendar-jump__time-field input {
+  width: 8.75rem;
+  min-height: 40px;
+  padding: 7px 36px 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.calendar-jump__time-field svg { position: absolute; right: 10px; color: var(--text-muted); pointer-events: none; }
+.calendar-jump__time-field input::-webkit-datetime-edit { color: var(--text-muted); }
+.calendar-jump__time-field input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  opacity: 0;
+  cursor: pointer;
+}
 .calendar-jump__time input { width: 8rem; }
 .calendar-jump__actions { display: flex; gap: 6px; margin-inline-start: auto; }
 

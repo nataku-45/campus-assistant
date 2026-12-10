@@ -71,6 +71,6 @@ test('a dense day keeps all 21 simultaneous cards in readable, distinct lanes', 
   const packed = packTimeline(Array.from({ length: 21 }, (_, entry) => ({ entry, top: 0, bottom: 42 })));
   assert.equal(packed.length, 21);
   assert.equal(new Set(packed.map(({ column }) => column)).size, 21);
-  assert.equal(minimumGridDayWidth([]), 116);
+  assert.equal(minimumGridDayWidth([]), 96);
   assert.ok(packed.every(({ columns }) => (minimumGridDayWidth(packed) - 1) / columns - 6 >= 90));
 });

@@ -5,7 +5,7 @@
 const GROUP_KEY = "ca.group";
 const FAVORITES_KEY = "ca.favorites";
 const THEME_KEY = "ca.theme";
-const WINTER_KEY = "ca.winter";
+const EFFECTS_KEY = "ca.effects";
 
 export const THEMES = [
   { id: "light", label: "Светлая", color: "#f4f2f8", accent: "#6c4cf1" },
@@ -70,20 +70,17 @@ export function setTheme(theme: Theme): void {
   safeWrite(THEME_KEY, theme);
 }
 
-export function readWinterDecor(): boolean {
-  const saved = safeRead(WINTER_KEY);
-  if (saved !== null) return saved === "on";
-  const month = new Intl.DateTimeFormat("en", { timeZone: "Europe/Moscow", month: "numeric" }).format();
-  return month === "12" || month === "1";
+export function readEffects(): boolean {
+  return safeRead(EFFECTS_KEY) !== "off";
 }
 
-export function applyWinterDecor(enabled: boolean): void {
-  document.documentElement.toggleAttribute("data-winter", enabled);
+export function applyEffects(enabled: boolean): void {
+  document.documentElement.toggleAttribute("data-effects-off", !enabled);
 }
 
-export function setWinterDecor(enabled: boolean): void {
-  applyWinterDecor(enabled);
-  safeWrite(WINTER_KEY, enabled ? "on" : "off");
+export function setEffects(enabled: boolean): void {
+  applyEffects(enabled);
+  safeWrite(EFFECTS_KEY, enabled ? "on" : "off");
 }
 
 export const STORAGE_KEYS = { group: GROUP_KEY, favorites: FAVORITES_KEY } as const;

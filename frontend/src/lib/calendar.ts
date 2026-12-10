@@ -88,7 +88,7 @@ export type Packed<T> = GridSegment<T> & { column: number; columns: number };
 
 export function minimumGridDayWidth<T>(segments: Packed<T>[]): number {
   // The day includes a 1px border and each card uses 6px for its lane gap.
-  return segments.reduce((width, { columns }) => Math.max(width, columns * 96 + 1), 116);
+  return segments.reduce((width, { columns }) => Math.max(width, columns * 96 + 1), 96);
 }
 
 /** Partition by rendered height; cards cannot cover one another, even for short or point events. */

@@ -12,7 +12,7 @@ import {
   weekdayIndex,
 } from "../lib/date";
 import type { Day } from "../lib/date";
-import { CalendarIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "./icons";
+import { CalendarIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ClockIcon } from "./icons";
 import "../styles/calendar-jump.css";
 
 const MONTHS = [
@@ -194,9 +194,12 @@ export function CalendarJump({ selectedDay, onJump }: CalendarJumpProps) {
           <div className="calendar-jump__time">
             <label htmlFor={`${id}-time`}>
               <strong>Время <span>· МСК</span></strong>
-              <small>Необязательно</small>
+              <small>{time ? "Московское время" : "Необязательно"}</small>
             </label>
-            <input id={`${id}-time`} type="time" step={60} value={time} onChange={(event) => setTime(event.target.value)} />
+            <span className="calendar-jump__time-field">
+              <input id={`${id}-time`} type="time" step={60} value={time} onChange={(event) => setTime(event.target.value)} />
+              <ClockIcon size={17} />
+            </span>
           </div>
 
           <footer className="calendar-jump__footer">

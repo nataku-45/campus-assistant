@@ -163,42 +163,45 @@ export function CalendarPage() {
   const exactCount = visibleOverlaps.filter((item) => item.kind === "interval").length;
   const startCount = visibleOverlaps.length - exactCount;
   const affected = new Set(overlaps.map((item) => item.occurrenceId)).size;
+  const upcoming = useMemo(() => (events ?? []).slice().sort((left, right) =>
+    (Date.parse(left.occurrences[0]?.start_at ?? "") || 0) - (Date.parse(right.occurrences[0]?.start_at ?? "") || 0)).slice(0, 4), [events]);
 
   return (
     <div className="campus-calendar">
       <header className="calendar-hero">
         <div className="calendar-hero-copy">
-          <span className="calendar-kicker">Внеучебка · Московский Политех</span>
+          <span className="calendar-kicker">внеучебка · Московский Политех</span>
           <h1>Пары и события</h1>
-          <p>Расписание вашей группы и события Политеха.</p>
-          <Link to="/catalog?scope=city" className="calendar-city-link">Афиша Москвы <ChevronRightIcon size={15} /></Link>
+          <p>Расписание вашей группы и события Политеха в одном месте.</p>
+        </div>
+        <div className="calendar-hero-actions">
+          <Link to="/catalog?scope=city" className="btn btn-ghost">Афиша Москвы <ChevronRightIcon size={15} /></Link>
+          <PlannerChat calendarDay={selected.day} defaultScope={eventScope} />
         </div>
       </header>
 
-      <aside className="calendar-widgets" aria-label="Планирование недели">
-        <section className="calendar-week-summary" aria-labelledby="week-summary-heading">
-          <div className="calendar-summary-head">
-            <h2 id="week-summary-heading">Итоги недели</h2>
-            <span>{formatWeekTitle(week)}</span>
-          </div>
-          <div className="calendar-hero-stats">
-            <div><span className="calendar-stat-icon" aria-hidden="true"><ClockIcon size={13} /></span><strong>{schedule?.state === "ready" ? classCount : "—"}</strong><span>{plural(classCount, "пара", "пары", "пар")}</span></div>
-            <div><span className="calendar-stat-icon" aria-hidden="true"><CalendarIcon size={13} /></span><strong>{events?.length ?? "—"}</strong><span>{plural(events?.length ?? 0, "событие", "события", "событий")}</span></div>
-            <div><span className="calendar-stat-icon" aria-hidden="true"><AlertIcon size={13} /></span><strong>{schedule?.state === "ready" && events && !busy ? affected : "—"}</strong><span>{plural(affected, "накладка", "накладки", "накладок")}</span></div>
-          </div>
-          {schedule?.synced_at && <p className="calendar-summary-synced">Расписание сверено: {formatDateTime(schedule.synced_at)}</p>}
-        </section>
-      </aside>
+      <div className="calendar-stats" aria-label="Итоги недели">
+        <article className="calendar-stat is-class">
+          <span className="calendar-stat-icon" aria-hidden="true"><ClockIcon size={18} /></span>
+          <div><strong>{schedule?.state === "ready" ? classCount : "—"}</strong><span>{plural(classCount, "пара", "пары", "пар")} на неделе</span></div>
+        </article>
+        <article className="calendar-stat is-event">
+          <span className="calendar-stat-icon" aria-hidden="true"><CalendarIcon size={18} /></span>
+          <div><strong>{events?.length ?? "—"}</strong><span>{plural(events?.length ?? 0, "событие", "события", "событий")} рядом</span></div>
+        </article>
+        <article className="calendar-stat is-alert">
+          <span className="calendar-stat-icon" aria-hidden="true"><AlertIcon size={18} /></span>
+          <div><strong>{schedule?.state === "ready" && events && !busy ? affected : "—"}</strong><span>{plural(affected, "накладка", "накладки", "накладок")}</span></div>
+        </article>
+      </div>
 
+      <div className="calendar-layout">
       <section className="calendar-panel" aria-label="Календарь недели">
         <header className="calendar-panel-head">
           <div className="week-label">
             <span className="page-eyebrow">{group ? `Учебная группа ${group.code}` : EVENT_SCOPE_LABELS[eventScope]}</span>
             <h2 id="cal-week-heading">{view === "day" ? formatDayHeading(selected.day) : formatWeekTitle(week)}</h2>
             <p>{view === "day" ? formatWeekTitle(week) : formatWeekSubtitle(week)} · МСК</p>
-          </div>
-          <div className="calendar-actions">
-            <PlannerChat calendarDay={selected.day} defaultScope={eventScope} />
           </div>
         </header>
 
@@ -267,6 +270,29 @@ export function CalendarPage() {
            : <DayAgenda days={[selected.day]} entries={visibleTimeline} overlaps={overlaps}
             selected={selected} onOpen={openEvent} onClass={setSelectedClass} />)}
       </section>
+
+      <aside className="calendar-side" aria-label="Сводка и ближайшие события">
+        <section className="calendar-week-summary" aria-labelledby="week-summary-heading">
+          <div className="calendar-summary-head">
+            <h2 id="week-summary-heading">Итоги недели</h2>
+            <span>{formatWeekTitle(week)}</span>
+          </div>
+          {schedule?.synced_at && <p className="calendar-summary-synced">Расписание сверено: {formatDateTime(schedule.synced_at)}</p>}
+        </section>
+        <section className="side-events" aria-labelledby="side-events-heading">
+          <div className="side-events-head"><h2 id="side-events-heading">Ближайшие события</h2><Link to="/catalog?scope=campus">Все</Link></div>
+          {upcoming.length ? <ul>{upcoming.map((event) => (
+            <li key={event.id}>
+              <button type="button" onClick={() => openEvent(event.id, event.occurrences[0]?.id)}>
+                <span className="side-event-date">{formatDayMonth((event.occurrences[0]?.start_at ? dayFromIso(event.occurrences[0].start_at) : null) ?? selected.day)}</span>
+                <span className="side-event-title">{event.title}</span>
+                <span className="side-event-meta">{eventWhenLabel(event)}</span>
+              </button>
+            </li>
+          ))}</ul> : <p className="side-events-empty">На этой неделе событий пока нет.</p>}
+        </section>
+      </aside>
+      </div>
 
       {filter !== "class" && <section className="unknown-section" aria-labelledby="unknown-heading">
         <div className="unknown-section-head"><h2 id="unknown-heading">Дата уточняется</h2><p>Эти события появятся в календаре, когда организатор объявит дату.</p></div>

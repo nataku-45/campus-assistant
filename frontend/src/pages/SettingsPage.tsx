@@ -6,7 +6,7 @@ import { ErrorState } from "../components/PageState";
 import { useFavorites } from "../context/FavoritesContext";
 import { useGroups } from "../context/GroupContext";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
-import { readTheme, readWinterDecor, setTheme, setWinterDecor, THEMES } from "../lib/storage";
+import { readEffects, readTheme, setEffects, setTheme, THEMES } from "../lib/storage";
 
 /** A new section supplies its own description and controls without changing the layout. */
 function SettingsSection({ title, description, children }: {
@@ -28,7 +28,7 @@ export function SettingsPage() {
   const { error, reload } = useGroups();
   const { ids } = useFavorites();
   const [theme, selectTheme] = useState(readTheme);
-  const [winter, selectWinter] = useState(readWinterDecor);
+  const [effects, selectEffects] = useState(readEffects);
 
   return (
     <>
@@ -42,7 +42,7 @@ export function SettingsPage() {
         <ErrorState title="Не удалось загрузить группы" message={error.message} onRetry={reload} />
       </div>}
       <div className="settings-grid">
-        <SettingsSection title="Оформление" description="Выберите палитру. Зимнее оформление можно включить отдельно.">
+        <SettingsSection title="Оформление" description="Палитра интерфейса. Эффекты можно отключить для скорости.">
           <div className="settings-themes" role="group" aria-label="Цветовая тема">
             {THEMES.map(({ id, label, color, accent }) => (
               <button type="button" className="btn" key={id} aria-pressed={theme === id}
@@ -53,11 +53,11 @@ export function SettingsPage() {
             ))}
           </div>
           <label className="settings-winter">
-            <input type="checkbox" checked={winter} onChange={(event) => {
-              selectWinter(event.target.checked);
-              setWinterDecor(event.target.checked);
+            <input type="checkbox" checked={effects} onChange={(event) => {
+              selectEffects(event.target.checked);
+              setEffects(event.target.checked);
             }} />
-            Зимнее оформление
+            Эффекты и анимации
           </label>
         </SettingsSection>
         <SettingsSection title="Учебная группа" description="Для расписания пар и подбора мероприятий.">

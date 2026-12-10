@@ -142,11 +142,7 @@ body::before {
   background: radial-gradient(circle, var(--border-strong) 1px, transparent 1.5px) right top / 14px 14px;
   mask-image: linear-gradient(90deg, transparent, #000);
 }
-:root[data-winter] .calendar-hero::after {
-  inset: 4px 0 0 auto;
-  width: 49%;
-  background: url('../assets/winter-campus.svg') right center / contain no-repeat;
-}
+:root[data-winter] .calendar-hero::after { content: none; }
 .calendar-hero-copy { width: min(100%, 38rem); }
 .calendar-kicker { color: var(--accent); }
 .calendar-hero h1 {
