@@ -41,7 +41,7 @@ def open_days(*cards: str) -> str:
 
 def run_events(responses, **kwargs):
     def handle(request):
-        result = responses[request.url.path]
+        result = responses.get(request.url.path, "")
         if isinstance(result, httpx.Response):
             return result
         return httpx.Response(200, text=result)
@@ -66,7 +66,7 @@ def test_official_events_use_evidenced_schedule_and_run_without_vk():
         "/events/post/": article("До 6 декабря 2026 года идёт регистрация.", date="20 ноября 2026"),
         "/events/no-year/": article("22 ноября состоится очередная ежегодная лекция."),
     })
-    assert set(results) == {"moscow_polytech_events", "moscow_polytech_open_days"}
+    assert set(results) >= {"moscow_polytech_events", "moscow_polytech_open_days", "telegram_profkommospolytech"}
     feed = results["moscow_polytech_events"]
     assert feed.error is None
     assert [event.external_id for event in feed.events] == ["conference", "festival", "timed"]
@@ -119,7 +119,7 @@ def test_official_event_detail_failure_keeps_other_results():
     assert feed.error
 
 
-def test_vk_uses_only_verified_event_group_dates_and_does_not_send_token_in_url():
+def test_vk_accepts_verified_event_groups_and_scheduled_wall_posts_without_token_in_url():
     moment = NOW + timedelta(days=2)
     routes = []
     checked_domains = set()
@@ -130,6 +130,8 @@ def test_vk_uses_only_verified_event_group_dates_and_does_not_send_token_in_url(
             return httpx.Response(200, text=listing())
         if request.url.path == OPEN_PATH:
             return httpx.Response(200, text=open_days(open_card("12", "26")))
+        if request.url.host == "t.me":
+            return httpx.Response(200, text="")
         params = parse_qs(request.content.decode())
         assert request.url.host == "api.vk.com" and not request.url.query and request.method == "POST"
         assert params["access_token"] == ["private-token"]
@@ -138,12 +140,14 @@ def test_vk_uses_only_verified_event_group_dates_and_does_not_send_token_in_url(
             checked_domains.add(domain)
             if domain == "volunteer_mp":
                 return httpx.Response(200, json={"response": {"items": [{"text": "https://vk.ru/event123"}]}})
-            if domain != "mospolytech":
+            if domain != "moscowpolytech":
                 return httpx.Response(200, json={"response": {"items": []}})
             return httpx.Response(200, json={"response": {"items": [
                 {"date": int(moment.timestamp()), "text": "Пост с датой публикации, не мероприятие."},
                 {"text": "https://vk.com/event123 https://vk.ru/event124 https://vk.com/event125"},
-            ]}})
+                {"id": 32, "owner_id": -33991085, "date": int(NOW.timestamp()),
+                 "text": "Вечер настольных игр\n📅 23 ноября, 18:00–20:00\n📍 А-100\nРегистрация: https://example.org/form"},
+             ]}})
         assert request.url.path == "/method/groups.getById"
         assert params["group_ids"] in (["123,124,125"], ["123"])
         valid = {"type": "event", "is_closed": 0, "name": "Фестиваль",
@@ -156,10 +160,14 @@ def test_vk_uses_only_verified_event_group_dates_and_does_not_send_token_in_url(
     with httpx.Client(transport=httpx.MockTransport(handle)) as client:
         feeds = {feed.source: feed for feed in campus.fetch_campus_events(client, NOW, vk_token="private-token")}
     assert routes.count("/method/groups.getById") == 2
-    assert {"fitmospolytech", "volunteer_mp", "yachtclubmp", "playpolytech"} <= checked_domains
-    [event] = feeds["vk_moscow_polytech"].events
+    assert {"fitmospolytech", "volunteer_mp", "yachtclubmp", "playpolytech", "profkommospolytech"} <= checked_domains
+    event, announcement = feeds["vk_moscow_polytech"].events
     assert event.start_at == moment and event.source_url == "https://vk.com/event123"
     assert event.location == "Москва"
+    assert announcement.source_url == "https://vk.com/wall-33991085_32"
+    assert announcement.start_at.isoformat() == "2026-11-23T18:00:00+03:00"
+    assert announcement.end_at.isoformat() == "2026-11-23T20:00:00+03:00"
+    assert announcement.registration_url == "https://example.org/form"
     [volunteer] = feeds["vk_campus_volunteer"].events
     assert volunteer.category == "Волонтёрство"
 
@@ -170,6 +178,28 @@ def test_vk_api_failure_does_not_echo_token_or_block_public_sources():
                         vk_token="secret")
     assert result["moscow_polytech_open_days"].events
     assert "secret" not in result["vk_moscow_polytech"].error
+
+
+def test_public_union_feed_reads_event_date_and_skips_deadline_and_cross_channel_markup():
+    def message(key, body):
+        return (f'<div class="tgme_widget_message" data-post="{key}">'
+                f'<div class="tgme_widget_message_text">{body}</div>'
+                '<time datetime="2026-11-18T10:00:00+00:00"></time></div>')
+
+    url = "/s/profkommospolytech"
+    results = run_events({EVENTS_PATH: listing(), OPEN_PATH: open_days(open_card("12", "26")), url: (
+        message("profkommospolytech/30", "🎄 Зимний уикенд<br>Ждём тебя 23 декабря (ср) в 16:30 — в Добро.Центре."
+                '<br>Регистрация на мероприятие <a href="https://example.org/form">по ссылке</a>')
+        + message("profkommospolytech/31", "Набор заявок<br>Регистрация до 23 ноября в 23:59.")
+        + message("another_channel/32", "Фестиваль<br>📅 24 ноября, 17:00")
+        + message("profkommospolytech/33", "Набор заявок<br>🗓 Итоги премии объявим 25 января 2027 года.")
+    )})
+    [event] = results["telegram_profkommospolytech"].events
+    assert event.source_url == "https://t.me/profkommospolytech/30"
+    assert event.title == "Зимний уикенд"
+    assert event.start_at.isoformat() == "2026-12-23T16:30:00+03:00"
+    assert event.location == "Добро.Центре"
+    assert event.registration_url == "https://example.org/form"
 
 
 def project_home(semester="осенний семестр 2026–2027 учебного года"):

@@ -8,7 +8,7 @@ import { CalendarJump } from "../components/CalendarJump";
 import { EventDrawer } from "../components/EventDrawer";
 import { GroupSelect } from "../components/GroupSelect";
 import { PlannerChat } from "../components/PlannerChat";
-import { AlertIcon, CalendarIcon, ChevronLeftIcon, ChevronRightIcon, ClockIcon, CloseIcon, ListIcon, MapPinIcon } from "../components/icons";
+import { AlertIcon, CalendarIcon, ChevronRightIcon, ClockIcon, CloseIcon, MapPinIcon } from "../components/icons";
 import { CardSkeletons, ErrorState } from "../components/PageState";
 import type { CalendarDayContext } from "../lib/planner-chat";
 import { useGroups } from "../context/GroupContext";
@@ -22,12 +22,12 @@ import {
 import type { CalendarEventScope, CalendarOverlap, TimelineEntry } from "../lib/calendar";
 import {
   dayAdd, dayFromIso, dayKey, formatDateTime, formatDayHeading, formatDayMonth, formatLongDate, formatTime, formatTimeRange,
-  formatWeekSubtitle, formatWeekTitle, formatWeekdayShort, isToday, mondayOf, todayInMoscow, weekDays,
+  formatWeekSubtitle, formatWeekTitle, formatWeekdayShort, isToday, mondayOf, pluralMinutes, weekDays,
 } from "../lib/date";
 import type { Day } from "../lib/date";
 import { eventWhenLabel } from "../lib/event";
 
-type View = "day" | "week" | "list";
+type View = "day" | "week";
 type Filter = "both" | "class" | "event";
 type Selection = { day: Day; time: string | null; jump: boolean };
 type OpenEvent = (eventId: string, occurrenceId?: string) => void;
@@ -103,11 +103,10 @@ function entryPlace(entry: TimelineEntry): string | null {
 export function CalendarPage() {
   useDocumentTitle("Календарь");
   const { group } = useGroups();
-  const mobile = useMediaQuery("(max-width: 860px)");
   const wide = useMediaQuery("(min-width: 1160px)");
   const [viewOverride, setView] = useState<View | null>(null);
   const [eventScope, setEventScope] = useState<CalendarEventScope>("campus");
-  const view = viewOverride ?? (mobile ? "day" : wide && eventScope === "campus" ? "week" : "list");
+  const view = viewOverride ?? (wide ? "week" : "day");
   const [filter, setFilter] = useState<Filter>("both");
   const { calendarDay, setCalendarDay } = useOutletContext<CalendarDayContext>();
   const [selectionFocus, setSelectionFocus] = useState({ time: null as string | null, jump: false });
@@ -150,7 +149,6 @@ export function CalendarPage() {
       const target = timeMarker ?? document.getElementById(`cal-day-${selectedKey}`);
       if (!target) return;
       target.focus({ preventScroll: true });
-      // In the list a busy day can be taller than the whole work area; start at its heading.
       target.scrollIntoView({ behavior: "auto", block: timeMarker ? "center" : "start", inline: "nearest" });
       setSelectionFocus((focus) => ({ ...focus, jump: false }));
     });
@@ -161,7 +159,6 @@ export function CalendarPage() {
     setCalendarDay(day);
     setSelectionFocus({ time, jump });
   };
-  const changeWeek = (offset: number) => setDay(dayAdd(selected.day, offset * 7));
   const classCount = schedule?.classes.length ?? 0;
   const exactCount = visibleOverlaps.filter((item) => item.kind === "interval").length;
   const startCount = visibleOverlaps.length - exactCount;
@@ -171,6 +168,7 @@ export function CalendarPage() {
     <div className="campus-calendar">
       <header className="calendar-hero">
         <div className="calendar-hero-copy">
+          <span className="calendar-kicker">Внеучебка · Московский Политех</span>
           <h1>Пары и события</h1>
           <p>Расписание вашей группы и события Политеха.</p>
           <Link to="/catalog?scope=city" className="calendar-city-link">Афиша Москвы <ChevronRightIcon size={15} /></Link>
@@ -200,16 +198,11 @@ export function CalendarPage() {
             <p>{view === "day" ? formatWeekTitle(week) : formatWeekSubtitle(week)} · МСК</p>
           </div>
           <div className="calendar-actions">
-            <div className="week-nav" aria-label="Переход по неделям">
-              <button type="button" className="icon-btn" aria-label="Предыдущая неделя" onClick={() => changeWeek(-1)}><ChevronLeftIcon size={17} /></button>
-              <button type="button" className="btn btn-sm" onClick={() => setDay(todayInMoscow(), null, true)}>Сегодня</button>
-              <button type="button" className="icon-btn" aria-label="Следующая неделя" onClick={() => changeWeek(1)}><ChevronRightIcon size={17} /></button>
-            </div>
-            <CalendarJump selectedDay={selected.day} onJump={(day, time) => setDay(day, time, true)} />
             <PlannerChat calendarDay={selected.day} defaultScope={eventScope} />
           </div>
         </header>
 
+        <CalendarJump selectedDay={selected.day} onJump={(day, time) => setDay(day, time, Boolean(time))} />
         <div className="calendar-week-strip" role="group" aria-label="Дни выбранной недели">
           {days.map((day) => {
             const key = dayKey(day);
@@ -222,7 +215,6 @@ export function CalendarPage() {
         <div className="calendar-controls">
           <div className="view-switch" role="group" aria-label="Режим отображения календаря">
             <button type="button" className="view-switch-btn" aria-pressed={view === "day"} onClick={() => setView("day")}>День</button>
-            <button type="button" className="view-switch-btn" aria-pressed={view === "list"} onClick={() => setView("list")}><ListIcon size={14} />Список</button>
             <button type="button" className="view-switch-btn" aria-pressed={view === "week"} onClick={() => setView("week")}><CalendarIcon size={14} />Сетка</button>
           </div>
           <div className="calendar-filter" role="group" aria-label="Что показывать">
@@ -272,7 +264,7 @@ export function CalendarPage() {
         {filter !== "class" && eventsState.error && <ErrorState title="Не удалось загрузить мероприятия" message={eventsState.error.message} onRetry={eventsState.reload} />}
         {showTimeline && (view === "week"
           ? <WeekGrid days={days} entries={visibleTimeline} overlaps={overlaps} selected={selected} onOpen={openEvent} onClass={setSelectedClass} />
-          : <WeekList days={view === "day" ? [selected.day] : days} entries={visibleTimeline} overlaps={overlaps}
+           : <DayAgenda days={[selected.day]} entries={visibleTimeline} overlaps={overlaps}
             selected={selected} onOpen={openEvent} onClass={setSelectedClass} />)}
       </section>
 
@@ -341,7 +333,7 @@ function WeekGrid({ days, entries, overlaps, selected, onOpen, onClass }: Timeli
   } as CSSProperties;
 
   return <>
-    {gridDays.some(({ minWidth }) => minWidth > 116) && <p className="calendar-loading">Дни с параллельными событиями расширены. Прокрутите сетку вбок или переключитесь на список.</p>}
+    {gridDays.some(({ minWidth }) => minWidth > 116) && <p className="calendar-loading">Дни с параллельными событиями расширены. Прокрутите сетку вбок или откройте день.</p>}
     <div className="calendar-frame">
     <div className="calendar-scroll" role="region" aria-label="Недельная сетка" tabIndex={0}>
       <div className="calendar-grid" style={gridStyle}>
@@ -402,7 +394,7 @@ function bottomFits(height: CSSProperties["height"]): boolean {
   return typeof height === "number" && height >= 64;
 }
 
-function WeekList({ days, entries, overlaps, selected, onOpen, onClass }: TimelineProps) {
+function DayAgenda({ days, entries, overlaps, selected, onOpen, onClass }: TimelineProps) {
   const targetTime = parseTime(selected.time);
   return <div className="day-list">{days.map((day) => {
     const key = dayKey(day);
@@ -461,7 +453,9 @@ function ListRow({ entry, overlap, onOpen, onClass }: { entry: TimelineEntry; ov
     <span className="day-row-time">{entryTime(entry)}</span>
     <span className="day-row-main"><span className="day-row-type">{entry.kind === "class" ? entry.item.kind ?? "Пара" : EVENT_SCOPE_LABELS[entry.item.scope]}</span>
       <span className="day-row-title">{entryTitle(entry)}</span>
-      {entryPlace(entry) && <span className="day-row-meta">{entryPlace(entry)}</span>}
+      {(entryPlace(entry) || (entry.kind === "event" && entry.item.organization?.name)) && <span className="day-row-meta">
+        {[entryPlace(entry), entry.kind === "event" ? entry.item.organization?.name : null].filter(Boolean).join(" · ")}
+      </span>}
       {overlap && <span className={`day-row-flag is-${overlap}`}><AlertIcon size={13} />{statusText(overlap)}</span>}
     </span>
   </>;
@@ -479,6 +473,9 @@ function ClassDetail({ lesson, groupCode, onClose }: { lesson: ClassSession; gro
     return () => { if (node?.open) node.close(); };
   }, []);
   const day = dayFromIso(lesson.start_at);
+  const duration = Math.round((Date.parse(lesson.end_at) - Date.parse(lesson.start_at)) / 60_000);
+  const rooms = lesson.room?.split(/[,;]\s*/).filter(Boolean) ?? [];
+  const mapRooms = rooms.filter((room) => /\d/u.test(room));
   return <dialog ref={dialog} className="class-detail" aria-labelledby="class-detail-title"
     onCancel={(event) => { event.preventDefault(); onClose(); }}
     onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
@@ -489,12 +486,15 @@ function ClassDetail({ lesson, groupCode, onClose }: { lesson: ClassSession; gro
       </header>
       <dl className="meta-list">
         <div className="meta-item"><dt>Когда</dt><dd>{day ? `${formatLongDate(day)} · ` : ""}{formatTimeRange(lesson.start_at, lesson.end_at)} МСК</dd></div>
+        {duration > 0 && <div className="meta-item"><dt>Длительность</dt><dd>{duration} {pluralMinutes(duration)}</dd></div>}
         <div className="meta-item"><dt>Группа</dt><dd>{groupCode ?? "Не выбрана"}</dd></div>
         <div className="meta-item"><dt>Аудитория</dt><dd>{lesson.room ?? "Не указана"}</dd></div>
       </dl>
-      {lesson.room && <Link className="btn btn-primary" to={`/buildings?view=search&q=${encodeURIComponent(lesson.room)}`}>
-        <MapPinIcon size={16} /> Найти аудиторию
-      </Link>}
+      {mapRooms.length > 0 && <div className="class-detail-rooms" role="group" aria-label="Найти аудиторию на карте">
+        {mapRooms.map((room) => <Link key={room} className="btn btn-primary" to={`/buildings?view=search&q=${encodeURIComponent(room)}`}>
+          <MapPinIcon size={16} /> {room} на карте
+        </Link>)}
+      </div>}
     </div>
   </dialog>;
 }

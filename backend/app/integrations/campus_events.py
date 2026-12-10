@@ -1,4 +1,4 @@
-"""Official Moscow Polytech calendars and current project catalog; optional VK API."""
+"""Official Moscow Polytech calendars, public student channels and optional VK API."""
 from __future__ import annotations
 
 import re
@@ -21,8 +21,11 @@ PROJECTS_URL = "https://projects.mospolytech.ru/cpd_mospolytech"
 VK_API = "https://api.vk.com/method/"
 
 # Публичные сообщества из проверенного каталога объединений и справочника профбюро.
+# Keep IDs stable for previously imported sources.
 _VK_COMMUNITIES = (
-    ("vk_moscow_polytech", "mospolytech", "Московский Политех — VK", None),
+    ("vk_moscow_polytech", "moscowpolytech", "Московский Политех — VK", None),
+    ("vk_campus_afisha", "afishamospolytech", "Афиша внеучебки Московского Политеха", "Студенческая жизнь"),
+    ("vk_campus_profkom", "profkommospolytech", "ПРОФКА · Профсоюз Московского Политеха", "Студенческая жизнь"),
     ("vk_campus_osa", "osomospolytech", "Объединённый совет обучающихся", "Студенческая жизнь"),
     ("vk_campus_fit", "fitmospolytech", "Профбюро факультета информационных технологий", "Студенческая жизнь"),
     ("vk_campus_eam", "eam_faculty", "Профбюро факультета экономики и управления", "Студенческая жизнь"),
@@ -31,6 +34,19 @@ _VK_COMMUNITIES = (
     ("vk_campus_volunteer", "volunteer_mp", "Волонтерский центр Московского Политеха", "Волонтёрство"),
     ("vk_campus_boardgames", "playpolytech", "Клуб настольных игр «Полигранник»", "Клубы"),
     ("vk_campus_sailing", "yachtclubmp", "Яхт-клуб Московского Политеха", "Спорт"),
+    ("vk_campus_media_center", "mospolymedia", "Политех Медиа", "Клубы"),
+    ("vk_campus_teams", "somospolytech", "Студенческие отряды Московского Политеха", "Студенческая жизнь"),
+    ("vk_campus_dance", "dancelab_mospolytech", "Лаборатория танца Московского Политеха", "Клубы"),
+    ("vk_campus_training", "tc_swipe", "Тренинг-центр SWIPE", "Клубы"),
+)
+_TELEGRAM_CHANNELS = (
+    ("mospolytech", "Московский Политех", None),
+    ("profkommospolytech", "ПРОФКА · Профсоюз Московского Политеха", "Студенческая жизнь"),
+    ("osomospolytech", "Объединённый совет обучающихся", "Студенческая жизнь"),
+    ("volunteer_mp", "Волонтерский центр Московского Политеха", "Волонтёрство"),
+    ("playpolytech", "Клуб настольных игр «Полигранник»", "Клубы"),
+    ("mospolymedia", "Политех Медиа", "Клубы"),
+    ("so_mospolytech", "Студенческие отряды Московского Политеха", "Студенческая жизнь"),
 )
 
 _MONTH_NAMES = (
@@ -311,6 +327,133 @@ def _vk_call(client: httpx.Client, method: str, token: str, **params: str) -> di
 
 
 _VK_LINK = re.compile(r"https?://(?:www\.|m\.)?vk\.(?:com|ru)/event([1-9]\d*)\b", re.I)
+_POST_DATE = re.compile(
+    rf"(?<!\d)(?P<day>\d{{1,2}})(?:\s+"
+    rf"(?P<month>{_MONTH})(?:\s+(?P<year>20\d{{2}})(?:\s+года)?)?"
+    r"|\.(?P<numeric_month>\d{2})(?:\.(?P<numeric_year>20\d{2}))?)(?![\w/]|\.\d)", re.I,
+)
+_POST_CLOCK = re.compile(rf"(?<!\d)(?P<start>{_CLOCK})(?:\s*[–—-]\s*(?P<end>{_CLOCK}))?(?!\d)")
+_POST_INVITE = re.compile(
+    r"\b(?:приглаша\w*|жд[её]м|состо(?:ится|ятся)|пройд[её](?:т|ут)|приходи\w*|"
+    r"встретимся|провед[её]м|увидимся)\b", re.I,
+)
+_POST_DEADLINE = re.compile(
+    r"\b(?:до|дедлайн|при[её]м заявок|подать заявку|зарегистрир\w*|регистраци\w*|записаться|"
+    r"подвести итоги|объяв\w*|опублику\w*|перенесли)\b", re.I,
+)
+_POST_PLACE = re.compile(r"^(?:📍\s*|(?:место(?: проведения)?|адрес|где)\s*[:—–-]\s*)", re.I)
+_POST_DATE_LABEL = re.compile(r"^(?:[📅📆🗓⏰🕒]\ufe0f?\s*|(?:дата|когда|начало)\s*[:—–-]\s*)", re.I)
+_POST_LOCATION_INLINE = re.compile(r"(?:\s+[—–]\s+в\s+|\s+по адресу:\s*)(.+)$", re.I)
+_POST_REGISTRATION = re.compile(r"регистрац|регистрируй|зарегистрир|записаться|подать заявку", re.I)
+_POST_RECAP = re.compile(r"фотоотч[её]т|видеоотч[её]т|подводим итоги|как (?:это было|прош[её]л|прошла)", re.I)
+
+
+def _post_day(match: re.Match[str], published: datetime) -> date | None:
+    month = int(match["numeric_month"]) if match["numeric_month"] else _MONTH_NAMES.index(match["month"].casefold()) + 1
+    year = match["year"] or match["numeric_year"]
+    for candidate_year in (int(year),) if year else (published.year, published.year + 1):
+        try:
+            day = date(candidate_year, month, int(match["day"]))
+        except ValueError:
+            continue
+        if 0 <= (day - published.date()).days <= 180:
+            return day
+    return None
+
+
+def _post_announcement(
+    text: str, url: str, published: datetime, now: datetime, category: str | None,
+    registration: str | None = None,
+) -> FeedEvent | None:
+    lines = [_clean(line) for line in text[:6000].splitlines() if line.strip()]
+    if not lines or _NOT_SCHEDULED.search(" ".join(lines)[:1000]) or _POST_RECAP.search(lines[0]):
+        return None
+    candidates: list[tuple[date, str | None, str | None, int]] = []
+    labelled_clock: str | None = None
+    for line in lines:
+        labelled = _POST_DATE_LABEL.match(line)
+        if (labelled or re.match(r"^(?:время|начало)\s*[:—–-]", line, re.I)) and not _POST_DATE.search(line):
+            if not _POST_DEADLINE.search(line) and (clock := _POST_CLOCK.search(line)):
+                labelled_clock = clock["start"]
+        for match in _POST_DATE.finditer(line):
+            tail = line[match.end():]
+            head = line[:match.start()]
+            if _POST_DEADLINE.search(head) or re.match(r"\s*[–—-]\s*\d", tail) or re.search(r"\d\s*(?:[—–-]|по)\s*$", head):
+                continue
+            # A date in ordinary copy must be part of an invitation; an explicit
+            # date row can also carry a date but reminders/deadlines cannot.
+            leading = not head.strip(" \t📅📆🗓⏰🕒📌🔹•\ufe0f")
+            clock = _POST_CLOCK.search(tail)
+            invitation = _POST_INVITE.search(line)
+            if not (labelled or invitation or (leading and clock)):
+                continue
+            if (not invitation and _POST_DEADLINE.search(tail)) or (day := _post_day(match, published)) is None:
+                continue
+            candidates.append((day, clock["start"] if clock else None, clock["end"] if clock else None,
+                               2 if labelled else 1))
+    if not candidates or len({row[0] for row in candidates}) != 1:
+        return None
+    day, start_text, end_text, _ = max(candidates, key=lambda row: (bool(row[1]), bool(row[2]), row[3]))
+    start_text = start_text or labelled_clock
+    try:
+        start = datetime.combine(day, time.fromisoformat(start_text.zfill(5)) if start_text else time.min, MSK)
+        end = datetime.combine(day, time.fromisoformat(end_text.zfill(5)), MSK) if end_text else None
+    except ValueError:
+        return None
+    if not _upcoming(start, now, all_day=not start_text) and not (end and end > now):
+        return None
+    title = re.sub(r"^[^\w«]+", "", lines[0]).strip()
+    if len(title) < 6:
+        return None
+    location = next((line[match.end():] for line in lines if (match := _POST_PLACE.match(line))), None)
+    if not location:
+        location = next((match[1].rstrip(".") for line in lines if _POST_DATE.search(line)
+                         and (match := _POST_LOCATION_INLINE.search(line))), None)
+    if not registration:
+        registration = next((_http_link(url, match[0].rstrip(".,;)")) for line in lines
+                             if _POST_REGISTRATION.search(line) and (match := re.search(r"https?://[^\s<>]+", line))), None)
+    return FeedEvent(title=title[:250], source_url=url, start_at=start,
+                     end_at=end if end and end > start else None, all_day=start_text is None,
+                     location=location or None, description="\n\n".join(lines)[:1800],
+                     registration_url=registration, category=category, external_id=url.rsplit("/", 1)[-1])
+
+
+def _post_markup(node: _Node, *, with_links: bool = False) -> str:
+    if node.tag in {"script", "style", "svg"}:
+        return ""
+    if node.tag == "br":
+        return "\n"
+    content = "".join(child if isinstance(child, str) else _post_markup(child, with_links=with_links) for child in node.children)
+    if with_links and node.tag == "a" and (href := node.attrs.get("href", "")).startswith(("https://", "http://")):
+        return f"{content} {href} "
+    return f"\n{content}\n" if node.tag in {"div", "p", "li"} else content
+
+
+def _telegram_events(client: httpx.Client, now: datetime, channel: str, category: str | None) -> list[FeedEvent]:
+    url = f"https://t.me/s/{channel}"
+    root = _html(client, url)
+    posts = {node.attrs["data-post"]: node for node in root.walk()
+             if node.has_class("tgme_widget_message") and re.fullmatch(rf"{re.escape(channel)}/[1-9]\d*", node.attrs.get("data-post", ""), re.I)}
+    if not posts:
+        raise _SourceError("Публичная лента Telegram не вернула публикации")
+    events = []
+    for key, post in posts.items():
+        body = post.first_class("tgme_widget_message_text")
+        stamp = next((node.attrs.get("datetime") for node in post.walk() if node.tag == "time"), None)
+        if not body or not stamp:
+            continue
+        try:
+            published = datetime.fromisoformat(stamp)
+        except ValueError:
+            continue
+        if published.utcoffset() is None:
+            continue
+        registration = next((_http_link(url, match[0].rstrip(".,;)")) for line in _post_markup(body, with_links=True).splitlines()
+                             if _POST_REGISTRATION.search(line) and (match := re.search(r"https?://[^\s<>]+", line))), None)
+        event = _post_announcement(_post_markup(body), f"https://t.me/{key}", published.astimezone(MSK), now, category, registration)
+        if event:
+            events.append(event)
+    return events
 
 
 def _vk_time(value: object) -> datetime | None:
@@ -322,12 +465,13 @@ def _vk_time(value: object) -> datetime | None:
         return None
 
 
-def _vk_events(client: httpx.Client, now: datetime, token: str, domain: str, category: str | None) -> list[FeedEvent]:
+def _vk_events(client: httpx.Client, now: datetime, token: str, domain: str, category: str | None) -> tuple[list[FeedEvent], str | None]:
     payload = _vk_call(client, "wall.get", token, domain=domain, count="30", filter="owner")
     posts = payload.get("items")
     if not isinstance(posts, list):
         raise _SourceError("VK API не вернул записи сообщества")
     ids: dict[str, None] = {}
+    announcements = []
     for post in posts:
         if not isinstance(post, dict):
             continue
@@ -339,16 +483,23 @@ def _vk_events(client: httpx.Client, now: datetime, token: str, domain: str, cat
                 link = attachment.get("link") if isinstance(attachment, dict) else None
                 if isinstance(link, dict) and isinstance(link.get("url"), str):
                     links.append(link["url"])
-        for text in links:
-            for event_id in _VK_LINK.findall(text):
-                ids[event_id] = None
+        post_events = dict.fromkeys(event_id for link in links for event_id in _VK_LINK.findall(link))
+        ids.update(post_events)
+        owner, post_id = post.get("owner_id"), post.get("id")
+        published = _vk_time(post.get("date"))
+        if type(owner) is int and owner < 0 and type(post_id) is int and post_id > 0 and published and isinstance(text, str):
+            if event := _post_announcement(text, f"https://vk.com/wall{owner}_{post_id}", published, now, category):
+                announcements.append((event, post_events))
     if not ids:
-        return []
+        return [event for event, _ in announcements], None
     requested = set(list(ids)[:50])
-    groups = _vk_call(client, "groups.getById", token,
-                      group_ids=",".join(sorted(requested)), fields="start_date,finish_date,place,description")
-    if not isinstance(groups.get("groups"), list):
-        raise _SourceError("VK API не вернул карточки событий")
+    try:
+        groups = _vk_call(client, "groups.getById", token,
+                          group_ids=",".join(sorted(requested)), fields="start_date,finish_date,place,description")
+        if not isinstance(groups.get("groups"), list):
+            raise _SourceError("VK API не вернул карточки событий")
+    except _SourceError as exc:
+        return [event for event, _ in announcements], str(exc)
     events: dict[str, FeedEvent] = {}
     for group in groups["groups"]:
         if not isinstance(group, dict) or group.get("type") != "event" or group.get("is_closed") != 0:
@@ -371,11 +522,11 @@ def _vk_events(client: httpx.Client, now: datetime, token: str, domain: str, cat
             description=_clean(description)[:1800] if isinstance(description, str) else None,
             category=category,
         )
-    return list(events.values())
+    return [*events.values(), *(event for event, linked in announcements if not events.keys() & linked.keys())], None
 
 
 def fetch_campus_events(client: httpx.Client, now: datetime, *, vk_token: str = "") -> Iterable[FeedResult]:
-    """Read sources independently; VK is not needed for either official feed."""
+    """Read sources independently; university, club and union channels also work without VK credentials."""
     if now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
     sources: list[tuple[str, str, Callable[[], list[FeedEvent] | tuple[list[FeedEvent], str | None]]]] = [
@@ -386,6 +537,9 @@ def fetch_campus_events(client: httpx.Client, now: datetime, *, vk_token: str = 
         for source, domain, label, category in _VK_COMMUNITIES:
             sources.append((source, label, lambda domain=domain, category=category:
                             _vk_events(client, now, token, domain, category)))
+    for channel, label, category in _TELEGRAM_CHANNELS:
+        sources.append((f"telegram_{channel}", label, lambda channel=channel, category=category:
+                        _telegram_events(client, now, channel, category)))
     for source, label, load in sources:
         try:
             loaded = load()

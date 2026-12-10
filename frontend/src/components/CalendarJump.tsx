@@ -1,8 +1,9 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
-import type { FormEvent, KeyboardEvent, MouseEvent } from "react";
+import type { FormEvent, KeyboardEvent } from "react";
 import {
   dayAdd,
   dayKey,
+  formatDayHeading,
   formatLongDate,
   formatWeekdayLong,
   formatWeekdayShort,
@@ -11,7 +12,7 @@ import {
   weekdayIndex,
 } from "../lib/date";
 import type { Day } from "../lib/date";
-import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "./icons";
+import { CalendarIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "./icons";
 import "../styles/calendar-jump.css";
 
 const MONTHS = [
@@ -42,41 +43,33 @@ function offsetMonth(day: Day, offset: number): Day {
 export function CalendarJump({ selectedDay, onJump }: CalendarJumpProps) {
   const id = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const panelRef = useRef<HTMLFormElement>(null);
   const wantsGridFocus = useRef(false);
-  const startsOnBackdrop = useRef(false);
   const [open, setOpen] = useState(false);
   const [selection, setSelection] = useState(selectedDay);
   const [cursor, setCursor] = useState(selectedDay);
-  const [year, setYear] = useState(String(selectedDay.y));
   const [time, setTime] = useState("");
 
   const first = { ...cursor, d: 1 };
   const gridStart = dayAdd(first, -weekdayIndex(first));
   const cursorKey = dayKey(cursor);
   const today = todayInMoscow();
+  const monthLabel = `${MONTHS[cursor.m - 1]} ${cursor.y}`;
 
   useLayoutEffect(() => {
     if (!open || !wantsGridFocus.current) return;
     wantsGridFocus.current = false;
-    dialogRef.current?.querySelector<HTMLButtonElement>(`button[data-day="${cursorKey}"]`)?.focus({ preventScroll: true });
+    panelRef.current?.querySelector<HTMLButtonElement>(`button[data-day="${cursorKey}"]`)?.focus();
   }, [open, cursorKey]);
 
   function openPicker() {
-    const dialog = dialogRef.current;
-    if (!dialog || dialog.open) return;
     setSelection(selectedDay);
     setCursor(selectedDay);
-    setYear(String(selectedDay.y));
     setTime("");
-    startsOnBackdrop.current = false;
-    wantsGridFocus.current = true;
-    dialog.showModal();
     setOpen(true);
   }
 
   function closePicker() {
-    dialogRef.current?.close();
     setOpen(false);
     triggerRef.current?.focus({ preventScroll: true });
   }
@@ -85,7 +78,6 @@ export function CalendarJump({ selectedDay, onJump }: CalendarJumpProps) {
     if (!supportedYear(day.y)) return;
     wantsGridFocus.current = focusGrid && !sameDay(cursor, day);
     setCursor(day);
-    setYear(String(day.y));
   }
 
   function chooseDay(day: Day) {
@@ -111,66 +103,36 @@ export function CalendarJump({ selectedDay, onJump }: CalendarJumpProps) {
     moveCursor(target, true);
   }
 
-  function updateYear(value: string) {
-    const next = Number(value);
-    if (/^\d{4}$/.test(value) && supportedYear(next)) {
-      moveCursor(offsetMonth(cursor, (next - cursor.y) * 12));
-    } else {
-      setYear(value);
-    }
-  }
-
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     closePicker();
     onJump(selection, time || null);
   }
 
-  function inBackdrop(event: MouseEvent<HTMLDialogElement>) {
-    return event.target === event.currentTarget;
-  }
-
   return (
-    <>
+    <div className="calendar-jump">
       <button
         type="button"
         className="calendar-jump__trigger"
         ref={triggerRef}
-        aria-haspopup="dialog"
-        aria-label="К дате и времени"
-        aria-controls={`${id}-dialog`}
+        aria-controls={`${id}-panel`}
         aria-expanded={open}
-        onClick={openPicker}
+        onClick={open ? closePicker : openPicker}
       >
         <CalendarIcon size={18} />
-        <span className="calendar-action-full">К дате и времени</span>
-        <span className="calendar-action-compact">Дата</span>
+        <span>{formatDayHeading(selectedDay)}</span>
+        <ChevronDownIcon size={18} />
       </button>
-      <dialog
-        className="calendar-jump"
-        ref={dialogRef}
-        id={`${id}-dialog`}
-        aria-labelledby={`${id}-title`}
-        onCancel={(event) => { event.preventDefault(); closePicker(); }}
-        onClose={() => setOpen(false)}
-        onPointerDown={(event) => { startsOnBackdrop.current = inBackdrop(event); }}
-        onClick={(event) => {
-          if (startsOnBackdrop.current && inBackdrop(event)) closePicker();
-          startsOnBackdrop.current = false;
+        <form className="calendar-jump__body" ref={panelRef} id={`${id}-panel`} hidden={!open} onSubmit={submit}
+          aria-label="Выбор даты и времени"
+          onKeyDown={(event) => {
+            if (event.key !== "Escape") return;
+            event.preventDefault();
+            closePicker();
         }}
-      >
-        <form className="calendar-jump__body" onSubmit={submit}>
-          <header className="calendar-jump__header">
-            <div>
-              <p className="calendar-jump__eyebrow">Календарь · Москва</p>
-              <h2 id={`${id}-title`}>Выберите дату</h2>
-            </div>
-            <button type="button" className="calendar-jump__icon" aria-label="Закрыть выбор даты" onClick={closePicker}>
-              <CloseIcon size={19} />
-            </button>
-          </header>
-
+        >
           <div className="calendar-jump__navigation">
+            <strong id={`${id}-month`} aria-live="polite">{monthLabel}</strong>
             <button
               type="button"
               className="calendar-jump__icon"
@@ -180,29 +142,6 @@ export function CalendarJump({ selectedDay, onJump }: CalendarJumpProps) {
             >
               <ChevronLeftIcon size={19} />
             </button>
-            <select
-              aria-label="Месяц"
-              value={cursor.m}
-              onChange={(event) => moveCursor(offsetMonth(cursor, Number(event.target.value) - cursor.m))}
-            >
-              {MONTHS.map((name, index) => <option key={name} value={index + 1}>{name}</option>)}
-            </select>
-            <input
-              aria-label="Год"
-              type="number"
-              inputMode="numeric"
-              min={FIRST_YEAR}
-              max={LAST_YEAR}
-              value={year}
-              onChange={(event) => updateYear(event.target.value)}
-              onBlur={() => setYear(String(cursor.y))}
-              onKeyDown={(event) => {
-                if (event.key !== "Enter") return;
-                event.preventDefault();
-                setYear(String(cursor.y));
-                dialogRef.current?.querySelector<HTMLButtonElement>(`button[data-day="${cursorKey}"]`)?.focus();
-              }}
-            />
             <button
               type="button"
               className="calendar-jump__icon"
@@ -213,11 +152,8 @@ export function CalendarJump({ selectedDay, onJump }: CalendarJumpProps) {
               <ChevronRightIcon size={19} />
             </button>
           </div>
-          <div className="calendar-jump__sr-only" id={`${id}-month`} aria-live="polite">
-            {MONTHS[cursor.m - 1]} {cursor.y}
-          </div>
           <p className="calendar-jump__sr-only" id={`${id}-keyboard`}>
-            Стрелки перемещают по дням, Page Up и Page Down — по месяцам. Нажмите Enter, чтобы выбрать день.
+            Стрелки перемещают по дням, Page Up и Page Down — по месяцам, вместе с Shift — по годам. Нажмите Enter, чтобы выбрать день.
           </p>
           <div className="calendar-jump__grid" role="grid" aria-labelledby={`${id}-month`} aria-describedby={`${id}-keyboard`}>
             <div className="calendar-jump__row calendar-jump__row--head" role="row">
@@ -261,9 +197,6 @@ export function CalendarJump({ selectedDay, onJump }: CalendarJumpProps) {
               <small>Необязательно</small>
             </label>
             <input id={`${id}-time`} type="time" step={60} value={time} onChange={(event) => setTime(event.target.value)} />
-            {time && <button className="calendar-jump__icon" type="button" aria-label="Убрать время" onClick={() => setTime("") }>
-              <CloseIcon size={17} />
-            </button>}
           </div>
 
           <footer className="calendar-jump__footer">
@@ -274,7 +207,6 @@ export function CalendarJump({ selectedDay, onJump }: CalendarJumpProps) {
             </div>
           </footer>
         </form>
-      </dialog>
-    </>
+    </div>
   );
 }

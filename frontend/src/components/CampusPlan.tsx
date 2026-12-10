@@ -10,6 +10,8 @@ type Size = { w: number; h: number };
 type Marker = { room: Room; point: Point; code?: string };
 type Label = Point & { width: number; height: number; room: Room; text: string; selected: boolean };
 const home: Camera = { x: 0, y: 0, zoom: 1 };
+const MIN_ZOOM = .7;
+const MAX_ZOOM = 6;
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 const campusPins = [
   { x: 2028, y: 2380, key: "A" }, { x: 1188, y: 694, key: "B" }, { x: 5090, y: 3124, key: "N" },
@@ -56,15 +58,15 @@ export function CampusPlan({ plan, graph, room, steps, onPlan, onRoom, onList }:
   const building = buildingByKey.get(plan.building)!;
   const canvas = useRef<HTMLDivElement>(null);
   const pointers = useRef(new Map<number, Point>());
-  const motion = useRef({ x: 0, y: 0, zoom: 1 });
-  const frame = useRef<number | null>(null);
+  const dragged = useRef(false);
   const centeredRoom = useRef<string | null>(null);
   const [camera, setCamera] = useState(home);
   const [viewport, setViewport] = useState({ w: 0, h: 0, rem: 16 });
   const [image, setImage] = useState<Size | null>(null);
   const [failed, setFailed] = useState(false);
-  const [panTouch, setPanTouch] = useState(false);
   const [moving, setMoving] = useState(false);
+  const fitted = image && viewport.w && viewport.h ? Math.max(0, Math.min((viewport.w - 30) / image.w, (viewport.h - 27) / image.h)) : 0;
+  const scale = fitted * camera.zoom;
 
   useEffect(() => {
     const element = canvas.current!;
@@ -76,47 +78,73 @@ export function CampusPlan({ plan, graph, room, steps, onPlan, onRoom, onList }:
     const observer = new ResizeObserver(resize);
     observer.observe(element);
     resize();
-    return () => { observer.disconnect(); if (frame.current !== null) cancelAnimationFrame(frame.current); };
+    return () => observer.disconnect();
   }, []);
 
+  function transform(previous: Camera, factor: number, anchor: Point, shift: Point): Camera {
+    if (!image || !fitted) return previous;
+    const zoom = clamp(previous.zoom * factor, MIN_ZOOM, MAX_ZOOM);
+    const ratio = zoom / previous.zoom;
+    const maxX = Math.max(0, (image.w * fitted * zoom - viewport.w) / 2 + 15);
+    const maxY = Math.max(0, (image.h * fitted * zoom - viewport.h) / 2 + 15);
+    return {
+      zoom,
+      x: clamp(anchor.x + (previous.x - anchor.x) * ratio + shift.x, -maxX, maxX),
+      y: clamp(anchor.y + (previous.y - anchor.y) * ratio + shift.y, -maxY, maxY),
+    };
+  }
+
+  useEffect(() => {
+    const element = canvas.current!;
+    if (!fitted || !image) return;
+    function wheel(event: WheelEvent) {
+      if (!event.cancelable) return;
+      event.preventDefault();
+      const rect = element.getBoundingClientRect();
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.h : 1;
+      const pan = !event.ctrlKey && (event.shiftKey || event.deltaX !== 0);
+      const anchor = { x: event.clientX - rect.left - viewport.w / 2, y: event.clientY - rect.top - viewport.h / 2 };
+      const factor = pan ? 1 : Math.exp(-clamp(event.deltaY * unit, -240, 240) * .003);
+      const shift = pan ? { x: -(event.deltaX || (event.shiftKey ? event.deltaY : 0)) * unit,
+        y: event.shiftKey ? 0 : -event.deltaY * unit } : home;
+      setCamera((previous) => transform(previous, factor, anchor, shift));
+    }
+    element.addEventListener("wheel", wheel, { passive: false });
+    return () => element.removeEventListener("wheel", wheel);
+  }, [fitted, image, viewport]);
+
   function zoom(factor: number) {
-    setCamera((prev) => {
-      const next = clamp(prev.zoom * factor, .7, 6);
-      const ratio = next / prev.zoom;
-      return { x: prev.x * ratio, y: prev.y * ratio, zoom: next };
-    });
+    setCamera((previous) => transform(previous, factor, home, home));
   }
 
   function pointerDown(event: PointerEvent<HTMLDivElement>) {
-    if ((event.pointerType === "touch" ? !panTouch : event.button !== 0) || (event.target as Element).closest("button")) return;
+    if (event.button !== 0) return;
     if (pointers.current.size >= 2) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
+    if (!pointers.current.size) dragged.current = false;
     pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (dragged.current || !(event.target as Element).closest("button")) event.currentTarget.setPointerCapture(event.pointerId);
   }
+
   function pointerMove(event: PointerEvent<HTMLDivElement>) {
     const last = pointers.current.get(event.pointerId);
     if (!last) return;
     const next = { x: event.clientX, y: event.clientY };
     const other = [...pointers.current].find(([id]) => id !== event.pointerId)?.[1];
+    if (!dragged.current && !other && Math.hypot(next.x - last.x, next.y - last.y) < 5) return;
+    if (!dragged.current) {
+      dragged.current = true;
+      for (const id of pointers.current.keys()) event.currentTarget.setPointerCapture(id);
+      setMoving(true);
+    }
     pointers.current.set(event.pointerId, next);
+    const rect = event.currentTarget.getBoundingClientRect();
     const divisor = other ? 2 : 1;
-    motion.current.x += (next.x - last.x) / divisor;
-    motion.current.y += (next.y - last.y) / divisor;
-    if (other) motion.current.zoom *= Math.hypot(next.x - other.x, next.y - other.y) / Math.max(1, Math.hypot(last.x - other.x, last.y - other.y));
-    if (frame.current !== null) return;
-    frame.current = requestAnimationFrame(() => {
-      frame.current = null;
-      const delta = motion.current;
-      motion.current = { x: 0, y: 0, zoom: 1 };
-      if (!delta.x && !delta.y && delta.zoom === 1) return;
-      setMoving(pointers.current.size > 0);
-      setCamera((prev) => {
-        const nextZoom = clamp(prev.zoom * delta.zoom, .7, 6);
-        const ratio = nextZoom / prev.zoom;
-        return { x: clamp(prev.x * ratio + delta.x, -viewport.w * 3, viewport.w * 3),
-          y: clamp(prev.y * ratio + delta.y, -viewport.h * 3, viewport.h * 3), zoom: nextZoom };
-      });
-    });
+    const anchor = { x: (last.x + (other?.x ?? 0)) / divisor - rect.left - viewport.w / 2,
+      y: (last.y + (other?.y ?? 0)) / divisor - rect.top - viewport.h / 2 };
+    const shift = { x: (next.x - last.x) / divisor, y: (next.y - last.y) / divisor };
+    const factor = other ? Math.max(1, Math.hypot(next.x - other.x, next.y - other.y))
+      / Math.max(1, Math.hypot(last.x - other.x, last.y - other.y)) : 1;
+    setCamera((previous) => transform(previous, factor, anchor, shift));
   }
   function stopPointer(event: PointerEvent<HTMLDivElement>) {
     pointers.current.delete(event.pointerId);
@@ -126,17 +154,14 @@ export function CampusPlan({ plan, graph, room, steps, onPlan, onRoom, onList }:
     if (event.target !== event.currentTarget) return;
     const directions: Record<string, Point> = { ArrowLeft: { x: 55, y: 0 }, ArrowRight: { x: -55, y: 0 }, ArrowUp: { x: 0, y: 55 }, ArrowDown: { x: 0, y: -55 } };
     const delta = directions[event.key];
-    if (delta) setCamera((prev) => ({ ...prev, x: clamp(prev.x + delta.x, -viewport.w * 3, viewport.w * 3), y: clamp(prev.y + delta.y, -viewport.h * 3, viewport.h * 3) }));
+    if (delta) setCamera((previous) => transform(previous, 1, home, delta));
     else if (event.key === "+" || event.key === "=") zoom(1.35);
     else if (event.key === "-") zoom(1 / 1.35);
     else if (event.key === "0" || event.key === "Home") setCamera(home);
-    else if (event.key === "Escape" && panTouch) setPanTouch(false);
     else return;
     event.preventDefault();
   }
 
-  const fitted = image && viewport.w && viewport.h ? Math.max(0, Math.min((viewport.w - 30) / image.w, (viewport.h - 27) / image.h)) : 0;
-  const scale = fitted * camera.zoom;
   const selectedPoint = room && graph?.roomPoint(room);
   const focused = selectedPoint?.plan === plan.key ? selectedPoint : null;
   const markers: Marker[] = useMemo(() => graph && !building.territory ? roomsForFloor(plan.key).flatMap((entry) => {
@@ -173,16 +198,20 @@ export function CampusPlan({ plan, graph, room, steps, onPlan, onRoom, onList }:
     </div>}
     <div className="cn-map-controls">
       {!building.territory && building.location === "BS" && <button className="btn btn-ghost cn-back-campus" onClick={() => onPlan(territory)}><ArrowLeftIcon size={16} /> Территория</button>}
-      <button className="btn btn-ghost cn-pan-toggle" aria-pressed={panTouch} onClick={() => setPanTouch((prev) => !prev)}>{panTouch ? "Готово" : "Двигать карту"}</button>
       <div className="cn-zoom" role="group" aria-label="Масштаб">
-        {changed && <button className="btn btn-ghost cn-reset" aria-label="Вернуть исходный масштаб" onClick={() => setCamera(home)}>↺</button>}
-        <button className="btn" aria-label="Отдалить" disabled={camera.zoom <= .7} onClick={() => zoom(1 / 1.35)}>−</button>
-        <button className="btn" aria-label="Приблизить" disabled={camera.zoom >= 6} onClick={() => zoom(1.35)}>+</button>
+        <button className="btn" aria-label="Отдалить" disabled={camera.zoom <= MIN_ZOOM} onClick={() => zoom(1 / 1.35)}>−</button>
+        <output aria-label="Текущий масштаб">{Math.round(camera.zoom * 100)}%</output>
+        <button className="btn" aria-label="Приблизить" disabled={camera.zoom >= MAX_ZOOM} onClick={() => zoom(1.35)}>+</button>
+        <button className="btn btn-ghost cn-reset" disabled={!changed} aria-label="Вернуть исходный вид" onClick={() => setCamera(home)}>↺</button>
       </div>
     </div>
-    <div className="cn-canvas" data-pan={panTouch || undefined} data-moving={moving || undefined} ref={canvas} tabIndex={0}
-      aria-label="План: стрелки перемещают карту, плюс и минус меняют масштаб, Home сбрасывает вид"
-      onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={stopPointer} onPointerCancel={stopPointer} onLostPointerCapture={stopPointer} onKeyDown={keyboard}>
+    <div className="cn-canvas" data-moving={moving || undefined} ref={canvas} tabIndex={0}
+      aria-label="План: перетащите карту или используйте стрелки; колесо, щипок или плюс и минус меняют масштаб"
+      onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={stopPointer} onPointerCancel={stopPointer}
+      onPointerLeave={(event) => { if (!event.currentTarget.hasPointerCapture(event.pointerId)) stopPointer(event); }}
+      onLostPointerCapture={(event) => { if (event.target === event.currentTarget) stopPointer(event); }}
+      onClickCapture={(event) => { if (dragged.current && event.detail) event.stopPropagation(); }}
+      onKeyDown={keyboard}>
       <div className="cn-sheet" style={image ? { width: image.w * scale, height: image.h * scale, transform: `translate(calc(-50% + ${camera.x}px), calc(-50% + ${camera.y}px))` } : { visibility: "hidden" }}>
         <img src={source} alt="" draggable={false} decoding="async" onLoad={(event) => setImage({ w: event.currentTarget.naturalWidth, h: event.currentTarget.naturalHeight })} onError={() => setFailed(true)} />
         {image && scale > 0 && (plansOnRoute.length > 0 || focused) && <svg className="cn-overlay" viewBox={`0 0 ${image.w} ${image.h}`} aria-hidden="true">
@@ -200,6 +229,9 @@ export function CampusPlan({ plan, graph, room, steps, onPlan, onRoom, onList }:
         aria-label={`Открыть ${label.room.title}`} onClick={() => onRoom(label.room)} style={{ left: label.x, top: label.y, width: label.width, height: label.height, fontSize: font }}>{label.text}</button>)}
       {!image && <p className="cn-canvas-message" role="status">{failed ? "План не загрузился. Можно выбрать помещение из списка." : "Загружаем план…"}</p>}
     </div>
-    {(panTouch || (!building.territory && !room)) && <p className="cn-map-footer">{panTouch ? "Переместите карту пальцем и нажмите «Готово»." : camera.zoom < 1.7 ? "Выберите аудиторию в списке или приблизьте карту." : "Нажмите на номер в рамке, чтобы открыть аудиторию."}</p>}
+    <p className="cn-map-footer">
+      <span className="cn-map-mouse">Перетащите план · колесо — масштаб · Shift + колесо — сдвиг</span>
+      <span className="cn-map-touch">Одним пальцем двигайте план, двумя меняйте масштаб</span>
+    </p>
   </section>;
 }

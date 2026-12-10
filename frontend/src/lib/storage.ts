@@ -4,6 +4,15 @@
 
 const GROUP_KEY = "ca.group";
 const FAVORITES_KEY = "ca.favorites";
+const THEME_KEY = "ca.theme";
+const WINTER_KEY = "ca.winter";
+
+export const THEMES = [
+  { id: "plum", label: "Слива", color: "#24203a", accent: "#dcc6e0" },
+  { id: "navy", label: "Полночь", color: "#172438", accent: "#89c4f4" },
+  { id: "graphite", label: "Графит", color: "#27252b", accent: "#f5d76e" },
+] as const;
+export type Theme = typeof THEMES[number]["id"];
 
 function safeRead(key: string): string | null {
   try {
@@ -45,6 +54,35 @@ export function readFavorites(): string[] {
 
 export function writeFavorites(ids: string[]): void {
   safeWrite(FAVORITES_KEY, JSON.stringify(Array.from(new Set(ids))));
+}
+
+export function readTheme(): Theme {
+  const saved = safeRead(THEME_KEY);
+  return THEMES.find(({ id }) => id === saved)?.id ?? THEMES[0].id;
+}
+
+export function setTheme(theme: Theme): void {
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute(
+    "content", THEMES.find(({ id }) => theme === id)!.color,
+  );
+  safeWrite(THEME_KEY, theme);
+}
+
+export function readWinterDecor(): boolean {
+  const saved = safeRead(WINTER_KEY);
+  if (saved !== null) return saved === "on";
+  const month = new Intl.DateTimeFormat("en", { timeZone: "Europe/Moscow", month: "numeric" }).format();
+  return month === "12" || month === "1";
+}
+
+export function applyWinterDecor(enabled: boolean): void {
+  document.documentElement.toggleAttribute("data-winter", enabled);
+}
+
+export function setWinterDecor(enabled: boolean): void {
+  applyWinterDecor(enabled);
+  safeWrite(WINTER_KEY, enabled ? "on" : "off");
 }
 
 export const STORAGE_KEYS = { group: GROUP_KEY, favorites: FAVORITES_KEY } as const;

@@ -96,11 +96,7 @@
 .week-label p { color: var(--text-muted, #afbcdd); font-size: 12px; }
 .calendar-actions { justify-content: flex-end; gap: 8px; }
 .calendar-action-compact { display: none; }
-.week-nav { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--cal-line); border-radius: 11px; background: #0e173279; }
-.week-nav :is(.icon-btn, .btn) { min-height: 34px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #e3eaff; }
-.week-nav .icon-btn { width: 34px; }
-.week-nav .btn { padding-inline: 9px; }
-.week-nav :is(.icon-btn, .btn):hover { border-color: #9bb7ff42; background: #8faaff20; color: #fff; }
+.class-detail-rooms { display: flex; flex-wrap: wrap; gap: 8px; }
 .calendar-controls { justify-content: flex-start; gap: 7px; padding: 8px 0 10px; border-top: 1px solid var(--cal-line); }
 .calendar-filter, .view-switch { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid var(--cal-line); border-radius: 10px; background: #0e17327b; }
 .calendar-filter button, .view-switch-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 31px; padding: 4px 10px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--text-muted, #afbcdd); font-size: 12px; font-weight: 650; white-space: nowrap; }
@@ -285,8 +281,6 @@
   .calendar-panel { padding: 10px; }
   .calendar-kicker { font-size: 9px; letter-spacing: .11em; }
   .calendar-actions { gap: 6px; }
-  .week-nav .icon-btn { width: 40px; }
-  .week-nav :is(.icon-btn, .btn) { min-height: 40px; }
   .calendar-actions .calendar-jump__trigger { padding-inline: 10px; font-size: 12px; }
   .calendar-actions .calendar-action-full { display: none; }
   .calendar-actions .calendar-action-compact { display: inline; }
