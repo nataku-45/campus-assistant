@@ -3,6 +3,7 @@ import type { Event, Occurrence } from "../api/types";
 import { formatDateTime, isValidHttpUrl, pluralMinutes } from "../lib/date";
 import { occurrenceWhenLabel } from "../lib/event";
 import { ExternalLinkIcon, MapPinIcon } from "./icons";
+import { SelectMenu } from "./SelectMenu";
 
 export function EventFacts({ event, occurrence, onOccurrenceChange }: {
   event: Event; occurrence: Occurrence | null; onOccurrenceChange: (id: string) => void;
@@ -14,11 +15,8 @@ export function EventFacts({ event, occurrence, onOccurrenceChange }: {
     ? event.location?.match(/(?:^\s*|(?:аудитория|ауд\.)\s*)([A-ZА-ЯЁ]{1,3}[-‑]?\d{2,4})\b/i)?.[1] : undefined;
   return <>
     {event.occurrences.length > 1 && <label className="event-session-picker">Сеанс
-      <select className="select" value={occurrence?.id ?? ""} onChange={(change) => onOccurrenceChange(change.target.value)}>
-        {event.occurrences.map((item, index) => <option key={item.id} value={item.id}>
-          {index + 1}. {occurrenceWhenLabel(item)}
-        </option>)}
-      </select>
+      <SelectMenu ariaLabel="Сеанс" value={occurrence?.id ?? ""} onChange={onOccurrenceChange}
+        options={event.occurrences.map((item, index) => ({ value: item.id, label: `${index + 1}. ${occurrenceWhenLabel(item)}` }))} />
     </label>}
     <dl className="meta-list event-facts">
       {timed ? <>

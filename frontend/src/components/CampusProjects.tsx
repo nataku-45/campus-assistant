@@ -5,6 +5,7 @@ import { useAsync } from "../hooks/useAsync";
 import { blankProjectFilters, filterProjects, projectFacets } from "../lib/projectFilters";
 import type { ProjectFilters } from "../lib/projectFilters";
 import { CardSkeletons, EmptyState, ErrorState } from "./PageState";
+import { SelectMenu } from "./SelectMenu";
 import { ExternalLinkIcon, SearchIcon } from "./icons";
 
 const PAGE_SIZE = 24;
@@ -46,22 +47,22 @@ export function CampusProjects() {
           </span>
         </label>
         <label className="project-field" htmlFor="projects-category">Направление
-          <select id="projects-category" className="select" value={filters.category}
-            onChange={(event) => update({ category: event.target.value })}>
-            <option value="">Все направления</option>
-            {filters.category && !facets.categories.some(({ value }) => value === filters.category) &&
-              <option value={filters.category}>{filters.category} (0)</option>}
-            {facets.categories.map(({ value, label, count }) => <option key={value} value={value}>{label} ({count})</option>)}
-          </select>
+          <SelectMenu id="projects-category" ariaLabel="Направление" value={filters.category} onChange={(value) => update({ category: value })}
+            options={[
+              { value: "", label: "Все направления" },
+              ...(filters.category && !facets.categories.some(({ value }) => value === filters.category)
+                ? [{ value: filters.category, label: `${filters.category} (0)` }] : []),
+              ...facets.categories.map(({ value, label, count }) => ({ value, label: `${label} (${count})` })),
+            ]} />
         </label>
         {(facets.keywords.length > 0 || filters.keyword) && <label className="project-field" htmlFor="projects-keyword">Слово в названии
-          <select id="projects-keyword" className="select" value={filters.keyword}
-            onChange={(event) => update({ keyword: event.target.value })}>
-            <option value="">Любое слово</option>
-            {filters.keyword && !facets.keywords.some(({ value }) => value === filters.keyword) &&
-              <option value={filters.keyword}>{filters.keyword}</option>}
-            {facets.keywords.map(({ value, label, count }) => <option key={value} value={value}>{label} ({count})</option>)}
-          </select>
+          <SelectMenu id="projects-keyword" ariaLabel="Слово в названии" value={filters.keyword} onChange={(value) => update({ keyword: value })}
+            options={[
+              { value: "", label: "Любое слово" },
+              ...(filters.keyword && !facets.keywords.some(({ value }) => value === filters.keyword)
+                ? [{ value: filters.keyword, label: filters.keyword }] : []),
+              ...facets.keywords.map(({ value, label, count }) => ({ value, label: `${label} (${count})` })),
+            ]} />
         </label>}
         <div className="project-filter-actions">
           {((facets.applicationLinks > 0 && facets.applicationLinks < all.length) || filters.withApplicationLink) &&

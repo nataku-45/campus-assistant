@@ -8,6 +8,7 @@ import { SearchIcon } from "../components/icons";
 import { CardSkeletons, ErrorState } from "../components/PageState";
 import { useAsync } from "../hooks/useAsync";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { SelectMenu } from "../components/SelectMenu";
 import { dayAdd, dayKey, mondayOf, todayInMoscow, weekdayIndex } from "../lib/date";
 
 type CatalogScope = EventScope | "all";
@@ -136,17 +137,12 @@ function CatalogResults({ scope, query, category, period, update, clear, childre
         {children}
         <div className="catalog-filters">
         <label>Когда
-          <select className="select" value={period} onChange={(event) => update({ period: event.target.value })}>
-            <option value="">Ближайшие</option>
-            <option value="week">На этой неделе</option>
-            <option value="weekend">В эти выходные</option>
-          </select>
+          <SelectMenu ariaLabel="Когда" value={period} onChange={(value) => update({ period: value })}
+            options={[{ value: "", label: "Ближайшие" }, { value: "week", label: "На этой неделе" }, { value: "weekend", label: "В эти выходные" }]} />
         </label>
         <label>Категория
-          <select className="select" value={category} onChange={(event) => update({ category: event.target.value })}>
-            <option value="">Все категории</option>
-            {categories.map((value) => <option key={value} value={value}>{value}</option>)}
-          </select>
+          <SelectMenu ariaLabel="Категория" value={category} onChange={(value) => update({ category: value })}
+            options={[{ value: "", label: "Все категории" }, ...categories.map((value) => ({ value, label: value }))]} />
         </label>
         {hasFilters && <button type="button" className="btn btn-ghost" onClick={clear}>Сбросить фильтры</button>}
         </div>

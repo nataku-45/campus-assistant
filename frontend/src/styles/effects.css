@@ -106,6 +106,65 @@ body { padding: 0; }
   text-align: start;
 }
 .filter-menu-list button:is(:hover, [aria-selected="true"]) { background: var(--accent-soft); color: var(--accent-hover); }
+.select-menu { position: relative; width: 100%; min-width: 0; }
+.catalog-filters label { min-width: 168px; }
+.catalog-toolbar:has(.select-menu-list),
+.community-toolbar:has(.select-menu-list),
+.planner-filters:has(.select-menu-list),
+.cn-list-floor:has(.select-menu-list),
+.event-session-picker:has(.select-menu-list) { position: relative; z-index: 60; }
+.select-menu-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: start;
+  cursor: pointer;
+}
+.select-menu-trigger span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-menu-trigger svg { flex: none; color: var(--text-muted); }
+.select-menu-trigger:hover { border-color: var(--border-strong); }
+.select-menu-trigger[aria-expanded="true"] { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
+.select-menu-list {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(320px, 86vw);
+  max-height: 280px;
+  padding: 6px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-pop);
+}
+.select-menu-list button {
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  white-space: nowrap;
+}
+.select-menu-list button:is(:hover, :focus-visible, [aria-selected="true"]) { background: var(--accent-soft); color: var(--accent-hover); }
 .calendar-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
 .calendar-stat {
   display: flex;

@@ -9,6 +9,7 @@ import { parsePlannerMessage } from "../lib/planner-chat";
 import type { ChatPeriod } from "../lib/planner-chat";
 import { EventDrawer } from "./EventDrawer";
 import { GroupSelect } from "./GroupSelect";
+import { SelectMenu } from "./SelectMenu";
 import { CloseIcon } from "./icons";
 import { occurrenceWhenLabel } from "../lib/event";
 import "../styles/schedule-planner.css";
@@ -95,22 +96,18 @@ export function PlannerChat({ calendarDay, defaultScope }: { calendarDay: Day; d
         </label>
         <div className="planner-filters">
           <label className="planner-field">Даты
-            <select className="select" value={period} onChange={(input) => setPeriod(input.target.value as ChatPeriod)}>
-              <option value="calendar">Выбранная неделя</option><option value="selected_day">Выбранный день</option>
-              <option value="today">Сегодня</option><option value="tomorrow">Завтра</option>
-              <option value="next_week">Следующая неделя</option>
-            </select>
+            <SelectMenu ariaLabel="Даты" value={period} onChange={(value) => setPeriod(value as ChatPeriod)}
+              options={[{ value: "calendar", label: "Выбранная неделя" }, { value: "selected_day", label: "Выбранный день" },
+                { value: "today", label: "Сегодня" }, { value: "tomorrow", label: "Завтра" }, { value: "next_week", label: "Следующая неделя" }]} />
           </label>
           <label className="planner-field">Афиша
-            <select className="select" value={scope ?? defaultScope} onChange={(input) => setScope(input.target.value as PlannerScope)}>
-              <option value="campus">Мосполитех</option><option value="city">Москва</option><option value="all">Все события</option>
-            </select>
+            <SelectMenu ariaLabel="Афиша" value={scope ?? defaultScope} onChange={(value) => setScope(value as PlannerScope)}
+              options={[{ value: "campus", label: "Мосполитех" }, { value: "city", label: "Москва" }, { value: "all", label: "Все события" }]} />
           </label>
           <label className="planner-field">Предпочтительно
-            <select className="select" value={timing} onChange={(input) => setTiming(input.target.value as PlannerTiming)}>
-              <option value="any">В любое время</option><option value="after_classes">После пар</option>
-              <option value="window">Между парами</option><option value="free_day">В день без пар</option>
-            </select>
+            <SelectMenu ariaLabel="Предпочтительно" value={timing} onChange={(value) => setTiming(value as PlannerTiming)}
+              options={[{ value: "any", label: "В любое время" }, { value: "after_classes", label: "После пар" },
+                { value: "window", label: "Между парами" }, { value: "free_day", label: "В день без пар" }]} />
           </label>
         </div>
         <label className="planner-consent"><input type="checkbox" checked={useAI} onChange={(input) => setUseAI(input.target.checked)} />

@@ -2,6 +2,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent, KeyboardEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CampusPlan } from "../components/CampusPlan";
+import { SelectMenu } from "../components/SelectMenu";
 import { ArrowLeftIcon, ChevronDownIcon, ChevronRightIcon, CloseIcon, ListIcon, MapPinIcon, SearchIcon } from "../components/icons";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { buildingByKey, buildings, findRooms, floorsFor, loadGraph, locations, planByKey, planTitle, roomByKey, roomLocation, roomsForFloor, territory } from "../lib/campus-map";
@@ -267,10 +268,10 @@ export default function BuildingsPage() {
         <header className="cn-panel-head"><h2 id="cn-panel-title" ref={panelHeading} tabIndex={-1}>{panelTitle}</h2>
           <p>{showSearch ? (query.trim() ? "Проверьте корпус и этаж в строке результата." : "Можно ввести номер или название.") : showRoute ? "Выберите, откуда и куда хотите пройти." : showFavorites ? "Места, сохранённые на этом устройстве." : showFloor ? planTitle(current) : "Раскройте нужный адрес."}</p>
         </header>
-        {showFloor && <label className="cn-list-floor">Этаж <select className="select" aria-label="Этаж в списке" value={current.key} onChange={(event) => {
-          const level = planByKey.get(event.target.value);
+        {showFloor && <label className="cn-list-floor">Этаж <SelectMenu ariaLabel="Этаж в списке" value={current.key} onChange={(value) => {
+          const level = planByKey.get(value);
           if (level) open("floor", level);
-        }}>{floorsFor(building).map((level) => <option key={level.key} value={level.key}>{level.floor}-й этаж</option>)}</select></label>}
+        }} options={floorsFor(building).map((level) => ({ value: level.key, label: `${level.floor}-й этаж` }))} /></label>}
         {showLocations && <div className="cn-locations">{locations.map((location) => <CampusCard key={location.key} location={location} current={current} expanded={expanded === location.key} onToggle={() => setExpanded((prev) => prev === location.key ? null : location.key)} onPlan={routeSelect} />)}</div>}
         {showFloor && (floorRooms.length ? <><RoomList values={floorRooms.slice(0, limit)} onSelect={selectRoom} selected={activeRoom?.key} />
           {floorRooms.length > limit && <button className="btn cn-more-rooms" onClick={() => setLimit(limit + 16)}>Показать ещё</button>}</> : <p className="cn-muted">Для этого этажа нет списка помещений.</p>)}
