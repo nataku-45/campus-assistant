@@ -1,6 +1,6 @@
 /* Offline shell for the PWA: hashed assets are cached on first use,
    navigations fall back to the cached app shell when the network is down. */
-const VERSION = "vneuchebka-v1";
+const VERSION = "vneuchebka-v2";
 const SHELL = ["/", "/calendar", "/manifest.webmanifest", "/logo-icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -27,10 +27,10 @@ self.addEventListener("fetch", (event) => {
       fetch(request)
         .then((response) => {
           const copy = response.clone();
-          caches.open(VERSION).then((cache) => cache.put("/calendar", copy));
+          caches.open(VERSION).then((cache) => cache.put(request, copy));
           return response;
         })
-        .catch(() => caches.match("/calendar").then((cached) => cached || caches.match("/"))),
+        .catch(() => caches.match(request).then((cached) => cached || caches.match("/calendar") || caches.match("/"))),
     );
     return;
   }

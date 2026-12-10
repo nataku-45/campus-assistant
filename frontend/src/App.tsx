@@ -12,6 +12,7 @@ import { EventPage } from "./pages/EventPage";
 import { FavoritesPage } from "./pages/FavoritesPage";
 import { OrganizationsPage } from "./pages/OrganizationsPage";
 import { SettingsPage } from "./pages/SettingsPage";
+import { DownloadPage } from "./pages/DownloadPage";
 
 const BuildingsPage = lazy(() => import("./pages/BuildingsPage"));
 
@@ -42,6 +43,7 @@ export function App() {
               <Route path="events/:id" element={<EventPage />} />
               <Route path="favorites" element={<FavoritesPage />} />
               <Route path="settings" element={<SettingsPage />} />
+              <Route path="download" element={<DownloadPage />} />
               <Route path="admin" element={<AdminPage />} />
               <Route path="admin/drafts/:id" element={<AdminDraftPage />} />
               <Route path="admin/events/:id" element={<AdminEventPage />} />

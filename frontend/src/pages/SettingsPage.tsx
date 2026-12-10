@@ -61,8 +61,8 @@ export function SettingsPage() {
           </label>
         </SettingsSection>
         <SettingsSection title="Приложение" description="Установите «Внеучебку» на телефон: Android — APK, iPhone — с экрана «Домой».">
-          <a className="btn" href="/download/vneuchebka-android.apk" download>Скачать для Android</a>
-          <p className="settings-hint">На iPhone: Safari → «Поделиться» → «На экран „Домой“».</p>
+          <a className="btn" href="/downloads/vneuchebka-android.apk" download>Скачать для Android</a>
+          <p className="settings-hint">На iPhone: Safari → «Поделиться» → «На экран „Домой“». <Link to="/download">Подробнее</Link></p>
         </SettingsSection>
         <SettingsSection title="Учебная группа" description="Для расписания пар и подбора мероприятий.">
           <GroupSelect />

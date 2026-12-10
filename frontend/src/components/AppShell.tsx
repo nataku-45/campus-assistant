@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { GroupSelect } from "./GroupSelect";
 import { LogoMark } from "./Logo";
+import { DownloadIcon } from "./PlatformIcons";
 import { SearchForm } from "./SearchForm";
 import { todayInMoscow } from "../lib/date";
 import { BuildingIcon, CalendarIcon, ChevronRightIcon, HeartIcon, ListIcon, MapPinIcon, SettingsIcon, ShieldIcon } from "./icons";
@@ -14,6 +15,7 @@ const NAV_ITEMS = [
   { to: "/favorites", label: "Избранное", overflow: true, title: "Избранные мероприятия", Icon: HeartIcon },
   { to: "/settings", label: "Настройки", overflow: true, title: "Настройки", Icon: SettingsIcon },
   { to: "/admin", label: "Редактор", overflow: true, title: "Редакторская панель", Icon: ShieldIcon },
+  { to: "/download", label: "Приложение", overflow: true, title: "Скачать приложение", Icon: DownloadIcon },
 ];
 const isSection = (pathname: string, route: string) => pathname === route || pathname.startsWith(`${route}/`);
 
