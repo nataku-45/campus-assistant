@@ -8,7 +8,7 @@ import { CalendarJump } from "../components/CalendarJump";
 import { EventDrawer } from "../components/EventDrawer";
 import { GroupSelect } from "../components/GroupSelect";
 import { PlannerChat } from "../components/PlannerChat";
-import { AlertIcon, CalendarIcon, ChevronRightIcon, ClockIcon, CloseIcon, MapPinIcon } from "../components/icons";
+import { AlertIcon, CalendarIcon, ChevronDownIcon, ChevronRightIcon, ClockIcon, CloseIcon, MapPinIcon } from "../components/icons";
 import { CardSkeletons, ErrorState } from "../components/PageState";
 import type { CalendarDayContext } from "../lib/planner-chat";
 import { useGroups } from "../context/GroupContext";
@@ -225,11 +225,19 @@ export function CalendarPage() {
               {key !== "both" ? <span className={`calendar-swatch is-${key}`} aria-hidden="true" /> : null}{label}
             </button>)}
           </div>
-          {filter !== "class" && <label className="calendar-scope"><span>Афиша</span>
-            <select className="select" value={eventScope} onChange={(event) => setEventScope(event.target.value as CalendarEventScope)}>
-              {(["campus", "city", "all"] as const).map((key) => <option key={key} value={key}>{EVENT_SCOPE_LABELS[key]}</option>)}
-            </select>
-          </label>}
+          {filter !== "class" && <details className="filter-menu">
+            <summary className="filter-menu-trigger">{EVENT_SCOPE_LABELS[eventScope]} <ChevronDownIcon size={14} /></summary>
+            <div className="filter-menu-list" role="listbox" aria-label="Афиша">
+              {(["campus", "city", "all"] as const).map((key) => (
+                <button key={key} type="button" role="option" aria-selected={eventScope === key}
+                  onClick={(event) => {
+                    setEventScope(key);
+                    const menu = event.currentTarget.closest("details");
+                    if (menu) menu.open = false;
+                  }}>{EVENT_SCOPE_LABELS[key]}</button>
+              ))}
+            </div>
+          </details>}
         </div>
 
         {!group && filter !== "event" && <div className="calendar-info calendar-onboarding">

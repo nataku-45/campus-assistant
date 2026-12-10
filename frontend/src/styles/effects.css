@@ -23,7 +23,9 @@ body { padding: 0; }
   box-shadow: none;
 }
 .app-shell::before { content: none; }
-.rail { inline-size: clamp(196px, 15vw, 232px); }
+@media (min-width: 1081px) {
+  .rail { inline-size: clamp(196px, 15vw, 232px); }
+}
 .page { padding: 18px clamp(14px, 2.2vw, 30px) 28px; }
 .page > .campus-calendar { max-width: 1560px; margin: 0 auto; }
 
@@ -61,6 +63,49 @@ body { padding: 0; }
 }
 .calendar-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .calendar-hero-actions .btn { min-height: 42px; }
+.filter-menu { position: relative; }
+.filter-menu > summary { list-style: none; }
+.filter-menu > summary::-webkit-details-marker { display: none; }
+.filter-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-menu[open] .filter-menu-trigger { border-color: var(--accent-line); color: var(--accent-hover); }
+.filter-menu-list {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  display: grid;
+  gap: 2px;
+  min-width: 178px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-pop);
+}
+.filter-menu-list button {
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+}
+.filter-menu-list button:is(:hover, [aria-selected="true"]) { background: var(--accent-soft); color: var(--accent-hover); }
 .calendar-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
 .calendar-stat {
   display: flex;
@@ -215,6 +260,10 @@ body { padding: 0; }
 .rail-link:hover .rail-icon svg { transform: scale(1.06); }
 .rail-icon svg { transition: transform .18s var(--ease-out); }
 
+@media (min-width: 801px) and (max-width: 1080px) {
+  .rail-label, .rail-heading, .rail-wordmark { display: none; }
+  .rail-link { justify-content: center; }
+}
 @media (max-width: 800px), (max-height: 410px) {
   .rail { inline-size: 100%; }
 }

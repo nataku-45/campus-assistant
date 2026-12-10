@@ -23,7 +23,7 @@
   --glass-highlight: #ffffff;
   --glass-primary: linear-gradient(140deg, #3a3166, #241e45);
   --glass-primary-hover: linear-gradient(140deg, #463b78, #2c2554);
-  --glass-sheen: linear-gradient(118deg, #ffffff, #efeaff);
+  --glass-sheen: linear-gradient(118deg, #211d33, #6c4cf1);
   --forest: var(--text);
   --forest-fg: var(--text);
   --forest-deep: var(--bg);

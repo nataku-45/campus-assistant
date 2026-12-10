@@ -106,7 +106,7 @@ export function CalendarJump({ selectedDay, onJump }: CalendarJumpProps) {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     closePicker();
-    onJump(selection, time || null);
+    onJump(selection, /^([01]\d|2[0-3]):[0-5]\d$/.test(time) ? time : null);
   }
 
   return (
@@ -197,7 +197,11 @@ export function CalendarJump({ selectedDay, onJump }: CalendarJumpProps) {
               <small>{time ? "Московское время" : "Необязательно"}</small>
             </label>
             <span className="calendar-jump__time-field">
-              <input id={`${id}-time`} type="time" step={60} value={time} onChange={(event) => setTime(event.target.value)} />
+              <input id={`${id}-time`} type="text" inputMode="numeric" maxLength={5} placeholder="—:—" value={time}
+                onChange={(event) => {
+                  const digits = event.target.value.replace(/\D/g, "").slice(0, 4);
+                  setTime(digits.length > 2 ? `${digits.slice(0, 2)}:${digits.slice(2)}` : digits);
+                }} />
               <ClockIcon size={17} />
             </span>
           </div>

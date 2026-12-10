@@ -59,6 +59,7 @@
 }
 .calendar-jump__time-field svg { position: absolute; right: 10px; color: var(--text-muted); pointer-events: none; }
 .calendar-jump__time-field input::-webkit-datetime-edit { color: var(--text-muted); }
+.calendar-jump__time-field input::placeholder { color: var(--text-dim); letter-spacing: .08em; }
 .calendar-jump__time-field input::-webkit-calendar-picker-indicator {
   position: absolute;
   inset: 0;
