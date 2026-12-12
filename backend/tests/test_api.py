@@ -282,3 +282,27 @@ def test_schedule_sync_requires_admin(client, db):
     response = client.post("/api/admin/schedules/sync", json={"group_code": "261-338"})
     # без входа доступ закрыт
     assert response.status_code == 401
+
+def test_conflicts_endpoint_exposes_estimated_end(client, db):
+    group = make_group(db, coverage=(DAY, DAY))
+    make_classes(db, group, [("Физика", DAY, 20, 0, 21, 0)])
+    event = make_event(db, start=at(DAY, 18, 30), end=None)
+
+    body = client.get("/api/conflicts", params={"eventId": event.id, "groupId": group.id}).json()
+
+    assert body["state"] == "conflict"
+    assert body["estimated_end"] is True
+    assert body["assumed_duration_minutes"] == 120
+    assert body["overlaps"][0]["kind"] == "overlap"
+    assert body["overlaps"][0]["overlap_minutes"] == 30
+
+
+def test_conflicts_endpoint_exposes_tight_kind_and_gap(client, db):
+    group = make_group(db, coverage=(DAY, DAY))
+    make_classes(db, group, [("История", DAY, 16, 10, 18, 10)])
+    event = make_event(db, start=at(DAY, 18, 25), end=at(DAY, 19, 0))
+
+    body = client.get("/api/conflicts", params={"eventId": event.id, "groupId": group.id}).json()
+
+    assert body["overlaps"][0]["kind"] == "tight"
+    assert body["overlaps"][0]["gap_minutes"] == 15

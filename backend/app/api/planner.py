@@ -60,6 +60,7 @@ class RecommendationOut(BaseModel):
     timing: Timing
     reason: str
     score: int
+    estimated_end: bool = False
 
 
 class ExcludedOut(BaseModel):
@@ -78,6 +79,7 @@ class PlannerOut(BaseModel):
     message: str
     recommendations: list[RecommendationOut]
     excluded: ExcludedOut
+    estimated: int = 0
 
 
 async def planner_limit(request: Request) -> None:
@@ -98,10 +100,11 @@ def recommendations(body: PlannerIn, db: Session = Depends(get_db)) -> PlannerOu
         occurrence = occurrence_out(item.occurrence)
         event = event_out(item.occurrence.event, include_description=False)
         event.occurrences = [occurrence]
-        items.append(RecommendationOut(event=event, occurrence=occurrence, timing=item.timing, reason=item.reason, score=item.score))
+        items.append(RecommendationOut(event=event, occurrence=occurrence, timing=item.timing, reason=item.reason, score=item.score, estimated_end=item.estimated_end))
     return PlannerOut(
         group_id=group.id, first=body.first, last=body.last,
         schedule_state=result.schedule.state, schedule_synced_at=iso(result.schedule.synced_at),
         schedule_source=result.schedule.source, ai_state=result.ai_state, message=result.message,
         recommendations=items, excluded=ExcludedOut(conflict=result.conflicts, unverified=result.unverified),
+        estimated=result.estimated,
     )

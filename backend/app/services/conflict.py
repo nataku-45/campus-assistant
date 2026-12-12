@@ -8,11 +8,11 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from sqlalchemy.orm import Session
 
-from ..models import ClassSession, Event, EventOccurrence, StudentGroup
+from ..config import settings
+from ..models import Event, EventOccurrence, StudentGroup
 from ..timeutil import iso, moscow_date, to_public, utcnow
 from .schedule import SCHEDULE_MESSAGES, ScheduleState, load_schedule
 
-POSSIBLE_CONFLICT_MESSAGE = "Возможен конфликт, время окончания не указано"
 TRANSFER_MINUTES = 20
 
 
@@ -37,6 +37,28 @@ class ConflictResult:
     schedule_state: ScheduleState | None = None
     coverage_from: date | None = None
     coverage_to: date | None = None
+    estimated_end: bool = False
+    assumed_duration_minutes: int | None = None
+
+
+def resolve_occurrence_interval(
+    occurrence: EventOccurrence,
+    default_minutes: int | None = None,
+) -> tuple[datetime | None, datetime | None, bool]:
+    """Вернуть интервал события и признак оценки окончания.
+
+    Если окончание не указано, берём настраиваемую длительность по умолчанию.
+    Это именно оценка: флаг `estimated` должен попасть в API и интерфейс.
+    """
+    if occurrence.time_unknown or occurrence.all_day or occurrence.start_at is None:
+        return None, None, False
+    start = occurrence.start_at
+    if occurrence.end_at is not None:
+        if occurrence.end_at <= start:
+            return None, None, False
+        return start, occurrence.end_at, False
+    minutes = default_minutes or settings.event_default_duration_minutes
+    return start, start + timedelta(minutes=minutes), True
 
 
 def overlap_minutes(
@@ -49,7 +71,8 @@ def overlap_minutes(
 
 
 def compute_conflict(db: Session, group_id: str | None, event: Event,
-                     occurrence: EventOccurrence | None = None) -> ConflictResult:
+                     occurrence: EventOccurrence | None = None,
+                     assume_duration_minutes: int | None = None) -> ConflictResult:
     if event.status != "published":
         return ConflictResult("cannot_check", "Сеанс отменён или перенесён — проверьте актуальные даты в первоисточнике.")
     if not group_id:
@@ -66,21 +89,36 @@ def compute_conflict(db: Session, group_id: str | None, event: Event,
         )
 
     unknown = 0
+    invalid = 0
     known: list[tuple[datetime, datetime]] = []
-    open_ended: list[datetime] = []
+    estimated_end = False
+    assumed_duration: int | None = None
     for occurrence in occurrences:
-        if occurrence.time_unknown or occurrence.all_day or occurrence.start_at is None:
+        if (
+            occurrence.start_at is not None
+            and occurrence.end_at is not None
+            and occurrence.end_at <= occurrence.start_at
+            and not occurrence.time_unknown
+            and not occurrence.all_day
+        ):
+            invalid += 1
+            continue
+        start, end, estimated = resolve_occurrence_interval(occurrence, assume_duration_minutes)
+        if start is None or end is None:
             unknown += 1
             continue
-        if occurrence.end_at is None or occurrence.end_at <= occurrence.start_at:
-            # Начало известно, окончание — нет. Не отключаем проверку целиком:
-            # пары, закончившиеся до начала, конфликта не дают, а всё, что
-            # тянется за момент начала, — возможный конфликт.
-            open_ended.append(occurrence.start_at)
-            continue
-        known.append((occurrence.start_at, occurrence.end_at))
+        known.append((start, end))
+        if estimated:
+            estimated_end = True
+            assumed_duration = assumed_duration or assume_duration_minutes or settings.event_default_duration_minutes
 
-    if not known and not open_ended:
+    if not known:
+        if invalid:
+            return ConflictResult(
+                "cannot_check",
+                "Некорректное время окончания мероприятия — пересечение проверить нельзя",
+                schedule_synced_at=group.synced_at,
+            )
         return ConflictResult(
             "cannot_check",
             "Время мероприятия не подтверждено — пересечение проверить нельзя",
@@ -88,13 +126,24 @@ def compute_conflict(db: Session, group_id: str | None, event: Event,
         )
 
     spans = [(moscow_date(start), moscow_date(end - timedelta(microseconds=1))) for start, end in known]
-    spans.extend((moscow_date(start), moscow_date(start)) for start in open_ended)
     schedule = load_schedule(db, group, min(first for first, _ in spans), max(last for _, last in spans), utcnow())
     sessions = schedule.classes
 
     def result(state: str, message: str, overlaps: list[Overlap] | None = None) -> ConflictResult:
-        return ConflictResult(state, message, overlaps or [], schedule.synced_at, schedule.state,
-                              schedule.first, schedule.last)
+        return ConflictResult(
+            state,
+            message,
+            overlaps or [],
+            schedule.synced_at,
+            schedule.state,
+            schedule.first,
+            schedule.last,
+            estimated_end,
+            assumed_duration,
+        )
+
+    if schedule.state != "ready":
+        return result("cannot_check", SCHEDULE_MESSAGES[schedule.state])
 
     found: dict[str, Overlap] = {}
     for occurrence_start, occurrence_end in known:
@@ -110,6 +159,7 @@ def compute_conflict(db: Session, group_id: str | None, event: Event,
                     start_at=lesson.start_at,
                     end_at=lesson.end_at,
                     overlap_minutes=minutes,
+                    kind="ongoing" if lesson.start_at <= occurrence_start < lesson.end_at else "overlap",
                 )
             elif to_public(lesson.end_at).date() == to_public(occurrence_start).date():
                 gap = int((occurrence_start - lesson.end_at).total_seconds() / 60)
@@ -122,78 +172,44 @@ def compute_conflict(db: Session, group_id: str | None, event: Event,
 
     overlaps = sorted(found.values(), key=lambda item: item.start_at)
     if overlaps:
+        ongoing = [item for item in overlaps if item.kind == "ongoing"]
         tight = [item for item in overlaps if item.kind == "tight"]
-        if tight and len(tight) == len(overlaps):
+        if ongoing:
+            first = ongoing[0]
+            message = (f"Не успеваете из-за пары: «{first.subject}» ещё идёт до "
+                       f"{to_public(first.end_at):%H:%M}.")
+            if len(overlaps) > 1:
+                message += f" Ещё пар рядом: {len(overlaps) - 1}."
+        elif tight and len(tight) == len(overlaps):
             first = tight[0]
             message = (f"Не успеваете из-за пары: «{first.subject}» заканчивается в "
                        f"{to_public(first.end_at):%H:%M}, до события меньше {TRANSFER_MINUTES} минут.")
             if len(tight) > 1:
                 message = f"Не успеваете из-за пары: ближайшая заканчивается в {to_public(first.end_at):%H:%M}, и ещё {len(tight) - 1}."
-            return result("conflict", message, overlaps)
-        message = "Мероприятие пересекается с учебной парой"
-        if len(overlaps) > 1:
-            message = f"Мероприятие пересекается с {len(overlaps)} парами"
+        else:
+            message = "Мероприятие пересекается с учебной парой"
+            if len(overlaps) > 1:
+                message = f"Мероприятие пересекается с {len(overlaps)} парами"
+            if estimated_end:
+                message = (f"Возможен конфликт: время окончания не указано, "
+                           f"проверка по оценке {assumed_duration} мин. {message}.")
         return result("conflict", message, overlaps)
 
-    # Для событий с известным только началом проверяем пары того же дня:
-    # всё, что заканчивается позже начала, может пересечься с мероприятием.
-    possible: list[tuple[datetime, ClassSession]] = []
-    urgent: dict[str, Overlap] = {}
-    for start in open_ended:
-        start_day = to_public(start).date()
-        for lesson in sessions:
-            if to_public(lesson.start_at).date() != start_day:
-                continue
-            if lesson.start_at <= start < lesson.end_at:
-                urgent[lesson.id] = Overlap(
-                    class_id=lesson.id, subject=lesson.subject, room=lesson.room,
-                    start_at=lesson.start_at, end_at=lesson.end_at,
-                    overlap_minutes=int((start - lesson.start_at).total_seconds() / 60), kind="ongoing",
-                )
-            elif lesson.end_at <= start:
-                gap = int((start - lesson.end_at).total_seconds() / 60)
-                if gap < TRANSFER_MINUTES:
-                    urgent.setdefault(lesson.id, Overlap(
-                        class_id=lesson.id, subject=lesson.subject, room=lesson.room,
-                        start_at=lesson.start_at, end_at=lesson.end_at,
-                        overlap_minutes=0, kind="tight", gap_minutes=gap,
-                    ))
-            elif lesson.end_at > start:
-                possible.append((start, lesson))
-
-    if urgent:
-        items = sorted(urgent.values(), key=lambda item: item.start_at)
-        first = items[0]
-        if first.kind == "ongoing":
-            message = (f"Не успеваете из-за пары: «{first.subject}» ещё идёт до "
-                       f"{to_public(first.end_at):%H:%M}.")
-        else:
-            message = (f"Не успеваете из-за пары: «{first.subject}» заканчивается в "
-                       f"{to_public(first.end_at):%H:%M}, до события меньше {TRANSFER_MINUTES} минут.")
-        if len(items) > 1:
-            message += f" Ещё пар рядом: {len(items) - 1}."
-        return result("conflict", message, items)
-
-    # Требование плана (раздел 8.2): если окончание неизвестно, результат —
-    # cannot_check, а не зелёный «конфликтов нет». Диагностика помогает
-    # редактору: показываем пары того же дня, которые могут пересечься.
-    if open_ended:
-        if possible:
-            _, first = possible[0]
-            clock = f"{to_public(first.start_at):%H:%M}–{to_public(first.end_at):%H:%M}"
-            message = f"{POSSIBLE_CONFLICT_MESSAGE}: «{first.subject}», {clock}"
-            if len(possible) > 1:
-                message += f" и ещё {len(possible) - 1}"
-            return result("cannot_check", message)
-        if schedule.state != "ready":
-            return result("cannot_check", f"Время окончания не указано. {SCHEDULE_MESSAGES[schedule.state]}")
-        return result("cannot_check", "Время окончания не указано — пересечение проверить нельзя")
+    if invalid:
+        return result("cannot_check", "У части сеансов некорректное время окончания — проверить их нельзя.")
 
     if unknown:
         return result("cannot_check", "Часть сеансов без точного времени — проверить их нельзя.")
 
     if not all(schedule.covers(first, last) for first, last in spans):
         return result("cannot_check", SCHEDULE_MESSAGES[schedule.state])
+
+    if estimated_end:
+        return result(
+            "cannot_check",
+            f"Время окончания не указано — проверка по оценке {assumed_duration} мин: "
+            "пересечений за это время нет, но полная проверка невозможна.",
+        )
     return result("no_conflict", "Сеанс не пересекается с парами по подтверждённому расписанию.")
 
 
@@ -220,4 +236,6 @@ def conflict_payload(event: Event, group_id: str | None, result: ConflictResult)
         "coverage_from": result.coverage_from,
         "coverage_to": result.coverage_to,
         "message": result.message,
+        "estimated_end": result.estimated_end,
+        "assumed_duration_minutes": result.assumed_duration_minutes,
     }

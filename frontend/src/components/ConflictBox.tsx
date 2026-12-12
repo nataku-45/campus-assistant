@@ -40,9 +40,11 @@ export function ConflictBox({
   const minutes = totalOverlapMinutes(conflict);
   const first = conflict.coverage_from ? parseDayKey(conflict.coverage_from) : null;
   const last = conflict.coverage_to ? parseDayKey(conflict.coverage_to) : null;
+  const estimateMinutes = conflict.assumed_duration_minutes ?? 120;
+  const estimateLabel = estimateMinutes === 120 ? "2 часа" : `${estimateMinutes} минут`;
 
   return (
-    <div className="conflict-box" data-state={conflict.state}>
+    <div className="conflict-box" data-state={conflict.state} data-estimated={conflict.estimated_end || undefined}>
       <div className="conflict-box-head">
         {conflict.state === "conflict" ? <AlertIcon size={16} /> : <InfoIcon size={16} />}
         {conflictHeadline(conflict)}
@@ -53,6 +55,11 @@ export function ConflictBox({
         ) : null}
       </div>
       <p>{conflict.message}</p>
+      {conflict.estimated_end ? (
+        <p className="conflict-estimate">
+          Время окончания не указано — проверка по оценке {estimateLabel}. Это ориентир, а не точное время из афиши.
+        </p>
+      ) : null}
       {conflict.state === "conflict" && conflict.overlaps.length > 0 ? (
         <div className="conflict-overlaps">
           {conflict.overlaps.map((overlap) => {

@@ -153,6 +153,8 @@ class OverlapOut(BaseModel):
     start_at: str
     end_at: str
     overlap_minutes: int
+    kind: str | None = None
+    gap_minutes: int | None = None
 
 
 class ConflictOut(BaseModel):
@@ -165,6 +167,8 @@ class ConflictOut(BaseModel):
     coverage_from: date | None = None
     coverage_to: date | None = None
     message: str
+    estimated_end: bool = False
+    assumed_duration_minutes: int | None = None
 
 
 class HealthOut(BaseModel):

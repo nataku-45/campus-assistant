@@ -21,6 +21,7 @@ export interface Recommendation {
   timing: PlannerSlot;
   reason: string;
   score: number;
+  estimated_end: boolean;
 }
 
 export interface PlannerResult {
@@ -34,4 +35,5 @@ export interface PlannerResult {
   message: string;
   recommendations: Recommendation[];
   excluded: { conflict: number; unverified: number };
+  estimated: number;
 }

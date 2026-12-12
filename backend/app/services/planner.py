@@ -14,6 +14,7 @@ from ..config import settings
 from ..integrations import planner_llm
 from ..models import CITY_FEED_KIND, Event, EventOccurrence, Source, StudentGroup
 from ..timeutil import day_bounds_msk, moscow_date, utcnow
+from .conflict import resolve_occurrence_interval
 from .schedule import Schedule, load_schedule
 
 Timing = Literal["window", "after_classes", "free_day", "before_classes"]
@@ -37,6 +38,7 @@ class Candidate:
     reason: str
     score: int
     interest_score: int
+    estimated_end: bool = False
 
 
 @dataclass
@@ -46,9 +48,19 @@ class Plan:
     recommendations: list[Candidate] = field(default_factory=list)
     conflicts: int = 0
     unverified: int = 0
+    estimated: int = 0
     has_query: bool = False
     has_candidates: bool = False
     partial_ai_scope: bool = False
+
+    @property
+    def estimate_note(self) -> str:
+        if not self.estimated:
+            return ""
+        return (
+            f" Для {self.estimated} событий время окончания не указано — "
+            f"проверка по оценке {settings.event_default_duration_minutes} мин."
+        )
 
     @property
     def message(self) -> str:
@@ -61,11 +73,13 @@ class Plan:
         if self.has_query and self.has_candidates:
             scope_note = " Часть афиши проверена только по словам." if self.partial_ai_scope else ""
             if not self.recommendations:
-                return "По этой теме нет подтверждённых совпадений среди событий без накладок. Попробуйте другую тему или неделю." + scope_note
-            return "Найдены события по вашей теме без пересечения с парами. Время на дорогу не учитывается." + scope_note
+                return "По этой теме нет подтверждённых совпадений среди событий без накладок. Попробуйте другую тему или неделю." + scope_note + self.estimate_note
+            return "Найдены события по вашей теме без пересечения с парами. Время на дорогу не учитывается." + scope_note + self.estimate_note
         if not self.recommendations:
+            if self.unverified:
+                return "Есть события без точного времени — их нельзя проверить по расписанию."
             return "На выбранные даты нет предстоящих мероприятий, для которых подтверждено отсутствие пересечений."
-        return "Рекомендации проверены по расписанию группы. Время на дорогу не учитывается."
+        return "Рекомендации проверены по расписанию группы. Время на дорогу не учитывается." + self.estimate_note
 
 
 def _load_occurrences(db: Session, start: datetime, end: datetime, now: datetime, scope: Scope) -> list[EventOccurrence]:
@@ -186,8 +200,8 @@ def recommend(
     intervals = [(lesson.start_at, lesson.end_at) for lesson in schedule.classes]
     by_event: dict[str, Candidate] = {}
     for occurrence in occurrences:
-        begins, ends = occurrence.start_at, occurrence.end_at
-        if occurrence.time_unknown or occurrence.all_day or begins is None or ends is None or not begins < ends <= end:
+        begins, ends, estimated = resolve_occurrence_interval(occurrence)
+        if begins is None or ends is None or not begins < ends <= end:
             plan.unverified += 1
             continue
         if any(begins < lesson_end and lesson_start < ends for lesson_start, lesson_end in intervals):
@@ -197,12 +211,13 @@ def recommend(
         event = occurrence.event
         category = (event.organization.category or "").casefold() if event.organization else ""
         bonus = (25 if category in preferred_categories else 0) + (35 if timing == placement else 0)
-        item = Candidate(occurrence, placement, reason, score + bonus, 0)
+        item = Candidate(occurrence, placement, reason, score + bonus, 0, estimated)
         previous = by_event.get(occurrence.event_id)
         if previous is None or _rank_key(item) < _rank_key(previous):
             by_event[occurrence.event_id] = item
 
     ordered = sorted(by_event.values(), key=_rank_key)
+    plan.estimated = sum(1 for item in by_event.values() if item.estimated_end)
     plan.has_candidates = bool(ordered)
     if plan.has_query:
         for item in ordered:

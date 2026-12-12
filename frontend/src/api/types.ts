@@ -123,6 +123,7 @@ export interface Overlap {
   overlap_minutes: number;
   kind?: "overlap" | "ongoing" | "tight";
   gap_minutes?: number | null;
+  estimated?: boolean;
 }
 
 export interface Conflict {
@@ -135,6 +136,9 @@ export interface Conflict {
   coverage_from?: string | null;
   coverage_to?: string | null;
   message: string;
+  /** Окончание события не указано; проверка выполнена по оценке длительности. */
+  estimated_end?: boolean;
+  assumed_duration_minutes?: number | null;
 }
 
 /* ----------------------------- Редакторская часть ------------------------ */

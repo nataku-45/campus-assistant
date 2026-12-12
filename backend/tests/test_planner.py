@@ -66,7 +66,7 @@ def test_conflicts_half_open_and_unknown_times(client, db, group):
     free = make_event(db, title="Свободный день", start=at(TUESDAY, 13), end=at(TUESDAY, 14))
     before = make_event(db, title="До пар", start=at(MONDAY, 8, 30), end=at(MONDAY, 9))
     make_event(db, title="Накладка", start=at(MONDAY, 10, 30) - timedelta(seconds=1), end=at(MONDAY, 11))
-    make_event(db, title="Нет окончания", start=at(MONDAY, 14))
+    no_end = make_event(db, title="Нет окончания", start=at(MONDAY, 14))
     make_event(db, title="Нет времени", start=at(MONDAY, 0), end=at(MONDAY, 23, 59), time_unknown=True)
     make_event(db, title="Прошедшее", start=at(MONDAY, 7), end=at(MONDAY, 8))
     make_event(db, title="Учебный пример", start=at(MONDAY, 14), end=at(MONDAY, 15), is_demo=True)
@@ -77,10 +77,13 @@ def test_conflicts_half_open_and_unknown_times(client, db, group):
     assert plan["schedule_state"] == "ready"
     assert plan["from"] == MONDAY.isoformat() and plan["to"] == TUESDAY.isoformat()
     assert plan["ai_state"] == "not_requested"
-    assert plan["excluded"] == {"conflict": 1, "unverified": 2}
+    assert plan["excluded"] == {"conflict": 1, "unverified": 1}
     assert [(item["event"]["id"], item["timing"]) for item in plan["recommendations"]] == [
-        (window.id, "window"), (after.id, "after_classes"), (free.id, "free_day"), (before.id, "before_classes"),
+        (window.id, "window"), (after.id, "after_classes"), (no_end.id, "after_classes"),
+        (free.id, "free_day"), (before.id, "before_classes"),
     ]
+    assert plan["estimated"] == 1
+    assert next(item for item in plan["recommendations"] if item["event"]["id"] == no_end.id)["estimated_end"] is True
     assert plan["recommendations"][0]["occurrence"]["start_at"] == "2026-11-16T10:30:00+03:00"
 
 

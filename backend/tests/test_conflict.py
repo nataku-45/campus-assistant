@@ -208,15 +208,19 @@ def test_open_ended_lesson_crossing_start_is_ongoing_conflict(db):
     assert result.overlaps[0].kind == "ongoing"
 
 
-def test_open_ended_possible_conflict_for_later_lesson_same_day(db):
+def test_open_ended_later_lesson_is_estimated_conflict(db):
     group = make_group(db)
     make_classes(db, group, [("Физика", DAY, 19, 30, 21, 0)])
     event = make_event(db, start=at(DAY, 18, 30), end=None)
 
     result = compute_conflict(db, group.id, event)
 
-    assert result.state == "cannot_check"
-    assert "Физика" in result.message
+    assert result.state == "conflict"
+    assert result.estimated_end is True
+    [overlap] = result.overlaps
+    assert overlap.subject == "Физика"
+    assert overlap.overlap_minutes == 60
+    assert "по оценке" in result.message
 
 
 def test_open_ended_does_not_use_next_day_lessons_in_diagnostics(db):
@@ -245,3 +249,55 @@ def test_known_conflict_wins_over_open_ended_part(db):
     assert result.state == "conflict"
     assert result.overlaps[0].subject == "Математика"
 
+
+def test_estimated_without_overlap_stays_cannot_check(db):
+    group = make_group(db)
+    make_classes(db, group, [("Линейная алгебра", DAY, 9, 0, 10, 30)])
+    event = make_event(db, start=at(DAY, 18, 30), end=None)
+
+    result = compute_conflict(db, group.id, event)
+
+    assert result.state == "cannot_check"
+    assert result.estimated_end is True
+    assert result.assumed_duration_minutes == 120
+    assert "по оценке" in result.message
+
+
+def test_estimate_duration_override_changes_verdict(db):
+    group = make_group(db)
+    make_classes(db, group, [("Физика", DAY, 20, 0, 21, 0)])
+    event = make_event(db, start=at(DAY, 18, 30), end=None)
+
+    short = compute_conflict(db, group.id, event, assume_duration_minutes=90)
+    long = compute_conflict(db, group.id, event, assume_duration_minutes=120)
+
+    assert short.state == "cannot_check"
+    assert short.estimated_end is True
+    assert long.state == "conflict"
+    assert long.estimated_end is True
+    assert long.overlaps[0].overlap_minutes == 30
+
+
+def test_all_day_is_not_estimated(db):
+    group = make_group(db)
+    make_classes(db, group, [("История", DAY, 10, 40, 12, 10)])
+    event = make_event(db, start=at(DAY, 0), end=None)
+    event.occurrences[0].all_day = True
+    db.commit()
+
+    result = compute_conflict(db, group.id, event)
+
+    assert result.state == "cannot_check"
+    assert result.estimated_end is False
+
+
+def test_invalid_end_is_not_estimated(db):
+    group = make_group(db)
+    make_classes(db, group, [("История", DAY, 10, 40, 12, 10)])
+    event = make_event(db, start=at(DAY, 18, 30), end=at(DAY, 18, 0))
+
+    result = compute_conflict(db, group.id, event)
+
+    assert result.state == "cannot_check"
+    assert result.estimated_end is False
+    assert "некорректн" in result.message.lower()

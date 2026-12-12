@@ -21,15 +21,17 @@ def test_event_without_end_stays_in_its_own_week(client, db):
     assert later == []
 
 
-def test_event_without_end_cannot_check_with_clear_message(db):
-    group = make_group(db)
+def test_event_without_end_uses_estimated_duration(db):
+    group = make_group(db, coverage=(DAY, DAY + timedelta(days=1)))
     make_classes(db, group, [("Английский язык", DAY, 18, 20, 19, 50)])
     event = make_event(db, start=at(DAY, 18, 30), end=None)
 
     result = compute_conflict(db, group.id, event)
 
-    assert result.state == "cannot_check"
-    assert "окончания" in result.message
+    assert result.state == "conflict"
+    assert result.estimated_end is True
+    assert result.overlaps[0].kind == "ongoing"
+    assert "ещё идёт" in result.message
 
 
 def test_admin_events_search_works(client, editor, db):

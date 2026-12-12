@@ -160,6 +160,7 @@ export function PlannerChat({ calendarDay, defaultScope }: { calendarDay: Day; d
         <ul className="planner-results">{result.recommendations.map((entry) => <li className="planner-card" key={`${entry.event.id}-${entry.occurrence.start_at}`}>
           <button className="planner-card-title" onClick={() => { dialog.current?.close(); setEvent(entry); }}>{entry.event.title}</button>
           <p>{occurrenceWhenLabel(entry.occurrence)} · {entry.event.scope === "city" ? "Москва" : "Мосполитех"}</p>
+          {entry.estimated_end ? <p className="dim small">Время окончания не указано — проверка по оценке длительности.</p> : null}
           {entry.event.location && <p>{entry.event.location}</p>}
           <p className="planner-reason">{entry.reason}</p>
         </li>)}</ul>

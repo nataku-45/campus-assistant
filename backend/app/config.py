@@ -29,6 +29,9 @@ class Settings(BaseSettings):
     # --- публичное поведение ----------------------------------------------
     public_timezone: str = "Europe/Moscow"
     demo_data_enabled: bool = False
+    # Если у события нет времени окончания, проверка конфликтов считает его
+    # длительность по этой оценке. В API и интерфейсе оценка помечается явно.
+    event_default_duration_minutes: int = 120
     # Справочники вуза (группы, расписание, объединения) при старте.
     # В тестах выключается, чтобы не ходить в сеть.
     bootstrap_reference_data: bool = True
