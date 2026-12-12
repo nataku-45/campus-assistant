@@ -119,3 +119,15 @@ docker compose logs --tail=50 app
   `backend/` по cron в одном процессе. Проверка без записи: `--dry-run`.
   Статусы источников видны как задания `agenda:*` в журнале импорта.
 - `PUBLIC API` не кешируется; при росте нагрузки добавьте кеш на `/api/events`.
+
+## Перезапуск после перезагрузки VPS
+
+Caddy живёт в отдельном контейнере `hostkey-happ-caddy-1` вне compose проекта.
+Чтобы сайт поднимался автоматически после ребута, у контейнера должна быть политика перезапуска:
+
+```bash
+docker update --restart unless-stopped hostkey-happ-caddy-1
+docker inspect -f '{{.HostConfig.RestartPolicy.Name}}' hostkey-happ-caddy-1
+```
+
+Без этого после перезагрузки сервера порты 80/443 остаются закрытыми, хотя приложение и база работают.
