@@ -202,12 +202,12 @@ export default function BuildingsPage() {
       ? floorsFor(buildingByKey.get(plan.building)!).flatMap((level) => roomsForFloor(level.key))
         .find((candidate) => candidate.type === "buildingEntrance" && graph.roomPoint(candidate))
       : undefined;
+    // Only an explicit start should persist when the next destination is in another building.
     const start = from ?? entrance;
     if (!start) {
       open("route");
       return;
     }
-    setFrom(start);
     const result = graph.route(start, room);
     if (!result.length) {
       setSteps([]);
@@ -260,7 +260,18 @@ export default function BuildingsPage() {
   </section>;
   const routeCard = view === "map" && steps.length > 0 && !activeRoom && <section className="cn-route-steps" aria-label="Шаги маршрута">
     <header><h2>Шаги маршрута</h2><button className="btn btn-ghost cn-icon-button" aria-label="Убрать маршрут" onClick={() => setSteps([])}><CloseIcon size={18} /></button></header>
-    <div>{steps.map((step, index) => <button className="chip" key={index} aria-pressed={current.key === step.plan} onClick={() => routeSelect(planByKey.get(step.plan)!)}>{index + 1}. {planTitle(planByKey.get(step.plan)!)}</button>)}</div>
+    <ol>{steps.map((step, index) => {
+      const level = planByKey.get(step.plan)!;
+      return <li key={index}>
+        <button type="button" aria-pressed={current.key === step.plan} onClick={() => {
+          routeSelect(level);
+          if (compact) root.current?.querySelector(".cn-map")?.scrollIntoView({ block: "start" });
+        }}>
+          <strong>{index + 1}. {planTitle(level)}</strong>
+          {step.instructions.map((text) => <span key={text}>{text}</span>)}
+        </button>
+      </li>;
+    })}</ol>
   </section>;
 
   return <div className="cn" ref={root} data-view={view}>

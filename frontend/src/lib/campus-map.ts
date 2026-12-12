@@ -1,4 +1,4 @@
-import catalog from "./campus-map-catalog.json";
+import catalog from "./campus-map-catalog.json" with { type: "json" };
 
 export type Campus = (typeof catalog.locations)[number];
 export type Building = (typeof catalog.buildings)[number];
@@ -8,7 +8,7 @@ export type Waypoint = { id: string; plan: string; x: number; y: number };
 type Edge = [string, number];
 type GraphRows = [string, [string, number, number, Edge[]][]][];
 type Bridge = [string, string, number, number, string];
-export type RouteStep = { plan: string; points: Waypoint[] };
+export type RouteStep = { plan: string; points: Waypoint[]; instructions: string[] };
 
 export const { locations, buildings, plans } = catalog;
 export const rooms: Room[] = catalog.rooms.map(([key, plan, title, subtitle, type]) => ({ key, plan, title, subtitle, type }));
@@ -87,6 +87,7 @@ const territoryNodes: Record<string, string> = {
 
 function createGraph(rows: GraphRows, bridges: Bridge[]) {
   const points = new Map<string, Waypoint>();
+  const transitions = new Map<string, string>();
   const aliases = new Map<string, string[]>();
   const edges = new Map<string, Edge[]>();
   const addEdge = (from: string, to: string, weight: number) => {
@@ -109,14 +110,40 @@ function createGraph(rows: GraphRows, bridges: Bridge[]) {
       for (const [neighbor, distance] of neighbors) addEdge(nodeId(plan, id), nodeId(plan, neighbor), distance);
     }
   }
-  for (const [a, b, ab, ba] of bridges) {
+  for (const [a, b, ab, ba, kind] of bridges) {
     const first = aliases.get(territoryNodes[a] ?? a);
     const second = aliases.get(territoryNodes[b] ?? b);
     if (first?.length !== 1 || second?.length !== 1) continue;
     addEdge(first[0], second[0], ab);
     addEdge(second[0], first[0], ba);
+    transitions.set(`${first[0]}>${second[0]}`, kind);
+    transitions.set(`${second[0]}>${first[0]}`, kind);
   }
   const roomPoint = (room: Room) => points.get(nodeId(room.plan, territoryNodes[room.key] ?? room.key));
+
+  function transitionText(step: RouteStep, entry: Waypoint) {
+    const exit = step.points.at(-1)!;
+    const kind = transitions.get(`${nodeId(exit.plan, exit.id)}>${nodeId(entry.plan, entry.id)}`);
+    const source = planByKey.get(exit.plan)!;
+    const target = planByKey.get(entry.plan)!;
+    const destination = planTitle(target);
+    if (kind === "enter-to-building") {
+      return buildingByKey.get(target.building)?.territory
+        ? "Выйдите из корпуса на территорию кампуса."
+        : `Войдите в здание. Следующий план — ${destination}.`;
+    }
+    if (kind === "crossing") return `Пройдите по переходу. Следующий план — ${destination}.`;
+    const delta = Number(target.floor) - Number(source.floor);
+    if ((kind === "stairs" || kind === "lifts") && source.building === target.building && delta) {
+      const landmark = roomByKey.get(exit.id);
+      const expected = kind === "stairs" ? "stair" : "lift";
+      const name = landmark?.type === expected && landmark.plan === source.key ? landmark.title
+        : kind === "stairs" ? "Лестница" : "Лифт";
+      const approach = step.points.length > 1 ? `Идите по линии до отметки «${name}».` : `${name}.`;
+      return `${approach} ${delta > 0 ? "Поднимитесь" : "Спуститесь"} на ${target.floor}-й этаж.`;
+    }
+    return `Следующий план — ${destination}.`;
+  }
 
   function route(from: Room, to: Room): RouteStep[] {
     const start = roomPoint(from);
@@ -141,7 +168,19 @@ function createGraph(rows: GraphRows, bridges: Bridge[]) {
         for (const point of path.reverse()) {
           const tail = steps.at(-1);
           if (tail?.plan === point.plan) tail.points.push(point);
-          else steps.push({ plan: point.plan, points: [point] });
+          else {
+            if (tail) tail.instructions.push(transitionText(tail, point));
+            steps.push({ plan: point.plan, points: [point], instructions: [] });
+          }
+        }
+        if (startId === finishId) {
+          steps[0].instructions.push(`Начало и конец пути совпадают — ${from.title}.`);
+        } else {
+          steps[0].instructions.unshift(`Начните от точки «${from.title}».`);
+          const last = steps.at(-1)!;
+          last.instructions.push(last.points.length > 1
+            ? `Пройдите по линии до «${to.title}».`
+            : `Конечная точка — ${to.title}.`);
         }
         return steps;
       }
@@ -162,7 +201,7 @@ function createGraph(rows: GraphRows, bridges: Bridge[]) {
 export type RouteGraph = ReturnType<typeof createGraph>;
 let graphPromise: Promise<RouteGraph> | undefined;
 export function loadGraph() {
-  return graphPromise ??= import("./campus-map-graph.json").then(({ default: payload }) => {
+  return graphPromise ??= import("./campus-map-graph.json", { with: { type: "json" } }).then(({ default: payload }) => {
     const rows = payload.filter(([key]) => key !== "links") as unknown as GraphRows;
     const bridges = payload.find(([key]) => key === "links")![1] as unknown as Bridge[];
     return createGraph(rows, bridges);

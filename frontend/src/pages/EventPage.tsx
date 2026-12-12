@@ -1,3 +1,4 @@
+import { eventText } from "../lib/eventText";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api } from "../api/client";
 import { CertificateBadge, ConflictBadge, DemoBadge, EventStatusPill } from "../components/Badges";
@@ -105,7 +106,7 @@ export function EventPage() {
       </section>
       <section className="event-section event-detail-description">
         <h2>О мероприятии</h2>
-        <p className="event-text">{event.description ?? event.summary ?? "Описание не опубликовано."}</p>
+        <p className="event-text">{eventText(event.description || event.summary || "Описание не опубликовано.")}</p>
       </section>
       <section className="event-section event-detail-certificate">
         <h2>Служебный пропуск</h2>

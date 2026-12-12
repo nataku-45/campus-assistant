@@ -56,6 +56,22 @@ export function makeTimeline(classes: ClassSession[], events: Event[]): Timeline
   return entries.sort((a, b) => a.start - b.start || (a.kind === b.kind ? a.key.localeCompare(b.key) : a.kind === "class" ? -1 : 1));
 }
 
+/** Timeline is sorted by start. Show one current or upcoming session per event. */
+export function upcomingSessions(timeline: TimelineEntry[], weekStart: number, now: number) {
+  const seen = new Set<string>();
+  const result: Extract<TimelineEntry, {kind: "event"}>[] = [];
+  for (const entry of timeline) {
+    if (entry.kind !== "event" || entry.item.status !== "published" || seen.has(entry.item.id)) continue;
+    if (entry.start >= weekStart + 7 * DAY) break;
+    const cutoff = Math.max(weekStart, now);
+    if (entry.end === null ? entry.start < cutoff : entry.end <= cutoff) continue;
+    seen.add(entry.item.id);
+    result.push(entry);
+    if (result.length === 4) break;
+  }
+  return result;
+}
+
 export function entriesForDay(entries: TimelineEntry[], dayStart: number): TimelineEntry[] {
   return entries.filter(({ start, end }) => start < dayStart + DAY && (end === null ? start >= dayStart : end > dayStart));
 }

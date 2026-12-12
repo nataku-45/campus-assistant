@@ -219,7 +219,7 @@
 .cn-floors { grid-area: floors; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 7px 12px; border-bottom: 1px solid var(--border); background: var(--glass-panel); }
 .cn-floors span { margin-right: 4px; color: var(--text-muted); font-size: var(--cn-secondary-text); }
 .cn-floors .chip { min-width: 44px; min-height: 44px; padding: 3px 8px; }
-.cn-map-footer { grid-area: footer; padding: 7px 10px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: var(--cn-secondary-text); }
+.cn-map-footer { grid-area: footer; padding: 7px 10px; border-top: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-muted); font-size: var(--cn-secondary-text); }
 .cn-map-touch { display: none; }
 @media (pointer: coarse) {
   .cn-map-touch { display: inline; }
@@ -233,8 +233,19 @@
 .cn-room-sheet p { color: var(--text-muted); font-size: var(--cn-secondary-text); }
 .cn-room-sheet p[role=status] { margin-top: 5px; }
 .cn-icon-button { flex: none; width: 44px; min-height: 44px; padding: 2px; }
-.cn-room-actions, .cn-route-steps > div { display: flex; flex-wrap: wrap; gap: 5px; }
-.cn-room-actions :is(.chip, .btn), .cn-route-steps .chip { gap: 6px; min-height: 44px; padding: 5px 11px; }
+.cn-room-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.cn-room-actions :is(.chip, .btn) { gap: 6px; min-height: 44px; padding: 5px 11px; }
+.cn-route-steps ol { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cn-route-steps li button {
+  display: grid; gap: 3px; width: 100%; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius-card);
+  color: var(--text); background: var(--panel-2); cursor: pointer;
+  font: inherit; font-size: var(--cn-secondary-text); text-align: left;
+  line-height: 1.45; overflow-wrap: anywhere;
+}
+.cn-route-steps li button:hover { border-color: var(--accent-line); }
+.cn-route-steps li button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); }
+.cn-route-steps li strong { font-size: var(--cn-control-text); }
 .cn-room-actions { position: relative; }
 .cn-room-more { position: static; z-index: 1; }
 .cn-room-more summary { min-width: 44px; padding: 0; font-size: 1.3rem; }

@@ -14,7 +14,7 @@ from ..config import settings
 from ..integrations import planner_llm
 from ..models import CITY_FEED_KIND, Event, EventOccurrence, Source, StudentGroup
 from ..timeutil import day_bounds_msk, moscow_date, utcnow
-from .conflict import resolve_occurrence_interval
+from .conflict import TRANSFER_MINUTES, resolve_occurrence_interval
 from .schedule import Schedule, load_schedule
 
 Timing = Literal["window", "after_classes", "free_day", "before_classes"]
@@ -121,13 +121,15 @@ def _classify(start: datetime, end: datetime, intervals: list[tuple[datetime, da
     _, last_day = day_bounds_msk(moscow_date(end - timedelta(microseconds=1)))
     before = [stop for begin, stop in intervals if begin < last_day and first_day < stop <= start]
     after = [begin for begin, stop in intervals if stop > first_day and end <= begin < last_day]
-    if before and after:
-        lead = (start - max(before)) // timedelta(minutes=1)
-        spare = (min(after) - end) // timedelta(minutes=1)
-        return "window", 36 + min(lead, spare, 15) // 3, "Мероприятие помещается в окно между парами."
     if before:
         wait = (start - max(before)) // timedelta(minutes=1)
-        return "after_classes", 36 - min(wait, 240) // 10, "Начинается после последней пары."
+        warning = ""
+        if wait < TRANSFER_MINUTES:
+            warning = f" На переход после пары — {wait} мин. Можно не успеть."
+        if after:
+            spare = (min(after) - end) // timedelta(minutes=1)
+            return "window", 36 + min(wait, spare, 15) // 3, "Мероприятие помещается в окно между парами." + warning
+        return "after_classes", 36 - min(wait, 240) // 10, "Начинается после последней пары." + warning
     if after:
         return "before_classes", 10, "Заканчивается до первой пары."
     return "free_day", 20, "В расписании нет пар на даты проведения."

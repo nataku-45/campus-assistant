@@ -1,3 +1,4 @@
+import { eventText } from "../lib/eventText";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
@@ -173,7 +174,7 @@ export function EventDrawer({ eventId, occurrenceId, onClose, onNavigate = onClo
               {event.summary || event.description ? (
                 <section>
                   <h3 className="drawer-section-title">Описание</h3>
-                  <p className="event-text">{event.description ?? event.summary}</p>
+                  <p className="event-text">{eventText(event.description || event.summary || "")}</p>
                 </section>
               ) : null}
 

@@ -216,7 +216,7 @@ body::before {
   .calendar-hero { min-height: 0; padding: 15px; }
   :root[data-winter] .calendar-hero::after { width: 36%; opacity: .44; }
   .calendar-hero-copy { width: 100%; }
-  .calendar-hero p, .calendar-hero .calendar-city-link { display: none; }
+  .calendar-hero-copy > p, .calendar-hero .calendar-city-link { display: none; }
   .calendar-jump { width: 100%; }
 }
 @media (forced-colors: active) {

@@ -1,12 +1,40 @@
 """Regression coverage for the calendar's unscoped weekly and undated API calls."""
 from datetime import date
 
-from app.models import CITY_FEED_KIND
+from app.config import settings
+from app.models import CITY_FEED_KIND, Organization
 
-from .conftest import at, make_event
+from .conftest import at, make_event, make_group
 
 
 WEEK = {"from": "2026-11-16", "to": "2026-11-22"}
+
+
+def test_public_views_agree_when_demo_mode_changes(client, db, monkeypatch):
+    demo = make_event(db, start=at(date(2026, 11, 16), 15), is_demo=True)
+    demo.organization = Organization(name="Клуб", description="Тестовый клуб", category="Спорт")
+    db.commit()
+    org_id = demo.organization.id
+    for enabled in (False, True):
+        monkeypatch.setattr(settings, "demo_data_enabled", enabled)
+        expected = [demo.id] if enabled else []
+        assert [e["id"] for e in client.get("/api/events", params=WEEK).json()] == expected
+        assert [e["id"] for e in client.get("/api/events/page", params=WEEK).json()["items"]] == expected
+        assert client.get("/api/organizations").json()[0]["events_count"] == len(expected)
+        org = client.get(f"/api/organizations/{org_id}").json()
+        assert [e["id"] for e in org["events"]] == expected
+        code = 200 if enabled else 404
+        assert client.get(f"/api/events/{demo.id}").status_code == code
+        assert client.get(f"/api/events/{demo.id}/calendar.ics").status_code == code
+        assert client.get("/api/conflicts", params={"eventId": demo.id}).status_code == code
+
+
+def test_calendar_and_schedule_reject_dates_outside_representable_bounds(client, db):
+    group = make_group(db)
+    for params in ({"from": "0001-01-01", "to": "0001-01-01"},
+                   {"from": "9999-12-31", "to": "9999-12-31"}, {"from": "9999-12-30"}):
+        for path in ("/api/events", "/api/events/page", f"/api/groups/{group.id}/schedule"):
+            assert client.get(path, params=params).status_code == 422
 
 
 def test_calendar_week_includes_city_and_campus_at_moscow_boundaries(client, db):

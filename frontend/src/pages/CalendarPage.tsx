@@ -17,7 +17,7 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import {
   entriesForDay, findCalendarOverlaps, makeTimeline, minimumGridDayWidth,
-  minuteFromDay, moscowMidnight, packTimeline,
+  minuteFromDay, moscowMidnight, packTimeline, upcomingSessions,
 } from "../lib/calendar";
 import type { CalendarEventScope, CalendarOverlap, TimelineEntry } from "../lib/calendar";
 import {
@@ -25,7 +25,7 @@ import {
   formatWeekSubtitle, formatWeekTitle, formatWeekdayShort, isToday, mondayOf, pluralMinutes, weekDays,
 } from "../lib/date";
 import type { Day } from "../lib/date";
-import { eventWhenLabel } from "../lib/event";
+import { eventWhenLabel, occurrenceWhenLabel } from "../lib/event";
 
 type View = "day" | "week";
 type Filter = "both" | "class" | "event";
@@ -163,8 +163,7 @@ export function CalendarPage() {
   const exactCount = visibleOverlaps.filter((item) => item.kind === "interval").length;
   const startCount = visibleOverlaps.length - exactCount;
   const affected = new Set(overlaps.map((item) => item.occurrenceId)).size;
-  const upcoming = useMemo(() => (events ?? []).slice().sort((left, right) =>
-    (Date.parse(left.occurrences[0]?.start_at ?? "") || 0) - (Date.parse(right.occurrences[0]?.start_at ?? "") || 0)).slice(0, 4), [events]);
+  const upcoming = upcomingSessions(timeline, moscowMidnight(from), Date.now());
 
   return (
     <div className="campus-calendar">
@@ -287,18 +286,18 @@ export function CalendarPage() {
           </div>
           {schedule?.synced_at && <p className="calendar-summary-synced">Расписание сверено: {formatDateTime(schedule.synced_at)}</p>}
         </section>
-        <section className="side-events" aria-labelledby="side-events-heading">
-          <div className="side-events-head"><h2 id="side-events-heading">Ближайшие события</h2><Link to="/catalog?scope=campus">Все</Link></div>
-          {upcoming.length ? <ul>{upcoming.map((event) => (
+        {filter !== "class" && <section className="side-events" aria-labelledby="side-events-heading">
+          <div className="side-events-head"><h2 id="side-events-heading">Ближайшие события</h2><Link to={`/catalog?scope=${eventScope}`}>Все</Link></div>
+          {upcoming.length ? <ul>{upcoming.map(({item: event, occurrence}) => (
             <li key={event.id}>
-              <button type="button" onClick={() => openEvent(event.id, event.occurrences[0]?.id)}>
-                <span className="side-event-date">{formatDayMonth((event.occurrences[0]?.start_at ? dayFromIso(event.occurrences[0].start_at) : null) ?? selected.day)}</span>
+              <button type="button" onClick={() => openEvent(event.id, occurrence.id)}>
+                <span className="side-event-date">{formatDayMonth((occurrence.start_at ? dayFromIso(occurrence.start_at) : null) ?? selected.day)}</span>
                 <span className="side-event-title">{event.title}</span>
-                <span className="side-event-meta">{eventWhenLabel(event)}</span>
+                <span className="side-event-meta">{occurrenceWhenLabel(occurrence)}</span>
               </button>
             </li>
-          ))}</ul> : <p className="side-events-empty">На этой неделе событий пока нет.</p>}
-        </section>
+          ))}</ul> : <p className="side-events-empty">{events ? "На выбранной неделе нет предстоящих событий." : eventsState.error ? "События недоступны." : "Загружаем события…"}</p>}
+        </section>}
       </aside>
       </div>
 

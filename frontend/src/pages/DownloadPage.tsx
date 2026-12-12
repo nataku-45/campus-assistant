@@ -31,7 +31,7 @@ export function DownloadPage() {
           <h2>APK для Android</h2>
           <p>Отдельное приложение с тем же интерфейсом: календарь, афиша, сообщества и карта. Android 8.0 и новее.</p>
           <dl className="download-facts">
-            <div><dt>Версия</dt><dd>1.0.0</dd></div>
+            <div><dt>Версия</dt><dd>1.0.2</dd></div>
             <div><dt>Размер</dt><dd>~29 КБ</dd></div>
             <div><dt>Обновления</dt><dd>с сайта</dd></div>
           </dl>

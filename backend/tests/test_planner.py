@@ -8,6 +8,7 @@ import httpx
 import pytest
 from sqlalchemy import func, select
 
+from app.api import public
 from app.config import settings
 from app.integrations import mospolytech, planner_llm, timetable
 from app.models import CITY_FEED_KIND, ClassSession, EventOccurrence, Organization
@@ -85,6 +86,54 @@ def test_conflicts_half_open_and_unknown_times(client, db, group):
     assert plan["estimated"] == 1
     assert next(item for item in plan["recommendations"] if item["event"]["id"] == no_end.id)["estimated_end"] is True
     assert plan["recommendations"][0]["occurrence"]["start_at"] == "2026-11-16T10:30:00+03:00"
+
+
+def test_one_day_plan_matches_schedule_and_calendar_across_midnight(client, db, group, monkeypatch):
+    monkeypatch.setattr(public, "utcnow", lambda: NOW)
+    last_slot = make_event(db, start=at(MONDAY, 23), end=at(TUESDAY, 0))
+    overnight = make_event(db, start=at(MONDAY, 23, 30))
+    conflict = make_event(db, start=at(MONDAY, 9), end=at(MONDAY, 10))
+    make_event(db, start=at(TUESDAY, 0), end=at(TUESDAY, 1))
+    day = {"from": MONDAY.isoformat(), "to": MONDAY.isoformat()}
+    schedule = client.get(f"/api/groups/{group.id}/schedule", params=day).json()
+    calendar = client.get("/api/events", params=day).json()
+    plan = post(client, group, scope="all")
+    assert schedule["state"] == plan["schedule_state"] == "ready"
+    assert [row["start_at"] for row in schedule["classes"]] == [
+        "2026-11-16T09:00:00+03:00", "2026-11-16T12:20:00+03:00",
+    ]
+    assert {event["id"] for event in calendar} == {last_slot.id, overnight.id, conflict.id}
+    assert plan["excluded"] == {"conflict": 1, "unverified": 1}
+    assert [item["event"]["id"] for item in plan["recommendations"]] == [last_slot.id]
+
+
+def test_day_plan_uses_configured_duration_only_for_estimates(client, db, group, monkeypatch):
+    monkeypatch.setattr(settings, "event_default_duration_minutes", 75)
+    estimated = make_event(db, start=at(MONDAY, 15))
+    exact = make_event(db, start=at(MONDAY, 17), end=at(MONDAY, 18))
+    items = {item["event"]["id"]: item for item in post(client, group)["recommendations"]}
+    assert items[estimated.id]["estimated_end"] is True
+    assert items[estimated.id]["assumed_duration_minutes"] == 75
+    assert items[estimated.id]["occurrence"]["end_at"] is None
+    assert items[exact.id]["estimated_end"] is False
+    assert items[exact.id]["assumed_duration_minutes"] is None
+
+
+@pytest.mark.parametrize("gap", [0, 15, 19, 20])
+def test_short_transfer_warning_keeps_window_and_after_classes(client, db, group, gap):
+    for stop in (at(MONDAY, 10, 30), at(MONDAY, 13, 50)):
+        start = stop + timedelta(minutes=gap)
+        make_event(db, start=start, end=start + timedelta(minutes=45))
+
+    plan = post(client, group)
+    assert plan["excluded"]["conflict"] == 0
+    assert sorted(item["timing"] for item in plan["recommendations"]) == ["after_classes", "window"]
+    for item in plan["recommendations"]:
+        if gap < 20:
+            assert f"На переход после пары — {gap} мин." in item["reason"]
+            assert "Можно не успеть" in item["reason"]
+        else:
+            assert "На переход" not in item["reason"]
 
 
 def test_only_one_verified_occurrence_survives(client, db, group):

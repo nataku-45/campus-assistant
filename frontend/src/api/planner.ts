@@ -22,6 +22,7 @@ export interface Recommendation {
   reason: string;
   score: number;
   estimated_end: boolean;
+  assumed_duration_minutes?: number | null;
 }
 
 export interface PlannerResult {

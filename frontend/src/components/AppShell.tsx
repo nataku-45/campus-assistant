@@ -4,6 +4,7 @@ import { GroupSelect } from "./GroupSelect";
 import { LogoMark } from "./Logo";
 import { DownloadIcon } from "./PlatformIcons";
 import { SearchForm } from "./SearchForm";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import { todayInMoscow } from "../lib/date";
 import { BuildingIcon, CalendarIcon, ChevronRightIcon, HeartIcon, ListIcon, MapPinIcon, SettingsIcon, ShieldIcon } from "./icons";
 
@@ -21,6 +22,7 @@ const isSection = (pathname: string, route: string) => pathname === route || pat
 
 export function AppShell() {
   const { pathname } = useLocation();
+  const compactLabels = useMediaQuery("(max-width: 620px)");
   const [calendarDay, setCalendarDay] = useState(todayInMoscow);
   const scrollViewport = useRef<HTMLElement>(null);
   const moreMenu = useRef<HTMLDetailsElement>(null);
@@ -60,7 +62,7 @@ export function AppShell() {
               to={to}
               className={({ isActive }) => `rail-link${isActive ? " active" : ""}${to === "/settings" ? " is-utility-start" : ""}${overflow ? " rail-link-overflow" : ""}`}
               title={title}
-              aria-label={label}
+              aria-label={compactLabels && compact ? compact : label}
             >
               <span className="rail-icon"><Icon size={17} /></span>
               <span className="rail-label">{compact ? <><span className="rail-label-full">{label}</span><span className="rail-label-compact">{compact}</span></> : label}</span>

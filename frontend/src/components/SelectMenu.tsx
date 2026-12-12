@@ -75,7 +75,10 @@ export function SelectMenu({
   }
 
   return (
-    <div className={`select-menu${className ? ` ${className}` : ""}`} ref={root}>
+    <div className={`select-menu${className ? ` ${className}` : ""}`} ref={root}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}>
       <button
         id={id}
         ref={trigger}
@@ -84,20 +87,8 @@ export function SelectMenu({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={ariaLabel ?? selected?.label ?? placeholder}
-        onClick={(event) => event.preventDefault()}
-        onPointerDown={(event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          setOpen((previous) => !previous);
-        }}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            setOpen((previous) => !previous);
-            return;
-          }
-          onTriggerKey(event);
-        }}
+        onClick={() => setOpen((previous) => !previous)}
+        onKeyDown={onTriggerKey}
       >
         <span>{selected?.label ?? placeholder}</span>
         <ChevronDownIcon size={14} />
@@ -109,6 +100,7 @@ export function SelectMenu({
               key={option.value}
               type="button"
               role="option"
+              tabIndex={option.value === (selected ?? options[0])?.value ? 0 : -1}
               aria-selected={option.value === value}
               onClick={() => pick(option.value)}
             >

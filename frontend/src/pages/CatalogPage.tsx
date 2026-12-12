@@ -97,9 +97,12 @@ function CatalogResults({ scope, query, category, period, update, clear, childre
     key: string; items: Event[]; offset: number; total: number; loading: boolean; error: string;
   } | null>(null);
   const controller = useRef<AbortController | null>(null);
-  useEffect(() => () => {
-    controller.current?.abort();
-    controller.current = null;
+  useEffect(() => {
+    setPaging(null);
+    return () => {
+      controller.current?.abort();
+      controller.current = null;
+    };
   }, [requestKey]);
 
   const first = results.data?.key === requestKey ? results.data.page : null;

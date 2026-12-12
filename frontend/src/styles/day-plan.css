@@ -1,0 +1,23 @@
+.day-plan-controls { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:16px 0; font-size:14px }
+.day-plan-controls .planner-field { flex:1 1 152px }
+:root[data-theme="light"] .day-plan-controls input { color-scheme:light; background:var(--panel); color:var(--text); border-color:var(--border-strong) }
+.day-plan-controls .group-select { max-width:100% }
+.day-plan { font-size:14px; line-height:1.45; overflow-wrap:anywhere }
+.day-plan ol { list-style:none; margin:0; padding:0 }
+.day-plan ol li { border-left:2px solid var(--accent-line); padding-left:12px }
+.day-plan h3 { margin:20px 0 8px; font-size:17px }
+.day-plan .day-plan-meta { color:var(--text-muted); margin:12px 0; font-size:13px }
+.day-plan-row { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:start; gap:10px; padding:10px 0 }
+.day-plan-time { font-variant-numeric:tabular-nums; font-weight:700; font-size:13px; white-space:nowrap }
+.day-plan small { display:block; font-size:12px; color:var(--text-muted); font-weight:500; margin:3px 0 }
+.day-plan small.day-plan-tight { font-weight:750; color:var(--text); background:var(--accent-soft); padding:5px 8px; border-radius:6px }
+.day-plan-title { padding:0; background:none; border:none; font:inherit; font-weight:750; color:var(--accent-hover); text-align:left; cursor:pointer; overflow-wrap:anywhere }
+.day-plan-title:hover { text-decoration:underline }
+.day-plan-choice { padding:4px 0 10px; border-top:1px solid var(--border) }
+.day-plan-row .btn { padding:6px 10px; font-size:13px; min-height:40px }
+@media(max-width:500px) {
+  .day-plan-row { grid-template-columns:minmax(0,1fr) auto; gap:4px 8px }
+  .day-plan-time { grid-column:1 / -1 }
+  .day-plan-time small { display:inline; margin-left:8px }
+  .planner-tabs button { font-size:13px; padding:9px 3px }
+}

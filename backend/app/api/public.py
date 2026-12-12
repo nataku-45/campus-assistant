@@ -39,6 +39,13 @@ router = APIRouter(prefix="/api", tags=["public"])
 VISIBLE_STATUSES = ("published", "postponed", "cancelled")
 
 
+def visible_event():
+    visibility = Event.status.in_(VISIBLE_STATUSES)
+    if not settings.demo_data_enabled:
+        visibility = and_(visibility, Event.is_demo.is_(False))
+    return visibility
+
+
 def resolve_range(from_raw: str | None, to_raw: str | None) -> tuple[datetime, datetime]:
     """Диапазон по умолчанию — текущая неделя (пн–вс) по Москве."""
     today = datetime.now(PUBLIC_TZ).date()
@@ -48,11 +55,15 @@ def resolve_range(from_raw: str | None, to_raw: str | None) -> tuple[datetime, d
         end_day = date.fromisoformat(to_raw) if to_raw else start_day + timedelta(days=6)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail="Даты должны быть в формате YYYY-MM-DD") from exc
+    except OverflowError as exc:
+        raise HTTPException(status_code=422, detail="Дата окончания вне допустимого диапазона") from exc
     if end_day < start_day:
         raise HTTPException(status_code=422, detail="Дата окончания раньше даты начала")
-    start_dt, _ = day_bounds_msk(start_day)
+    if start_day == date.min:
+        raise HTTPException(status_code=422, detail="Дата начала вне допустимого диапазона")
     if end_day == date.max:
         raise HTTPException(status_code=422, detail="Дата окончания вне допустимого диапазона")
+    start_dt, _ = day_bounds_msk(start_day)
     _, end_dt = day_bounds_msk(end_day)
     return start_dt, end_dt
 
@@ -66,7 +77,7 @@ def load_event(db: Session, event_id: str) -> Event:
             selectinload(Event.source),
             selectinload(Event.certificate),
         )
-        .where(Event.id == event_id)
+        .where(Event.id == event_id, visible_event())
     )
     if event is None:
         raise HTTPException(status_code=404, detail="Мероприятие не найдено")
@@ -134,7 +145,7 @@ def group_schedule(
 
 
 def _event_query(db: Session, *, start_dt, end_dt, category, only_time_unknown):
-    statement = select(Event).where(Event.status.in_(VISIBLE_STATUSES))
+    statement = select(Event).where(visible_event())
     if only_time_unknown:
         statement = statement.where(
             Event.id.in_(
@@ -248,12 +259,10 @@ def events_page(
     catalog = (select(Event.id, Organization.category).select_from(Event)
                .outerjoin(Organization, Organization.id == Event.organization_id)
                .outerjoin(dated, dated.c.event_id == Event.id)
-               .where(Event.status.in_(VISIBLE_STATUSES), visible)
+               .where(visible_event(), visible)
                .order_by(dated.c.first.is_(None), dated.c.first, Event.title, Event.id))
     if scope is not None:
         catalog = catalog.where(is_city if scope == "city" else ~is_city)
-    if not settings.demo_data_enabled:
-        catalog = catalog.where(Event.is_demo.is_(False))
     if q and q.strip():
         # Unicode casefold works in both SQLite and PostgreSQL. Read only search
         # fields, then hydrate the requested page rather than every matching event.
@@ -282,8 +291,6 @@ def event_detail(
     _: None = Depends(public_limit(settings.rate_limit_per_minute)),
 ) -> EventOut:
     event = load_event(db, event_id)
-    if event.status not in VISIBLE_STATUSES:
-        raise HTTPException(status_code=404, detail="Мероприятие не найдено")
     return event_out(event)
 
 
@@ -315,8 +322,6 @@ def event_ics(
     _: None = Depends(public_limit(settings.rate_limit_per_minute)),
 ) -> Response:
     event = load_event(db, event_id)
-    if event.status not in VISIBLE_STATUSES:
-        raise HTTPException(status_code=404, detail="Мероприятие не найдено")
     occurrence = select_occurrence(event, occurrence_id)
     if occurrence is None:
         occurrence = next((o for o in event.occurrences if o.start_at and not o.time_unknown), None)
@@ -370,7 +375,7 @@ def organizations(
     counts = dict(
         db.execute(
             select(Event.organization_id, func.count(Event.id))
-            .where(Event.status.in_(VISIBLE_STATUSES))
+            .where(visible_event())
             .group_by(Event.organization_id)
         ).all()
     )
@@ -457,7 +462,7 @@ def organization_detail(
                 selectinload(Event.source),
                 selectinload(Event.certificate),
             )
-            .where(Event.organization_id == org.id, Event.status.in_(VISIBLE_STATUSES))
+            .where(Event.organization_id == org.id, visible_event())
             .order_by(Event.updated_at.desc())
             .limit(50)
         ).all()
@@ -486,8 +491,6 @@ def conflicts(
     _: None = Depends(public_limit(settings.rate_limit_per_minute)),
 ) -> ConflictOut:
     event = load_event(db, eventId)
-    if event.status not in VISIBLE_STATUSES:
-        raise HTTPException(status_code=404, detail="Мероприятие не найдено")
     result = compute_conflict(db, groupId, event, select_occurrence(event, occurrence_id))
     payload = conflict_payload(event, groupId, result)
     return ConflictOut(**payload)

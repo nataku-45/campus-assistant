@@ -1,3 +1,4 @@
+import { eventText } from "../lib/eventText";
 import { Link } from "react-router-dom";
 import type { Conflict, Event } from "../api/types";
 import { eventWhenLabel } from "../lib/event";
@@ -17,7 +18,7 @@ export function EventCard({ event, conflict }: { event: Event; conflict?: Confli
         <FavoriteButton eventId={event.id} />
       </div>
 
-      {event.summary ? <p className="event-card-summary">{event.summary}</p> : null}
+      {event.summary ? <p className="event-card-summary">{eventText(event.summary)}</p> : null}
 
       <div className="event-card-meta">
         <div className="event-card-meta-row">

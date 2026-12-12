@@ -32,6 +32,7 @@ import android.widget.Toast;
 public final class MainActivity extends Activity {
     private static final String HOST = "campus-151-247-219-34.sslip.io";
     private static final String START_URL = "https://" + HOST + "/calendar";
+    private static final String APK_URL = "https://" + HOST + "/downloads/vneuchebka-android.apk";
     private static final int PICK_FILE = 101;
 
     private WebView web;
@@ -97,7 +98,9 @@ public final class MainActivity extends Activity {
         heading.setText("Не удалось открыть Campus Assistant");
         heading.setTextSize(21);
         heading.setGravity(Gravity.CENTER);
-        heading.setAccessibilityHeading(true);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            heading.setAccessibilityHeading(true);
+        }
         errorPanel.addView(heading);
         TextView hint = new TextView(this);
         hint.setText("Проверьте подключение к интернету. Если с ним всё в порядке, сервис может быть временно недоступен.");
@@ -123,18 +126,26 @@ public final class MainActivity extends Activity {
                 && uri.getUserInfo() == null && (uri.getPort() == -1 || uri.getPort() == 443);
     }
 
+    private void openInBrowser(Uri uri) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE));
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, "Нет приложения для открытия ссылки", Toast.LENGTH_SHORT).show();
+        }
+    }
+
     private final class CampusClient extends WebViewClient {
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             if (!request.isForMainFrame()) return false;
             Uri uri = request.getUrl();
+            if (request.hasGesture() && APK_URL.equals(uri.toString())) {
+                openInBrowser(uri);
+                return true;
+            }
             if (isCampus(uri)) return false;
             if (request.hasGesture() && "https".equalsIgnoreCase(uri.getScheme()) && uri.getHost() != null) {
-                try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE));
-                } catch (ActivityNotFoundException e) {
-                    Toast.makeText(MainActivity.this, "Нет приложения для открытия ссылки", Toast.LENGTH_SHORT).show();
-                }
+                openInBrowser(uri);
             } else if (!request.hasGesture()) {
                 showError(loadingUrl);
             }
@@ -203,6 +214,10 @@ public final class MainActivity extends Activity {
 
     private void download(String url, String userAgent, String disposition, String mime, long size) {
         Uri uri = Uri.parse(url);
+        if (APK_URL.equals(url)) {
+            openInBrowser(uri);
+            return;
+        }
         if (!isCampus(uri) || uri.getPath() == null || !uri.getPath().matches("/api/events/[^/]+/calendar\\.ics")) return;
         String name = "campus-event-" + System.currentTimeMillis() + ".ics";
         try {

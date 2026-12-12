@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from urllib.parse import urlsplit
 
 from ..config import settings
+from ..services.conflict import TRANSFER_MINUTES
 
 router = APIRouter(prefix="/api/chat", tags=["chat"])
 
@@ -27,6 +28,7 @@ IP_DAILY_LIMIT = 25
 COOKIE = "ca_chat"
 COOKIE_MAX_AGE = 60 * 60 * 24 * 30
 Message = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1200)]
+MAX_REPLY_LENGTH = 4000
 
 _USAGE: dict[tuple[str, str, str], int] = defaultdict(int)
 
@@ -39,10 +41,19 @@ _SYSTEM = (
 )
 
 
-class ChatMessage(BaseModel):
+class UserMessage(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    role: Literal["user", "assistant"]
-    content: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1200)]
+    role: Literal["user"]
+    content: Message
+
+
+class AssistantMessage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    role: Literal["assistant"]
+    content: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=MAX_REPLY_LENGTH)]
+
+
+ChatMessage = Annotated[UserMessage | AssistantMessage, Field(discriminator="role")]
 
 
 class ChatIn(BaseModel):
@@ -73,6 +84,12 @@ def _seconds_to_midnight() -> int:
 
 def _fallback(message: str) -> str:
     text = message.casefold()
+    if "наклад" in text or "пересеч" in text or "пересек" in text or "конфликт" in text:
+        return (
+            "Выберите группу и откройте карточку события. Проверка покажет пересечения с парами "
+            f"и предупредит, если после пары осталось меньше {TRANSFER_MINUTES} минут на переход. "
+            f"Если время окончания события неизвестно, проверка использует оценку {settings.event_default_duration_minutes} мин."
+        )
     if re.search(r"\bпривет|здравств|добрый", text):
         return "Привет! Я подскажу, где в «Внеучебке» расписание, события, сообщества и карта корпусов. Спросите, например: «где посмотреть пары на завтра»."
     if "расписан" in text or "пар" in text or "групп" in text:
@@ -83,8 +100,6 @@ def _fallback(message: str) -> str:
         return "Карта — в разделе «Корпусы»: выберите корпус и этаж, найдите аудиторию или постройте маршрут. Карту можно двигать, а масштаб менять колесом или жестом."
     if "пропуск" in text or "справк" in text:
         return "Служебный пропуск отмечается в карточке события. Если организатор его не подтвердил, сервис не пишет «да» — сначала нужна проверка первоисточника."
-    if "наклад" in text or "пересечен" in text:
-        return "Накладки проверяются по подтверждённому расписанию: событие не должно пересекаться с парой и должно оставаться время на переход. Если пара заканчивается меньше чем за 20 минут до события, сервис предупредит, что вы не успеваете."
     return "ИИ-ответы пока не подключены, но я могу подсказать по разделам: календарь и пары, афиша, сообщества, карта корпусов, избранное и служебный пропуск. Сформулируйте вопрос чуть конкретнее."
 
 
@@ -116,7 +131,7 @@ def _ai_reply(message: str, history: list[ChatMessage]) -> str | None:
         if not isinstance(content, str):
             return None
         reply = content.strip()
-        return reply[:4000] or None
+        return reply[:MAX_REPLY_LENGTH] or None
     except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError):
         return None
 

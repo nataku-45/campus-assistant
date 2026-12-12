@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { api } from "../api/client";
-import type { PlannerResult, PlannerScope, PlannerTiming, Recommendation } from "../api/planner";
+import type { PlannerResult, PlannerScope, PlannerTiming } from "../api/planner";
+import type { DayEvent } from "../lib/dayPlan";
 import { useGroups } from "../context/GroupContext";
 import { dayAdd, dayKey, formatDateTime, formatDayMonth, mondayOf, todayInMoscow } from "../lib/date";
 import type { Day } from "../lib/date";
 import { parsePlannerMessage } from "../lib/planner-chat";
 import type { ChatPeriod } from "../lib/planner-chat";
 import { EventDrawer } from "./EventDrawer";
+import { DayPlan } from "./DayPlan";
 import { GroupSelect } from "./GroupSelect";
 import { SelectMenu } from "./SelectMenu";
 import { CloseIcon } from "./icons";
@@ -39,8 +41,10 @@ export function PlannerChat({ calendarDay, defaultScope }: { calendarDay: Day; d
   const [error, setError] = useState("");
   const [result, setResult] = useState<PlannerResult | null>(null);
   const [hasTopic, setHasTopic] = useState(false);
-  const [event, setEvent] = useState<Recommendation | null>(null);
-  const [mode, setMode] = useState<"plan" | "chat">("plan");
+  const [event, setEvent] = useState<DayEvent | null>(null);
+  const [mode, setMode] = useState<"plan" | "day" | "chat">("day");
+  const [planDate, setPlanDate] = useState(dayKey(calendarDay));
+  const [opened, setOpened] = useState(false);
   const [chatLog, setChatLog] = useState<Array<{ role: "user" | "assistant"; content: string }>>([]);
   const [chatText, setChatText] = useState("");
   const [chatLoading, setChatLoading] = useState(false);
@@ -48,6 +52,7 @@ export function PlannerChat({ calendarDay, defaultScope }: { calendarDay: Day; d
   const [remaining, setRemaining] = useState<number | null>(null);
   const chatEnd = useRef<HTMLDivElement>(null);
   const selectedDay = dayKey(calendarDay);
+  useEffect(() => setPlanDate(selectedDay), [selectedDay]);
 
   useEffect(() => {
     chatEnd.current?.scrollIntoView({ block: "end" });
@@ -112,18 +117,29 @@ export function PlannerChat({ calendarDay, defaultScope }: { calendarDay: Day; d
   }
 
   return <>
-    <button type="button" className="btn planner-launcher" aria-label="Подобрать событие" onClick={() => dialog.current?.showModal()}>
+    <button type="button" className="btn planner-launcher" aria-label="Подбор событий и план дня" onClick={() => { setOpened(true); dialog.current?.showModal(); }}>
       <span aria-hidden="true">✦</span>
-      <span className="calendar-action-full">Подобрать событие</span>
-      <span className="calendar-action-compact">Подбор</span>
+      <span className="calendar-action-full">Подбор и план дня</span>
+      <span className="calendar-action-compact">План дня</span>
     </button>
-    <dialog ref={dialog} className="planner-launcher-dialog" aria-labelledby="planner-launcher-title">
-      <header><h2 id="planner-launcher-title">{mode === "plan" ? "Подбор без накладок" : "Чат с ИИ"}</h2><button className="btn" aria-label="Закрыть планировщик" onClick={() => dialog.current?.close()}><CloseIcon size={18} /></button></header>
+    <dialog ref={dialog} className="planner-launcher-dialog" aria-labelledby="planner-launcher-title" onClose={() => setOpened(false)}>
+      <header><h2 id="planner-launcher-title">{mode === "plan" ? "Подбор по расписанию" : mode === "day" ? "План дня" : "Чат с ИИ"}</h2><button className="btn" aria-label="Закрыть планировщик" onClick={() => dialog.current?.close()}><CloseIcon size={18} /></button></header>
       <div className="planner-tabs" role="tablist" aria-label="Режим">
         <button type="button" role="tab" aria-selected={mode === "plan"} onClick={() => setMode("plan")}>Подбор</button>
+        <button type="button" role="tab" aria-selected={mode === "day"} onClick={() => setMode("day")}>План дня</button>
         <button type="button" role="tab" aria-selected={mode === "chat"} onClick={() => setMode("chat")}>Чат с ИИ</button>
       </div>
-      {mode === "plan" ? <>
+      {mode === "day" ? <>
+        <div className="day-plan-controls">
+          <label className="planner-field">Дата плана
+            <input type="date" value={planDate} onChange={e => setPlanDate(e.target.value)} />
+          </label>
+          {group ? <span>Группа {group.code}</span> : <GroupSelect inline />}
+        </div>
+        {!group && <p>Выберите группу, чтобы добавить пары в план.</p>}
+        {group && opened && planDate && <DayPlan key={group.id + ":" + planDate} groupId={group.id}
+          date={planDate} details={entry => { dialog.current?.close(); setEvent(entry); }} />}
+      </> : mode === "plan" ? <>
       {group ? <p className="planner-context">Группа {group.code} · {formatDayMonth(calendarDay)} выбрано в календаре</p>
         : <div className="planner-notice"><p>Выберите учебную группу, чтобы проверить пересечения с парами.</p><GroupSelect inline /></div>}
       <form onSubmit={handleSubmit}>
@@ -190,7 +206,7 @@ export function PlannerChat({ calendarDay, defaultScope }: { calendarDay: Day; d
       )}
     </dialog>
     {event && <EventDrawer eventId={event.event.id} occurrenceId={event.occurrence.id}
-      onClose={() => { setEvent(null); requestAnimationFrame(() => dialog.current?.showModal()); }}
+      onClose={() => { setEvent(null); setOpened(true); requestAnimationFrame(() => dialog.current?.showModal()); }}
       onNavigate={() => setEvent(null)} />}
   </>;
 }

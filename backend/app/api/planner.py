@@ -61,6 +61,7 @@ class RecommendationOut(BaseModel):
     reason: str
     score: int
     estimated_end: bool = False
+    assumed_duration_minutes: int | None = None
 
 
 class ExcludedOut(BaseModel):
@@ -100,7 +101,11 @@ def recommendations(body: PlannerIn, db: Session = Depends(get_db)) -> PlannerOu
         occurrence = occurrence_out(item.occurrence)
         event = event_out(item.occurrence.event, include_description=False)
         event.occurrences = [occurrence]
-        items.append(RecommendationOut(event=event, occurrence=occurrence, timing=item.timing, reason=item.reason, score=item.score, estimated_end=item.estimated_end))
+        items.append(RecommendationOut(
+            event=event, occurrence=occurrence, timing=item.timing, reason=item.reason,
+            score=item.score, estimated_end=item.estimated_end,
+            assumed_duration_minutes=settings.event_default_duration_minutes if item.estimated_end else None,
+        ))
     return PlannerOut(
         group_id=group.id, first=body.first, last=body.last,
         schedule_state=result.schedule.state, schedule_synced_at=iso(result.schedule.synced_at),

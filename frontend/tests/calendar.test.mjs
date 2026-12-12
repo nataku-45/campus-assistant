@@ -1,9 +1,24 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { upcomingSessions } from '../src/lib/calendar.ts';
+import { eventText } from '../src/lib/eventText.ts';
 import { calendarEventsInScope, entriesForDay, findCalendarOverlaps, makeTimeline, minimumGridDayWidth, moscowMidnight, packTimeline } from '../src/lib/calendar.ts';
 
 const iso = (clock) => `2026-11-19T${clock}:00+03:00`;
 const lesson = { id: 'lesson', subject: 'Проектная деятельность', start_at: iso('17:50'), end_at: iso('19:20') };
+test('upcoming list retains running events and the next repeat, excluding past and next week', () => {
+  const repeat = event('repeat', iso('09:00'), null);
+  repeat.occurrences.push(...event('later', iso('14:00'), null).occurrences);
+  const data = [repeat, event('over', iso('10:00'), iso('12:00')),
+    event('running', iso('11:00'), iso('13:00')), event('later-week', '2026-11-23T00:00:00+03:00', null)];
+  const items = upcomingSessions(makeTimeline([], data), moscowMidnight('2026-11-16'), Date.parse(iso('12:00')));
+  assert.deepEqual(items.map(i => i.occurrence.id), ['running-session', 'later-session']);
+});
+
+test('VK links show readable labels without altering regular brackets', () => {
+  assert.equal(eventText('[club33|Клуб] со [https://vk.ru/sber|Сбером] [12+]'), 'Клуб со Сбером [12+]');
+});
+
 function event(id, start_at, end_at, options = {}) {
   return { id, title: id, scope: options.scope ?? 'campus', status: options.status || 'published', occurrences: [{ id: `${id}-session`, start_at, end_at, all_day: options.allDay || false, time_unknown: options.unknown || false }] };
 }
