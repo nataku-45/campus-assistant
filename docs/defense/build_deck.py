@@ -89,7 +89,7 @@ def base(slide, kicker, title, number):
     text(slide, 0.65, 0.62, 11.9, 0.8, title, 33, INK, True, spacing=0.98)
     bar = shape(slide, MSO_SHAPE.RECTANGLE, 0.68, 1.55, 1.6, 0.06, fill=ACCENT, line=None)
     text(slide, 11.85, 6.96, 0.85, 0.28, f"{number:02d}", 11, MUTED, align=PP_ALIGN.RIGHT)
-    text(slide, 0.68, 6.96, 9.5, 0.28, "Внеучебка · Московский Политех · защита 29.12.2026", 10, MUTED)
+    text(slide, 0.68, 6.96, 9.5, 0.28, "Внеучебка · Московский Политех", 10, MUTED)
 
 
 def card(slide, left, top, width, height, title, body, title_size=19, body_size=15,
@@ -127,7 +127,7 @@ text(slide, 0.8, 2.4, 11.7, 1.5, "Пары и события\nв одном пр
 text(slide, 0.85, 4.25, 11.2, 1.0,
      "ИИ-ассистент внеучебной жизни Московского Политеха:\nрасписание, афиша, сообщества, карта корпусов и планировщик без накладок.",
      20, RGBColor(0xE7, 0xE0, 0xF4), spacing=1.15)
-text(slide, 0.85, 6.25, 10.5, 0.35, "Московский Политех · группа 261-338 · защита 29 декабря 2026 · очно", 14, RGBColor(0xB4, 0xAC, 0xDB))
+text(slide, 0.85, 6.25, 10.5, 0.35, "Московский Политех · группа 261-338", 14, RGBColor(0xB4, 0xAC, 0xDB))
 notes(slide, "Титульный лист по регламенту. «Внеучебка» собирает пары, события, сообщества и карту корпусов в одном сервисе.")
 
 # 2. Проблематика и актуальность
@@ -474,7 +474,7 @@ text(slide, 0.85, 2.5, 6.5, 1.0,
      16, INK, spacing=1.18)
 text(slide, 0.85, 3.95, 6.5, 0.4, "Что дальше", 18, INK, True)
 text(slide, 0.85, 4.45, 6.5, 1.7,
-     "• сессии тестирования на 5–7 человек;\n• правки до 22 декабря;\n• iOS-сборка и покрытие событий;\n• защита 29 декабря.",
+     "• сессии тестирования на 5–7 человек;\n• правки до 22 декабря;\n• iOS-сборка и покрытие событий;\n• финальная защита и сдача.",
      16, MUTED, spacing=1.2)
 qr_site = ROOT / "docs" / "defense" / "qr-site.png"
 qr_form = ROOT / "docs" / "defense" / "qr-form.png"
@@ -485,7 +485,7 @@ text(slide, 7.9, 3.75, 2.1, 0.3, "Сайт", 12, MUTED, align=PP_ALIGN.CENTER)
 slide.shapes.add_picture(str(qr_form), Inches(10.0), Inches(1.9), Inches(1.8))
 text(slide, 9.85, 3.75, 2.1, 0.3, "Анкета", 12, MUTED, align=PP_ALIGN.CENTER)
 text(slide, 7.85, 4.35, 4.6, 0.8, "Сканируйте, чтобы открыть сайт\nи оставить обратную связь.", 13, MUTED, align=PP_ALIGN.CENTER, spacing=1.15)
-notes(slide, "Спасибо. QR ведёт на сайт и анкету. Дальше — сессии тестирования, правки и защита 29 декабря.")
+notes(slide, "Спасибо. QR ведёт на сайт и анкету. Дальше — сессии тестирования, правки и финальная защита.")
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 prs.save(OUT)
