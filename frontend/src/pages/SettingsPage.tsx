@@ -64,6 +64,9 @@ export function SettingsPage() {
           <a className="btn" href="/downloads/vneuchebka-android.apk" download>Скачать для Android</a>
           <p className="settings-hint">На iPhone: Safari → «Поделиться» → «На экран „Домой“». <Link to="/download">Подробнее</Link></p>
         </SettingsSection>
+        <SettingsSection title="Обратная связь" description="2 минуты, 7 вопросов — поможет сделать сервис лучше.">
+          <a className="btn" href="https://forms.yandex.ru/u/6b0eb6bf1f1eb559707d7ef5" target="_blank" rel="noopener noreferrer">Оставить отзыв</a>
+        </SettingsSection>
         <SettingsSection title="Учебная группа" description="Для расписания пар и подбора мероприятий.">
           <GroupSelect />
         </SettingsSection>
