@@ -30,7 +30,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 public final class MainActivity extends Activity {
-    private static final String HOST = "campus-151-247-219-223.sslip.io";
+    private static final String HOST = "campus-151-247-219-34.sslip.io";
     private static final String START_URL = "https://" + HOST + "/calendar";
     private static final int PICK_FILE = 101;
 
