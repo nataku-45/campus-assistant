@@ -178,10 +178,11 @@ def test_open_ended_is_cannot_check_even_when_lessons_end_before_start(db):
 
     result = compute_conflict(db, group.id, event)
 
-    # План, раздел 8.2: без окончания — cannot_check, а не «конфликтов нет».
+    # Оценка даёт «пересечений нет», но это не полный no_conflict.
     assert result.state == "cannot_check"
+    assert result.estimated_end is True
     assert result.overlaps == []
-    assert "окончания" in result.message
+    assert "по оценке" in result.message.lower().lower()
 
 
 def test_open_ended_lesson_ending_at_start_is_tight_conflict(db):
@@ -220,7 +221,7 @@ def test_open_ended_later_lesson_is_estimated_conflict(db):
     [overlap] = result.overlaps
     assert overlap.subject == "Физика"
     assert overlap.overlap_minutes == 60
-    assert "по оценке" in result.message
+    assert "по оценке" in result.message.lower()
 
 
 def test_open_ended_does_not_use_next_day_lessons_in_diagnostics(db):
@@ -260,7 +261,7 @@ def test_estimated_without_overlap_stays_cannot_check(db):
     assert result.state == "cannot_check"
     assert result.estimated_end is True
     assert result.assumed_duration_minutes == 120
-    assert "по оценке" in result.message
+    assert "по оценке" in result.message.lower()
 
 
 def test_estimate_duration_override_changes_verdict(db):

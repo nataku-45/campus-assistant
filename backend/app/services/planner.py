@@ -58,7 +58,7 @@ class Plan:
         if not self.estimated:
             return ""
         return (
-            f" Для {self.estimated} событий время окончания не указано — "
+            f" У части событий ({self.estimated}) время окончания не указано — "
             f"проверка по оценке {settings.event_default_duration_minutes} мин."
         )
 
@@ -217,7 +217,6 @@ def recommend(
             by_event[occurrence.event_id] = item
 
     ordered = sorted(by_event.values(), key=_rank_key)
-    plan.estimated = sum(1 for item in by_event.values() if item.estimated_end)
     plan.has_candidates = bool(ordered)
     if plan.has_query:
         for item in ordered:
@@ -227,6 +226,7 @@ def recommend(
             if selected is not None:
                 plan.ai_state = "used"
                 plan.recommendations = selected[:limit]
+                plan.estimated = sum(1 for item in plan.recommendations if item.estimated_end)
                 return plan
             plan.ai_state = "fallback"
         ordered = sorted((item for item in ordered if item.interest_score > 0),
@@ -234,4 +234,5 @@ def recommend(
         for item in ordered:
             item.reason += " В названии или описании есть слова по вашей теме."
     plan.recommendations = ordered[:limit]
+    plan.estimated = sum(1 for item in plan.recommendations if item.estimated_end)
     return plan

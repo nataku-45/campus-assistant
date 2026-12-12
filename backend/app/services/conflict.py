@@ -191,8 +191,7 @@ def compute_conflict(db: Session, group_id: str | None, event: Event,
             if len(overlaps) > 1:
                 message = f"Мероприятие пересекается с {len(overlaps)} парами"
             if estimated_end:
-                message = (f"Возможен конфликт: время окончания не указано, "
-                           f"проверка по оценке {assumed_duration} мин. {message}.")
+                message = (f"По оценке {assumed_duration} мин возможен конфликт. {message}")
         return result("conflict", message, overlaps)
 
     if invalid:
@@ -207,8 +206,8 @@ def compute_conflict(db: Session, group_id: str | None, event: Event,
     if estimated_end:
         return result(
             "cannot_check",
-            f"Время окончания не указано — проверка по оценке {assumed_duration} мин: "
-            "пересечений за это время нет, но полная проверка невозможна.",
+            f"По оценке {assumed_duration} мин пересечений за это время нет, "
+            "но полная проверка невозможна.",
         )
     return result("no_conflict", "Сеанс не пересекается с парами по подтверждённому расписанию.")
 
