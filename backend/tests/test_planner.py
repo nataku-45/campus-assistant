@@ -304,3 +304,12 @@ def test_planner_only_deepseek_config(monkeypatch):
 
     monkeypatch.setattr(planner_llm.httpx, "post", provider)
     assert planner_llm.match_interests("тестовый запрос", [{"number": 1, "title": "тема"}], 6) == [(1, "тема")]
+
+def test_estimated_conflict_is_excluded_as_conflict(client, db, group):
+    make_event(db, title="Без окончания внутри пары", start=at(MONDAY, 12, 30))
+
+    plan = post(client, group)
+
+    assert plan["excluded"] == {"conflict": 1, "unverified": 0}
+    assert plan["recommendations"] == []
+    assert plan["estimated"] == 0
