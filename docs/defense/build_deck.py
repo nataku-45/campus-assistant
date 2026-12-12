@@ -469,23 +469,23 @@ notes(slide, "Гант: сентябрь — анализ и ТЗ, октябр�
 slide = prs.slides.add_slide(prs.slide_layouts[6])
 base(slide, "Итоги", "Спасибо! Вопросы?", 14)
 text(slide, 0.85, 1.95, 6.7, 0.45, SITE, 21, ACCENT, True)
-text(slide, 0.85, 2.5, 6.5, 1.0,
-     "Календарь группы 261-338 · афиша · карта ·\nпланировщик · чат с ИИ.\nAndroid APK — на странице /download.",
-     16, INK, spacing=1.18)
-text(slide, 0.85, 3.95, 6.5, 0.4, "Что дальше", 18, INK, True)
-text(slide, 0.85, 4.45, 6.5, 1.7,
-     "• сессии тестирования на 5–7 человек;\n• правки до 22 декабря;\n• iOS-сборка и покрытие событий;\n• финальная защита и сдача.",
-     16, MUTED, spacing=1.2)
+text(slide, 0.85, 2.5, 6.6, 1.3,
+     "Календарь группы 261-338 · афиша · карта ·\nпланировщик · чат с ИИ.",
+     17, INK, spacing=1.18)
+text(slide, 0.85, 4.15, 6.6, 1.0,
+     "Проверьте на своём дне:\nгруппа 261-338 → четверг → событие → маршрут.",
+     17, ACCENT, True, spacing=1.2)
+text(slide, 0.85, 5.5, 6.6, 0.4, "Android APK — /download", 15, MUTED)
 qr_site = ROOT / "docs" / "defense" / "qr-site.png"
 qr_form = ROOT / "docs" / "defense" / "qr-form.png"
 qrcode.make(SITE).save(qr_site)
 qrcode.make(FORM).save(qr_form)
-slide.shapes.add_picture(str(qr_site), Inches(8.05), Inches(1.9), Inches(1.8))
-text(slide, 7.9, 3.75, 2.1, 0.3, "Сайт", 12, MUTED, align=PP_ALIGN.CENTER)
-slide.shapes.add_picture(str(qr_form), Inches(10.0), Inches(1.9), Inches(1.8))
-text(slide, 9.85, 3.75, 2.1, 0.3, "Анкета", 12, MUTED, align=PP_ALIGN.CENTER)
-text(slide, 7.85, 4.35, 4.6, 0.8, "Сканируйте, чтобы открыть сайт\nи оставить обратную связь.", 13, MUTED, align=PP_ALIGN.CENTER, spacing=1.15)
-notes(slide, "Спасибо. QR ведёт на сайт и анкету. Дальше — сессии тестирования, правки и финальная защита.")
+slide.shapes.add_picture(str(qr_site), Inches(8.0), Inches(1.9), Inches(2.0))
+text(slide, 7.85, 3.98, 2.3, 0.3, "Сайт", 13, MUTED, align=PP_ALIGN.CENTER)
+slide.shapes.add_picture(str(qr_form), Inches(10.15), Inches(1.9), Inches(2.0))
+text(slide, 10.0, 3.98, 2.3, 0.3, "Анкета", 13, MUTED, align=PP_ALIGN.CENTER)
+text(slide, 7.85, 4.55, 4.7, 0.8, "Сканируйте, чтобы открыть сайт\nи оставить обратную связь.", 14, MUTED, align=PP_ALIGN.CENTER, spacing=1.15)
+notes(slide, "Спасибо. QR ведёт на сайт и анкету. Предлагаю комиссии открыть свой день и проверить сценарий.")
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 prs.save(OUT)
