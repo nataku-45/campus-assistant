@@ -222,9 +222,11 @@
 
 Ответ содержит `schedule_state` (`ready`, `unavailable`, `stale`, `outside_coverage`),
 `schedule_synced_at`, `schedule_source`, `ai_state` (`not_requested`, `used`, `fallback`),
-`message`, счётчики исключённых сеансов `excluded.{conflict,unverified}` и список
-`recommendations`. Каждый вариант содержит `event`, один подходящий `occurrence`,
-`timing` (`window`, `after_classes`, `free_day`, `before_classes`), `reason` и `score`.
+`message`, счётчики исключённых сеансов `excluded.{conflict,unverified}`, число
+рекомендаций с оценкой окончания `estimated` и список `recommendations`. Каждый
+вариант содержит `event`, один подходящий `occurrence`, `timing` (`window`,
+`after_classes`, `free_day`, `before_classes`), `reason`, `score` и
+`estimated_end` (для событий без времени окончания).
 Внешний ИИ вызывается только при `use_ai=true`, непустом `query` и наличии
 кандидатов, уже проверенных по расписанию. Внешней модели отправляются тема,
 названия и короткие публичные описания событий, но не группа и не расписание.
